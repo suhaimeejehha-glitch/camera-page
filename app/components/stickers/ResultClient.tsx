@@ -155,14 +155,8 @@ export function ResultClient() {
         folderIdRef.current = data.folderId;
         setFolderId(data.folderId);
 
-        // สร้าง URL หน้าดาวน์โหลดสำหรับมือถือ (ไม่เด้งออกใน LINE/Safari/Chrome และเล่นวิดีโอได้ทันที)
-        const origin =
-          typeof window !== "undefined" && !window.location.hostname.includes("localhost")
-            ? window.location.origin
-            : "https://camera-page-6g49.vercel.app";
-        const mobileDownloadUrl = `${origin}/download?id=${encodeURIComponent(data.folderId)}`;
-
-        const qrDataUrl = await QRCode.toDataURL(mobileDownloadUrl, {
+        // QR Code ชี้ตรงไปที่ Google Drive โฟลเดอร์ของลูกค้าตามปกติ
+        const qrDataUrl = await QRCode.toDataURL(data.folderUrl, {
           width: 280,
           margin: 1,
           color: {
@@ -545,7 +539,7 @@ export function ResultClient() {
               </div>
 
               <p className="text-xs sm:text-sm font-bold text-zinc-300">
-                สแกนด้วยมือถือ (กล้อง / LINE) เพื่อดูและบันทึกภาพถ่าย + วิดีโอลงเครื่องได้ทันที
+                สแกนด้วยมือถือเพื่อเปิดโฟลเดอร์ Google Drive และดาวน์โหลดภาพ + วิดีโอ
               </p>
 
               {/* สถานะการประมวลผลและการพร้อมสแกน */}
@@ -554,16 +548,16 @@ export function ResultClient() {
                   <>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1.5 font-mono font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
                       <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                      ✓ ไฟล์พร้อมแล้ว! สแกนเพื่อดูและบันทึกภาพ + วิดีโอได้เลย
+                      ✓ ภาพปริ้นต์ + วิดีโอ พร้อมแล้วใน Google Drive!
                     </span>
                     <span className="text-[11px] text-zinc-400">
-                      (บันทึกลงแกลเลอรีมือถือได้ทันที ไม่ต้องล็อกอิน Google)
+                      (หากเปิดบนมือถือแล้วยังไม่เห็น ให้ปัดหน้าจอมือถือลงเพื่อรีเฟรช 1 ครั้ง)
                     </span>
                   </>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1.5 font-mono font-bold text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
                     <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
-                    กำลังประมวลผลและส่งไฟล์เข้า Drive... (รอสักครู่ก่อนสแกน)
+                    กำลังบันทึกภาพและวิดีโอลง Google Drive... (รอสักครู่)
                   </span>
                 )}
               </div>

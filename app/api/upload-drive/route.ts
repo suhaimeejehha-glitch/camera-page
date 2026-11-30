@@ -82,13 +82,15 @@ export async function POST(request: Request) {
         "image/png",
         photoBytes
       );
+      console.log(`[Drive API] Uploaded photo-strip.png (${photoBytes.length} bytes) to folder ${folderId}`);
     }
 
-    // อัปโหลดวิดีโอ 8 วินาที (.mp4)
+    // อัปโหลดวิดีโอภาพเคลื่อนไหว (.mp4)
     if (videoFile) {
       const videoBytes = new Uint8Array(await videoFile.arrayBuffer());
       const videoName = ("name" in videoFile && typeof videoFile.name === "string" && videoFile.name) ? videoFile.name : "photo-motion.mp4";
       const videoMime = videoFile.type || "video/mp4";
+      console.log(`[Drive API] Received video: name=${videoName}, size=${videoBytes.length} bytes, mime=${videoMime}`);
       await uploadFileToFolder(
         accessToken,
         folderId,
@@ -96,6 +98,7 @@ export async function POST(request: Request) {
         videoMime,
         videoBytes
       );
+      console.log(`[Drive API] Uploaded ${videoName} (${videoBytes.length} bytes) to folder ${folderId} successfully`);
     }
 
     return NextResponse.json({

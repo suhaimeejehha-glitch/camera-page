@@ -66,9 +66,8 @@ export function getSupportedVideoMimeType(): { mimeType: string; filename: strin
   }
 
   const mp4Types = [
-    "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
-    "video/mp4;codecs=h264",
     "video/mp4;codecs=avc1",
+    "video/mp4;codecs=h264",
     "video/mp4",
   ];
 
@@ -81,7 +80,6 @@ export function getSupportedVideoMimeType(): { mimeType: string; filename: strin
   }
 
   const webmTypes = [
-    "video/webm;codecs=h264",
     "video/webm;codecs=vp9",
     "video/webm;codecs=vp8",
     "video/webm",
@@ -125,7 +123,7 @@ export async function createMotionVideoBlob(
       return null;
     }
 
-    const durationSeconds = options.durationSeconds ?? 8;
+    const durationSeconds = options.durationSeconds ?? 3.5;
 
     // โหลดรูปทั้งหมดล่วงหน้าแบบปลอดภัย (ข้ามรูปที่โหลดไม่ได้ ไม่ทำให้ทั้งคลิปพัง)
     const loadedImages = (
@@ -164,6 +162,8 @@ export async function createMotionVideoBlob(
 
     // เริ่ม Stream จาก Canvas ที่ 24 FPS
     const stream = canvas.captureStream(24);
+    const videoTrack = stream.getVideoTracks()[0];
+    const canvasTrack = videoTrack as MediaStreamTrack & { requestFrame?: () => void };
     
     // ตั้งค่า MediaRecorder แบบมี Fallback ป้องกัน NotSupportedError
     let recorder: MediaRecorder;
@@ -209,7 +209,10 @@ export async function createMotionVideoBlob(
         }
       };
 
-      recorder.onstop = finish;
+      recorder.onstop = () => {
+        setTimeout(finish, 60);
+      };
+
       recorder.onerror = (err) => {
         console.error("MediaRecorder error event:", err);
         if (!isResolved) {
@@ -218,12 +221,13 @@ export async function createMotionVideoBlob(
         }
       };
 
-      recorder.start();
+      // ส่ง data chunk ทุกๆ 100ms เพื่อให้แน่ใจว่าไม่มีเฟรมค้างใน buffer
+      recorder.start(100);
 
       const startTime = performance.now();
       const totalMs = durationSeconds * 1000;
-      // ความเร็วการสลับภาพ 160ms ต่อเฟรม เพื่อความลื่นไหลเป็นธรรมชาติ
-      const frameDelayMs = 160;
+      // ความเร็วการสลับภาพ 150ms ต่อเฟรม เพื่อความลื่นไหลเป็นธรรมชาติ
+      const frameDelayMs = 150;
 
       const drawFrameAt = (elapsed: number) => {
         const frameIndex = Math.floor(elapsed / frameDelayMs) % loadedImages.length;
@@ -240,20 +244,35 @@ export async function createMotionVideoBlob(
         }
         drawCover(ctx, currentImg, width, height);
         ctx.restore();
+
+        // บังคับให้ Track จับภาพเฟรมนี้เข้า Stream ทันที
+        if (canvasTrack && typeof canvasTrack.requestFrame === "function") {
+          try {
+            canvasTrack.requestFrame();
+          } catch {}
+        }
       };
 
       drawFrameAt(0);
 
-      // รันแอนิเมชันทุก 40ms (~25 FPS) จนครบ 8 วินาที
+      // รันแอนิเมชันทุก 40ms (~25 FPS) จนครบ 3.5 วินาที
       const intervalId = setInterval(() => {
         const now = performance.now();
         const elapsed = now - startTime;
 
         if (elapsed >= totalMs) {
           clearInterval(intervalId);
-          if (recorder.state === "recording") {
-            recorder.stop();
-          } else {
+          try {
+            if (recorder.state === "recording") {
+              if (typeof recorder.requestData === "function") {
+                recorder.requestData();
+              }
+              recorder.stop();
+            } else {
+              finish();
+            }
+          } catch (e) {
+            console.warn("Stop recorder error:", e);
             finish();
           }
           return;

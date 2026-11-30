@@ -58,6 +58,7 @@ export function ResultClient() {
   const [selectedStickerId, setSelectedStickerId] = useState<string | null>(null);
 
   const [driveQr, setDriveQr] = useState<DriveQrState | null>(null);
+  const [folderId, setFolderId] = useState<string | null>(null);
   const [isDriveReady, setIsDriveReady] = useState(false);
   const [isFileSyncing, setIsFileSyncing] = useState(false);
   const [videoBlobCache, setVideoBlobCache] = useState<MotionVideoResult | null>(null);
@@ -72,6 +73,8 @@ export function ResultClient() {
   const printTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const folderIdRef = useRef<string | null>(null);
   const videoUploadedRef = useRef<boolean>(false);
+  const isPreparingVideoRef = useRef(false);
+  const currentRenderedToneRef = useRef<string | null>(null);
 
   const activeTone = useMemo<PhotoTone>(
     () => PHOTO_TONES.find((t) => t.id === selectedToneId) ?? PHOTO_TONES[0],
@@ -121,6 +124,7 @@ export function ResultClient() {
           const parsed = JSON.parse(raw) as DriveQrState;
           if (parsed && parsed.qrDataUrl) {
             folderIdRef.current = parsed.folderId || null;
+            if (parsed.folderId) setFolderId(parsed.folderId);
             setDriveQr(parsed);
             setIsDriveReady(true);
             return;
@@ -147,6 +151,7 @@ export function ResultClient() {
         if (cancelled) return;
 
         folderIdRef.current = data.folderId;
+        setFolderId(data.folderId);
         const qrDataUrl = await QRCode.toDataURL(data.folderUrl, {
           width: 280,
           margin: 1,
@@ -192,30 +197,43 @@ export function ResultClient() {
     };
   }, []);
 
-  // 2. สร้างไฟล์ GIF และวิดีโอ 8 วินาที (MP4 แนวนอนเต็มตา) ล่วงหน้าในพื้นหลัง
+  // 2. สร้างไฟล์วิดีโอภาพเคลื่อนไหว (MP4 แนวนอนเต็มตา 3.5 วิ) ในพื้นหลัง
   useEffect(() => {
     if (photos.length === 0) return;
+    if (isPreparingVideoRef.current) return;
+    if (currentRenderedToneRef.current === activeTone.id && videoBlobCache) return;
+
     let cancelled = false;
+    isPreparingVideoRef.current = true;
 
     async function prepareMedia() {
       try {
+        setVideoStatus((prev) => (prev === "ready" ? "ready" : "rendering"));
         const motionFrames = await loadMotionFrames();
 
-        // สร้างวิดีโอ 8 วินาที (.mp4) แนวนอนเต็มตา ไม่มีขอบดำ พร้อมฟิลเตอร์สี
-        void createMotionVideoBlob(motionFrames, photos, {
-          durationSeconds: 8,
+        // สร้างวิดีโอ 3.5 วินาที (.mp4) แนวนอนเต็มตา ไม่มีขอบดำ พร้อมฟิลเตอร์สี
+        const res = await createMotionVideoBlob(motionFrames, photos, {
+          durationSeconds: 3.5,
           orientation: "horizontal", // แนวนอนเต็มตาเสมอ
           filterCss: activeTone.cssFilter,
-        }).then((res) => {
-          if (cancelled) return;
-          if (!res) {
-            setVideoStatus("failed");
-            return;
-          }
-          setVideoBlobCache(res);
         });
+
+        isPreparingVideoRef.current = false;
+        if (cancelled) return;
+
+        if (!res) {
+          console.warn("[ResultClient] createMotionVideoBlob returned null");
+          setVideoStatus("failed");
+          return;
+        }
+
+        currentRenderedToneRef.current = activeTone.id;
+        videoUploadedRef.current = false; // ให้ส่งเวอร์ชันโทนสีล่าสุดเข้า Drive
+        setVideoBlobCache(res);
       } catch (err) {
+        isPreparingVideoRef.current = false;
         console.error("Prepare motion media error:", err);
+        if (!cancelled) setVideoStatus("failed");
       }
     }
 
@@ -223,21 +241,22 @@ export function ResultClient() {
 
     return () => {
       cancelled = true;
+      isPreparingVideoRef.current = false;
     };
-  }, [photos, orientation, activeTone]);
+  }, [photos, activeTone.id, activeTone.cssFilter]);
 
-  // 2.1 อัปโหลดวิดีโอ 8 วินาที (MP4 แนวนอน) เข้า Drive ทันทีที่พร้อม (แยก Request ไม่เกิน 4.5MB limit)
+  // 2.1 อัปโหลดวิดีโอภาพเคลื่อนไหวเข้า Drive ทันทีที่วิดีโอและโฟลเดอร์พร้อม (แยก Request อิสระ)
   useEffect(() => {
-    const currentVideo = videoBlobCache;
-    const currentFolderId = folderIdRef.current;
-    if (!currentVideo || !isDriveReady || !currentFolderId || videoUploadedRef.current) return;
+    const targetFolderId = folderId || folderIdRef.current;
+    if (!videoBlobCache || !targetFolderId || videoUploadedRef.current) return;
     let cancelled = false;
 
-    async function uploadVideo(video: MotionVideoResult, folderId: string) {
+    async function uploadVideo(video: MotionVideoResult, fId: string) {
+      if (videoUploadedRef.current) return;
       try {
         setVideoStatus("uploading");
         const vFd = new FormData();
-        vFd.append("folderId", folderId);
+        vFd.append("folderId", fId);
         vFd.append("video", video.blob, video.filename);
         const upRes = await fetch("/api/upload-drive", {
           method: "POST",
@@ -248,6 +267,7 @@ export function ResultClient() {
           if (!cancelled) setVideoStatus("ready");
           console.log("[Drive Upload] Motion video uploaded successfully!");
         } else {
+          console.warn("[Drive Upload] Direct video upload response not ok:", await upRes.text());
           if (!cancelled) setVideoStatus("failed");
         }
       } catch (err) {
@@ -256,13 +276,11 @@ export function ResultClient() {
       }
     }
 
-    void uploadVideo(currentVideo, currentFolderId);
+    void uploadVideo(videoBlobCache, targetFolderId);
     return () => {
       cancelled = true;
     };
-  }, [videoBlobCache, isDriveReady]);
-
-  
+  }, [videoBlobCache, folderId]);
 
   // 3. อัปโหลดรูปภาพปริ้นต์ (Photo Strip พร้อมฟิลเตอร์โทนสีและสติกเกอร์) เข้าโฟลเดอร์ Google Drive
   useEffect(() => {
@@ -285,12 +303,13 @@ export function ResultClient() {
         const stripBlob = await dataUrlToBlob(stripDataUrl);
 
         const formData = new FormData();
-        if (folderIdRef.current) {
-          formData.append("folderId", folderIdRef.current);
+        const targetFolderId = folderId || folderIdRef.current;
+        if (targetFolderId) {
+          formData.append("folderId", targetFolderId);
         }
         formData.append("photo", stripBlob, "photo-strip.png");
 
-// ส่งวิดีโอ 8 วินาที Fallback หากยังไม่ได้อัปโหลด
+        // ส่งวิดีโอ Fallback หากยังไม่ได้อัปโหลด
         if (videoBlobCache && !videoUploadedRef.current) {
           formData.append("video", videoBlobCache.blob, videoBlobCache.filename);
         }
@@ -307,7 +326,7 @@ export function ResultClient() {
           throw new Error(errData?.error ?? "อัปโหลดไฟล์เข้า Drive ไม่สำเร็จ");
         }
 
-if (videoBlobCache) {
+        if (videoBlobCache && formData.has("video")) {
           videoUploadedRef.current = true;
           if (!cancelled) setVideoStatus("ready");
         }
@@ -517,25 +536,25 @@ if (videoBlobCache) {
               </div>
 
               <p className="text-xs sm:text-sm font-bold text-zinc-300">
-                สแกนด้วยมือถือเพื่อดาวน์โหลดภาพปริ้นต์ และวิดีโอ 8 วิ (MP4) จาก Google Drive
+                สแกนด้วยมือถือเพื่อดาวน์โหลดภาพปริ้นต์ และวิดีโอภาพเคลื่อนไหว (MP4) จาก Google Drive
               </p>
 
-              {/* สถานะการประมวลผลวิดีโอ 8 วินาที */}
+              {/* สถานะการประมวลผลวิดีโอภาพเคลื่อนไหว */}
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
                 {videoStatus === "ready" ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 font-mono font-bold text-emerald-300 border border-emerald-500/30">
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                    ✓ วิดีโอ 8 วิ (แนวนอน): พร้อมแล้วใน Drive
+                    ✓ ภาพปริ้นต์ + วิดีโอ MP4: พร้อมแล้วใน Google Drive
                   </span>
                 ) : videoStatus === "uploading" ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3 py-1 font-mono font-bold text-amber-300 border border-amber-500/30">
                     <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
-                    กำลังอัปโหลดวิดีโอ 8 วิ ลง Drive...
+                    กำลังบันทึกวิดีโอลง Google Drive...
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-800 px-3 py-1 font-mono text-zinc-400 border border-zinc-700">
                     <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-                    กำลังสร้างวิดีโอ 8 วิ แนวนอน...
+                    กำลังประมวลผลวิดีโอภาพเคลื่อนไหว...
                   </span>
                 )}
               </div>

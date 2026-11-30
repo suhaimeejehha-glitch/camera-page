@@ -24,6 +24,8 @@ import type { PhotoShot, PlacedSticker, StickerItem } from "@/types/photobooth";
 const STORAGE_KEY = "photobooth_photos";
 const SELECTED_TONE_KEY = "photobooth_selected_tone";
 
+let pendingFolderPromise: Promise<{ folderId: string; folderUrl: string }> | null = null;
+
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
@@ -133,27 +135,23 @@ export function ResultClient() {
         }
       } catch {}
 
-      // ป้องกันการยิงสร้างโฟลเดอร์ซ้ำซ้อนพร้อมกันในจังหวะเดียว (Double Mount / Strict Mode)
-      if (isCreatingFolderRef.current) return;
-      isCreatingFolderRef.current = true;
-
+      // ใช้ Promise ตัวเดียวกันสำหรับทุก Render ป้องกันการยิงซ้ำและป้องกันผลลัพธ์สูญหาย
       try {
-        const fd = new FormData();
-        fd.append("action", "create-folder");
+        if (!pendingFolderPromise) {
+          pendingFolderPromise = (async () => {
+            const fd = new FormData();
+            fd.append("action", "create-folder");
+            const res = await fetch("/api/upload-drive", {
+              method: "POST",
+              body: fd,
+            });
+            if (!res.ok) throw new Error("ไม่สามารถสร้างโฟลเดอร์ Drive ได้");
+            return (await res.json()) as { folderId: string; folderUrl: string };
+          })();
+        }
 
-        const res = await fetch("/api/upload-drive", {
-          method: "POST",
-          body: fd,
-        });
-
-        if (!res.ok) throw new Error("ไม่สามารถสร้างโฟลเดอร์ Drive ได้");
-
-        const data = (await res.json()) as {
-          folderId: string;
-          folderUrl: string;
-        };
-
-        if (cancelled) return;
+        const data = await pendingFolderPromise;
+        if (!data || !data.folderId) throw new Error("Invalid folder data");
 
         folderIdRef.current = data.folderId;
         setFolderId(data.folderId);
@@ -176,6 +174,7 @@ export function ResultClient() {
         setIsDriveReady(true);
         sessionStorage.setItem("photobooth_drive_qr", JSON.stringify(state));
       } catch (err) {
+        pendingFolderPromise = null;
         console.error("Init drive folder error:", err);
         try {
           const fallbackUrl =
@@ -403,6 +402,7 @@ export function ResultClient() {
   };
 
   const handleFinishSession = useCallback(() => {
+    pendingFolderPromise = null;
     try {
       sessionStorage.removeItem(STORAGE_KEY);
       sessionStorage.removeItem("photobooth_all_photos");
@@ -542,22 +542,22 @@ export function ResultClient() {
                 สแกนด้วยมือถือเพื่อดาวน์โหลดภาพปริ้นต์ และวิดีโอภาพเคลื่อนไหว (MP4) จาก Google Drive
               </p>
 
-              {/* สถานะการประมวลผลวิดีโอภาพเคลื่อนไหว */}
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
-                {videoStatus === "ready" ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 font-mono font-bold text-emerald-300 border border-emerald-500/30">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                    ✓ ภาพปริ้นต์ + วิดีโอ MP4: พร้อมแล้วใน Google Drive
-                  </span>
-                ) : videoStatus === "uploading" ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3 py-1 font-mono font-bold text-amber-300 border border-amber-500/30">
-                    <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
-                    กำลังบันทึกวิดีโอลง Google Drive...
-                  </span>
+              {/* สถานะการประมวลผลและการพร้อมสแกน */}
+              <div className="flex flex-col items-center justify-center gap-1.5 pt-1 text-xs">
+                {videoStatus === "ready" && !isFileSyncing ? (
+                  <>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1.5 font-mono font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                      ✓ พร้อมดาวน์โหลด: ภาพปริ้นต์ + วิดีโอ เข้า Drive แล้ว!
+                    </span>
+                    <span className="text-[11px] text-zinc-400">
+                      (หากเปิดบนมือถือแล้วยังไม่เห็น ให้ปัดหน้าจอมือถือลงเพื่อรีเฟรช 1 ครั้ง)
+                    </span>
+                  </>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-800 px-3 py-1 font-mono text-zinc-400 border border-zinc-700">
-                    <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-                    กำลังประมวลผลวิดีโอภาพเคลื่อนไหว...
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1.5 font-mono font-bold text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
+                    กำลังประมวลผลและส่งไฟล์เข้า Drive... (รอสักครู่ก่อนสแกน)
                   </span>
                 )}
               </div>

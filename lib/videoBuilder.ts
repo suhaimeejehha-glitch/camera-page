@@ -80,8 +80,9 @@ export function getSupportedVideoMimeType(): { mimeType: string; filename: strin
   }
 
   const webmTypes = [
-    "video/webm;codecs=vp9",
+    "video/webm;codecs=h264",
     "video/webm;codecs=vp8",
+    "video/webm;codecs=vp9",
     "video/webm",
   ];
 
@@ -123,7 +124,7 @@ export async function createMotionVideoBlob(
       return null;
     }
 
-    const durationSeconds = options.durationSeconds ?? 3.5;
+    const durationSeconds = options.durationSeconds ?? 3.0;
 
     // โหลดรูปทั้งหมดล่วงหน้าแบบปลอดภัย (ข้ามรูปที่โหลดไม่ได้ ไม่ทำให้ทั้งคลิปพัง)
     const loadedImages = (
@@ -139,14 +140,14 @@ export async function createMotionVideoBlob(
 
     // คำนวณสัดส่วนแนวนอน (Landscape) ให้เต็มตาเสมอ ไม่มีขอบดำข้างๆ
     const sampleImg = loadedImages[0];
-    const iW = sampleImg.naturalWidth || sampleImg.width || 800;
-    const iH = sampleImg.naturalHeight || sampleImg.height || 600;
+    const iW = sampleImg.naturalWidth || sampleImg.width || 640;
+    const iH = sampleImg.naturalHeight || sampleImg.height || 480;
     const photoRatio = iW / iH;
 
     // บังคับสัดส่วนแนวนอน (Landscape): หากภาพกว้างกว่าสูงใช้ตามสัดส่วนภาพจริง ถ้าเป็นแนวตั้งให้จัดเป็น 16:9 แนวนอน
     const targetAspect = photoRatio > 1 ? photoRatio : 16 / 9;
 
-    let width = 800;
+    let width = 640;
     let height = Math.round(width / targetAspect);
     // Codec H.264 / VP8 / VP9 ต้องการขนาดความกว้างและความสูงเป็นเลขคู่ (Even numbers)
     if (width % 2 !== 0) width += 1;
@@ -160,8 +161,8 @@ export async function createMotionVideoBlob(
 
     const { mimeType, filename } = getSupportedVideoMimeType();
 
-    // เริ่ม Stream จาก Canvas ที่ 24 FPS
-    const stream = canvas.captureStream(24);
+    // เริ่ม Stream จาก Canvas ที่ 20 FPS (ขนาดไฟล์กะทัดรัด ~300KB โหลดบนมือถือเร็วขึ้นมาก)
+    const stream = canvas.captureStream(20);
     const videoTrack = stream.getVideoTracks()[0];
     const canvasTrack = videoTrack as MediaStreamTrack & { requestFrame?: () => void };
     
@@ -171,10 +172,10 @@ export async function createMotionVideoBlob(
       if (mimeType && MediaRecorder.isTypeSupported(mimeType)) {
         recorder = new MediaRecorder(stream, {
           mimeType,
-          videoBitsPerSecond: 1500000, // 1.5 Mbps คมชัดและขนาดไฟล์กระทัดรัด
+          videoBitsPerSecond: 800000, // 800 Kbps ขนาดไฟล์เล็ก (~300KB) โหลดดูบนมือถือได้ทันที
         });
       } else {
-        recorder = new MediaRecorder(stream, { videoBitsPerSecond: 1500000 });
+        recorder = new MediaRecorder(stream, { videoBitsPerSecond: 800000 });
       }
     } catch (e) {
       console.warn("MediaRecorder init with options failed, fallback to plain recorder:", e);
@@ -255,7 +256,7 @@ export async function createMotionVideoBlob(
 
       drawFrameAt(0);
 
-      // รันแอนิเมชันทุก 40ms (~25 FPS) จนครบ 3.5 วินาที
+      // รันแอนิเมชันทุก 50ms (~20 FPS) จนครบเวลาที่กำหนด
       const intervalId = setInterval(() => {
         const now = performance.now();
         const elapsed = now - startTime;
@@ -279,7 +280,7 @@ export async function createMotionVideoBlob(
         }
 
         drawFrameAt(elapsed);
-      }, 40);
+      }, 50);
     });
   } catch (error) {
     console.error("Failed to build motion video:", error);

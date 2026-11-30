@@ -72,6 +72,9 @@ export function BoothClient() {
   useEffect(() => {
     void clearMotionFrames();
     try {
+      sessionStorage.removeItem("photobooth_drive_qr");
+    } catch {}
+    try {
       const savedTone = sessionStorage.getItem(SELECTED_TONE_KEY);
       if (savedTone) setSelectedToneId(savedTone);
     } catch {}
@@ -256,6 +259,10 @@ export function BoothClient() {
     if (!isCameraReady || isShootingRef.current || photos.length >= frame.shotCount) {
       return;
     }
+
+    try {
+      sessionStorage.removeItem("photobooth_drive_qr");
+    } catch {}
 
     isShootingRef.current = true;
     setIsShooting(true);

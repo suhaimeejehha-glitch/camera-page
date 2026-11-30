@@ -358,6 +358,7 @@ export function LayoutSetupStep() {
   useEffect(() => {
     try {
       sessionStorage.removeItem("photobooth_photos");
+      sessionStorage.removeItem("photobooth_drive_qr");
     } catch {
       // ข้ามถ้าลบ storage ไม่ได้
     }

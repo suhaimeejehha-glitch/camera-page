@@ -24,8 +24,6 @@ import type { PhotoShot, PlacedSticker, StickerItem } from "@/types/photobooth";
 const STORAGE_KEY = "photobooth_photos";
 const SELECTED_TONE_KEY = "photobooth_selected_tone";
 
-let pendingFolderPromise: Promise<{ folderId: string; folderUrl: string }> | null = null;
-
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
@@ -78,6 +76,7 @@ export function ResultClient() {
   const isPreparingVideoRef = useRef(false);
   const currentRenderedToneRef = useRef<string | null>(null);
   const isCreatingFolderRef = useRef(false);
+  const folderPromiseRef = useRef<Promise<{ folderId: string; folderUrl: string }> | null>(null);
 
   const activeTone = useMemo<PhotoTone>(
     () => PHOTO_TONES.find((t) => t.id === selectedToneId) ?? PHOTO_TONES[0],
@@ -135,10 +134,10 @@ export function ResultClient() {
         }
       } catch {}
 
-      // ใช้ Promise ตัวเดียวกันสำหรับทุก Render ป้องกันการยิงซ้ำและป้องกันผลลัพธ์สูญหาย
+      // ใช้ Promise ตัวเดียวกันสำหรับ Component Mount ครั้งนี้ ป้องกันการยิงซ้ำ
       try {
-        if (!pendingFolderPromise) {
-          pendingFolderPromise = (async () => {
+        if (!folderPromiseRef.current) {
+          folderPromiseRef.current = (async () => {
             const fd = new FormData();
             fd.append("action", "create-folder");
             const res = await fetch("/api/upload-drive", {
@@ -150,7 +149,7 @@ export function ResultClient() {
           })();
         }
 
-        const data = await pendingFolderPromise;
+        const data = await folderPromiseRef.current;
         if (!data || !data.folderId) throw new Error("Invalid folder data");
 
         folderIdRef.current = data.folderId;
@@ -182,7 +181,7 @@ export function ResultClient() {
         setIsDriveReady(true);
         sessionStorage.setItem("photobooth_drive_qr", JSON.stringify(state));
       } catch (err) {
-        pendingFolderPromise = null;
+        folderPromiseRef.current = null;
         console.error("Init drive folder error:", err);
         try {
           const fallbackUrl =
@@ -410,7 +409,6 @@ export function ResultClient() {
   };
 
   const handleFinishSession = useCallback(() => {
-    pendingFolderPromise = null;
     try {
       sessionStorage.removeItem(STORAGE_KEY);
       sessionStorage.removeItem("photobooth_all_photos");

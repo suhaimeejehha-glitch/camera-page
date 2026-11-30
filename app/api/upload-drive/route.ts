@@ -56,21 +56,15 @@ export async function POST(request: Request) {
     }
 
     // 2. อัปโหลดไฟล์ภาพและวิดีโอเข้าโฟลเดอร์
-    let folderUrl: string | undefined;
-
-    // หากยังไม่มี folderId ให้สร้างใหม่
     if (!folderId) {
-      const now = new Date();
-      const dateStr = now.toISOString().replace(/T/, "_").replace(/\..+/, "").replace(/:/g, "-");
-      const created = await createCustomerFolder(
-        accessToken,
-        `PhotoBooth_${dateStr}`
+      console.warn("[Drive API] Upload rejected: folderId is missing");
+      return NextResponse.json(
+        { error: "กรุณาระบุ folderId สำหรับการอัปโหลดไฟล์" },
+        { status: 400 }
       );
-      folderId = created.folderId;
-      folderUrl = created.folderUrl;
-    } else {
-      folderUrl = `https://drive.google.com/drive/folders/${folderId}?usp=sharing`;
     }
+
+    const folderUrl = `https://drive.google.com/drive/folders/${folderId}?usp=sharing`;
 
     // อัปโหลดรูปภาพ
     if (photoFile) {

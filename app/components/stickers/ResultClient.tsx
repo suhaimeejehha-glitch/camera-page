@@ -75,6 +75,7 @@ export function ResultClient() {
   const videoUploadedRef = useRef<boolean>(false);
   const isPreparingVideoRef = useRef(false);
   const currentRenderedToneRef = useRef<string | null>(null);
+  const isCreatingFolderRef = useRef(false);
 
   const activeTone = useMemo<PhotoTone>(
     () => PHOTO_TONES.find((t) => t.id === selectedToneId) ?? PHOTO_TONES[0],
@@ -131,6 +132,10 @@ export function ResultClient() {
           }
         }
       } catch {}
+
+      // ป้องกันการยิงสร้างโฟลเดอร์ซ้ำซ้อนพร้อมกันในจังหวะเดียว (Double Mount / Strict Mode)
+      if (isCreatingFolderRef.current) return;
+      isCreatingFolderRef.current = true;
 
       try {
         const fd = new FormData();
@@ -284,7 +289,8 @@ export function ResultClient() {
 
   // 3. อัปโหลดรูปภาพปริ้นต์ (Photo Strip พร้อมฟิลเตอร์โทนสีและสติกเกอร์) เข้าโฟลเดอร์ Google Drive
   useEffect(() => {
-    if (photos.length === 0 || !isDriveReady) return;
+    const targetFolderId = folderId || folderIdRef.current;
+    if (photos.length === 0 || !isDriveReady || !targetFolderId) return;
 
     let cancelled = false;
     const timer = setTimeout(async () => {
@@ -303,10 +309,7 @@ export function ResultClient() {
         const stripBlob = await dataUrlToBlob(stripDataUrl);
 
         const formData = new FormData();
-        const targetFolderId = folderId || folderIdRef.current;
-        if (targetFolderId) {
-          formData.append("folderId", targetFolderId);
-        }
+        formData.append("folderId", targetFolderId);
         formData.append("photo", stripBlob, "photo-strip.png");
 
         // ส่งวิดีโอ Fallback หากยังไม่ได้อัปโหลด
@@ -348,7 +351,7 @@ export function ResultClient() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [frame, photos, placedStickers, activeTone, videoBlobCache, isDriveReady]);
+  }, [frame, photos, placedStickers, activeTone, videoBlobCache, isDriveReady, folderId]);
 
   const handleSelectTheme = (themeId: string) => {
     setSelectedThemeId(themeId);

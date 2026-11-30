@@ -561,6 +561,12 @@ export function ResultClient() {
                   </span>
                 )}
               </div>
+
+              {/* คำแนะนำสำหรับลูกค้าในการเซฟวิดีโอ */}
+              <div className="mt-1 flex flex-col gap-0.5 rounded-xl bg-zinc-900/90 border border-zinc-800 p-2 text-left text-[11px] text-zinc-400 w-full max-w-sm">
+                <span className="font-bold text-amber-300">💡 วิธีเซฟวิดีโอลงมือถือ:</span>
+                <span>หากหน้าจอ Drive ขึ้นว่า &ldquo;กำลังประมวลผลวิดีโอ&rdquo; ให้แตะจุด 3 จุด (···) มุมบนขวา แล้วเลือก &ldquo;ดาวน์โหลด&rdquo; หรือ &ldquo;ส่งสำเนา → บันทึกวิดีโอ&rdquo; เพื่อเปิดเล่นในมือถือได้ทันทีครับ</span>
+              </div>
             </div>
 
             {/* โซนเลือกธีมสติกเกอร์สำเร็จรูป (1-Tap Auto Theme) */}

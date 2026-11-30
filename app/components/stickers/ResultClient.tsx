@@ -216,10 +216,10 @@ export function ResultClient() {
         setVideoStatus((prev) => (prev === "ready" ? "ready" : "rendering"));
         const motionFrames = await loadMotionFrames();
 
-        // สร้างวิดีโอ 3.5 วินาที (.mp4) แนวนอนเต็มตา ไม่มีขอบดำ พร้อมฟิลเตอร์สี
+        // สร้างวิดีโอ 3.0 วินาที (.mp4) รองรับทั้ง 1, 2, 3, 4 ภาพ และแนวตั้ง/แนวนอนตามกรอบที่เลือก
         const res = await createMotionVideoBlob(motionFrames, photos, {
-          durationSeconds: 3.5,
-          orientation: "horizontal", // แนวนอนเต็มตาเสมอ
+          durationSeconds: 3.0,
+          orientation, // รองรับทั้งแนวตั้ง (vertical) และแนวนอน (horizontal)
           filterCss: activeTone.cssFilter,
         });
 
@@ -248,7 +248,7 @@ export function ResultClient() {
       cancelled = true;
       isPreparingVideoRef.current = false;
     };
-  }, [photos, activeTone.id, activeTone.cssFilter]);
+  }, [photos, orientation, activeTone.id, activeTone.cssFilter]);
 
   // 2.1 อัปโหลดวิดีโอภาพเคลื่อนไหวเข้า Drive ทันทีที่วิดีโอและโฟลเดอร์พร้อม (แยก Request อิสระ)
   useEffect(() => {

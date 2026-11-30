@@ -138,17 +138,28 @@ export async function createMotionVideoBlob(
       return null;
     }
 
-    // คำนวณสัดส่วนแนวนอน (Landscape) ให้เต็มตาเสมอ ไม่มีขอบดำข้างๆ
+    // คำนวณสัดส่วนวิดีโอให้ตรงตาม orientation (แนวตั้ง Portrait หรือ แนวนอน Landscape)
+    const isVertical = options.orientation === "vertical";
     const sampleImg = loadedImages[0];
     const iW = sampleImg.naturalWidth || sampleImg.width || 640;
     const iH = sampleImg.naturalHeight || sampleImg.height || 480;
     const photoRatio = iW / iH;
 
-    // บังคับสัดส่วนแนวนอน (Landscape): หากภาพกว้างกว่าสูงใช้ตามสัดส่วนภาพจริง ถ้าเป็นแนวตั้งให้จัดเป็น 16:9 แนวนอน
-    const targetAspect = photoRatio > 1 ? photoRatio : 16 / 9;
-
     let width = 640;
-    let height = Math.round(width / targetAspect);
+    let height = 480;
+
+    if (isVertical) {
+      // กรอบแนวตั้ง (Portrait): จัดวิดีโอเป็นแนวตั้งตามสัดส่วนภาพ เช่น 3:4 หรือ 9:16 สวยเต็มจอโทรศัพท์
+      const targetAspect = photoRatio < 1 ? photoRatio : 3 / 4;
+      height = 640;
+      width = Math.round(height * targetAspect);
+    } else {
+      // กรอบแนวนอน (Landscape): จัดวิดีโอเป็นแนวนอน เช่น 4:3 หรือ 16:9
+      const targetAspect = photoRatio > 1 ? photoRatio : 4 / 3;
+      width = 640;
+      height = Math.round(width / targetAspect);
+    }
+
     // Codec H.264 / VP8 / VP9 ต้องการขนาดความกว้างและความสูงเป็นเลขคู่ (Even numbers)
     if (width % 2 !== 0) width += 1;
     if (height % 2 !== 0) height += 1;
@@ -227,8 +238,9 @@ export async function createMotionVideoBlob(
 
       const startTime = performance.now();
       const totalMs = durationSeconds * 1000;
-      // ความเร็วการสลับภาพ 150ms ต่อเฟรม เพื่อความลื่นไหลเป็นธรรมชาติ
-      const frameDelayMs = 150;
+      // ความเร็วการสลับภาพ: หากเป็นภาพถ่ายช็อตหลัก (1-4 ภาพ) สลับทุก 450ms ให้เห็นท่าโพสแต่ละช็อตชัดเจน
+      // หากเป็นโมชั่นเฟรมต่อเนื่อง (หลายสิบเฟรม) สลับทุก 130ms ให้เคลื่อนไหวสมูทเป็นธรรมชาติ
+      const frameDelayMs = loadedImages.length <= 4 ? 450 : 130;
 
       const drawFrameAt = (elapsed: number) => {
         const frameIndex = Math.floor(elapsed / frameDelayMs) % loadedImages.length;

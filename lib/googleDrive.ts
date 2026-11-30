@@ -349,3 +349,56 @@ export async function uploadFileToFolder(
     throw new Error(`Failed to upload ${filename} to Drive: ${await uploadRes.text()}`);
   }
 }
+
+/**
+ * ดึงรายการไฟล์ทั้งหมดในโฟลเดอร์ของลูกค้า
+ */
+export async function listFolderFiles(
+  accessToken: string,
+  folderId: string
+): Promise<Array<{ id: string; name: string; mimeType: string; size?: string }>> {
+  try {
+    const query = `'${folderId}' in parents and trashed=false`;
+    const searchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+      query
+    )}&fields=files(id,name,mimeType,size)&supportsAllDrives=true`;
+
+    const res = await fetch(searchUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+    });
+
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      files?: Array<{ id: string; name: string; mimeType: string; size?: string }>;
+    };
+    return data.files || [];
+  } catch (err) {
+    console.error("List folder files error:", err);
+    return [];
+  }
+}
+
+/**
+ * ดาวน์โหลดเนื้อหาไฟล์ไบนารีจาก Google Drive
+ */
+export async function downloadDriveFile(
+  accessToken: string,
+  fileId: string
+): Promise<{ buffer: ArrayBuffer; contentType: string }> {
+  const res = await fetch(
+    `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media&supportsAllDrives=true`,
+    {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error(`Failed to download file: ${res.statusText}`);
+  }
+
+  const contentType = res.headers.get("content-type") || "application/octet-stream";
+  const buffer = await res.arrayBuffer();
+  return { buffer, contentType };
+}

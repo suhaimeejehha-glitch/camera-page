@@ -390,9 +390,9 @@ export function BoothClient() {
           <button
             type="button"
             onClick={() => setShowPreviewModal(true)}
-            className="inline-flex landscape:hidden h-11 sm:h-12 items-center gap-1.5 rounded-full border border-amber-400/60 bg-amber-500/20 px-4 text-xs sm:text-sm font-bold text-amber-200 shadow-md active:scale-90 touch-manipulation cursor-pointer"
+            className="inline-flex landscape:hidden h-10 sm:h-12 items-center gap-1.5 rounded-full border border-amber-400/60 bg-amber-500/20 px-3 sm:px-4 text-xs sm:text-sm font-bold text-amber-200 shadow-md active:scale-90 touch-manipulation cursor-pointer"
           >
-            <IconFilm className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+            <IconFilm className="h-4 w-4 shrink-0" />
             <span>พรีวิว ({photos.length}/{frame.shotCount})</span>
           </button>
 
@@ -401,9 +401,9 @@ export function BoothClient() {
             type="button"
             onClick={handleToggleCamera}
             title="สลับกล้องหน้า/หลัง"
-            className="inline-flex h-11 sm:h-13 items-center gap-2 rounded-full border border-white/20 bg-zinc-900/90 px-4 sm:px-6 text-xs sm:text-sm lg:text-base font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
+            className="inline-flex h-10 sm:h-12 items-center gap-1.5 sm:gap-2 rounded-full border border-white/20 bg-zinc-900/90 px-3.5 sm:px-5 text-xs sm:text-sm lg:text-base font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
           >
-            <IconSwitchCamera className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
+            <IconSwitchCamera className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
             <span className="hidden sm:inline">สลับกล้อง</span>
           </button>
 
@@ -412,13 +412,13 @@ export function BoothClient() {
             type="button"
             onClick={() => setIsMirrored((prev) => !prev)}
             title="สลับกระจกสะท้อน"
-            className={`inline-flex h-11 sm:h-13 items-center gap-2 rounded-full border px-4 sm:px-6 text-xs sm:text-sm lg:text-base font-bold shadow-md backdrop-blur-md transition active:scale-90 touch-manipulation cursor-pointer ${
+            className={`inline-flex h-10 sm:h-12 items-center gap-1.5 sm:gap-2 rounded-full border px-3.5 sm:px-5 text-xs sm:text-sm lg:text-base font-bold shadow-md backdrop-blur-md transition active:scale-90 touch-manipulation cursor-pointer ${
               isMirrored
                 ? "border-amber-400 bg-red-950/80 text-amber-200 ring-2 ring-amber-400/50"
                 : "border-white/20 bg-zinc-900/90 text-zinc-300"
             }`}
           >
-            <IconFlipHorizontal className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
+            <IconFlipHorizontal className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
             <span className="hidden sm:inline">กระจก:</span>
             <span>{isMirrored ? "เปิด" : "ปิด"}</span>
           </button>
@@ -476,7 +476,7 @@ export function BoothClient() {
                 onClick={handleStartAutoShoot}
                 disabled={!isCameraReady}
                 aria-label="Start Continuous Shooting"
-                className="group relative flex h-20 w-20 sm:h-24 sm:w-24 lg:h-30 lg:w-30 items-center justify-center rounded-full border-4 border-amber-200 bg-gradient-to-tr from-red-700 via-red-600 to-amber-500 text-amber-100 shadow-2xl shadow-red-700/70 transition active:scale-90 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 select-none touch-manipulation cursor-pointer ring-4 ring-amber-400/40"
+                className="group relative flex h-20 w-20 sm:h-24 sm:w-24 lg:h-28 lg:w-28 items-center justify-center rounded-full border-4 border-amber-200 bg-gradient-to-tr from-red-700 via-red-600 to-amber-500 text-amber-100 shadow-2xl shadow-red-700/70 transition active:scale-90 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 select-none touch-manipulation cursor-pointer ring-4 ring-amber-400/40"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -581,14 +581,14 @@ export function BoothClient() {
                 key={tone.id}
                 type="button"
                 onClick={() => setSelectedToneId(tone.id)}
-                className={`flex h-11 sm:h-13 shrink-0 items-center gap-2.5 rounded-full border-2 px-4 sm:px-6 text-sm sm:text-base lg:text-lg font-black transition active:scale-95 touch-manipulation cursor-pointer ${
+                className={`flex shrink-0 items-center gap-2 rounded-full border-2 px-3.5 py-1.5 sm:px-4.5 sm:py-2 text-xs sm:text-sm lg:text-base font-black transition active:scale-95 touch-manipulation cursor-pointer ${
                   isSelected
                     ? "border-red-600 bg-red-950/70 text-amber-100 shadow-lg ring-3 ring-amber-400/40"
                     : "border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-zinc-700 hover:text-white"
                 }`}
               >
                 <span
-                  className="h-4 w-4 sm:h-4.5 sm:w-4.5 rounded-full border border-white/60 shrink-0 shadow-xs"
+                  className="h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full border border-white/60 shrink-0 shadow-xs"
                   style={{ backgroundColor: tone.previewColor }}
                 />
                 <span>{tone.name}</span>

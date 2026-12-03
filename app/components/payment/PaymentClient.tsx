@@ -399,7 +399,7 @@ export function PaymentClient() {
   // ==========================================
   if (step === "summary") {
     return (
-      <div className="flex w-full max-w-2xl lg:max-w-4xl flex-col gap-3 sm:gap-4 rounded-[28px] sm:rounded-[32px] border-2 border-red-200/80 bg-[#fffdfa] p-4 sm:p-6 lg:p-7 shadow-[0_20px_70px_-15px_rgba(185,28,28,0.14)] my-auto select-none">
+      <div className="flex w-full max-w-2xl lg:max-w-3xl flex-col gap-3 sm:gap-4 rounded-[28px] sm:rounded-[36px] border-2 border-red-200/80 bg-[#fffdfa] p-4 sm:p-6 lg:p-7 shadow-[0_20px_70px_-15px_rgba(185,28,28,0.14)] my-auto select-none">
         {/* ส่วนหัวการ์ด */}
         <div className="flex items-center justify-between border-b-2 border-amber-900/10 pb-3">
           <div>
@@ -418,8 +418,8 @@ export function PaymentClient() {
         {/* รายละเอียดแพ็กเกจ */}
         <div className="flex flex-col gap-2.5 sm:gap-3 rounded-3xl bg-[#faf6f0] p-4 sm:p-5 lg:p-6 border-2 border-stone-200">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-3 text-xl sm:text-2xl lg:text-3xl font-black text-stone-900">
-              <IconCamera className="h-7 w-7 sm:h-8 sm:w-8 text-red-700 shrink-0" />
+            <span className="inline-flex items-center gap-2.5 text-xl sm:text-2xl lg:text-3xl font-black text-stone-900">
+              <IconCamera className="h-7 w-7 text-red-700 shrink-0" />
               <span>Studio Photobooth</span>
             </span>
             <span className="font-mono text-2xl sm:text-3xl lg:text-4xl font-black text-red-700">
@@ -475,7 +475,7 @@ export function PaymentClient() {
               setRedeemAlert(null);
               setStep("redeem_numpad");
             }}
-            className="inline-flex h-13 sm:h-15 shrink-0 items-center justify-center rounded-full bg-red-700 px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-black text-amber-100 shadow-md shadow-red-700/30 transition active:scale-95 hover:bg-red-800 border border-amber-300/40 touch-manipulation cursor-pointer"
+            className="inline-flex h-11 sm:h-13 shrink-0 items-center justify-center rounded-full bg-red-700 px-5 sm:px-7 text-xs sm:text-sm lg:text-base font-black text-amber-100 shadow-md shadow-red-700/30 transition active:scale-95 hover:bg-red-800 border border-amber-300/40 touch-manipulation cursor-pointer"
           >
             แลกสิทธิ์ฟรี →
           </button>

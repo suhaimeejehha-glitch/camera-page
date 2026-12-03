@@ -504,11 +504,11 @@ export function ResultClient() {
           </div>
 
           {/* ฝั่งขวา: QR Code + สติกเกอร์ + สั่งปริ้นต์ */}
-          <div className="flex max-h-full w-full flex-1 flex-col gap-3 overflow-y-auto rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-900/90 p-4 sm:p-5 shadow-2xl backdrop-blur-md landscape:max-w-2xl landscape:max-h-[82dvh] portrait:max-h-none md:portrait:max-h-[48dvh]">
+          <div className="flex max-h-full w-full flex-1 flex-col gap-3 overflow-y-auto rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-900/90 p-4 sm:p-5 shadow-2xl backdrop-blur-md landscape:max-w-xl landscape:max-h-[82dvh] portrait:max-h-none md:portrait:max-h-[48dvh]">
             
             {/* โซนบน: QR Code */}
-            <div className="flex flex-col items-center justify-center gap-2.5 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-4 sm:p-5 text-center shadow-lg">
-              <div className="flex h-40 w-40 sm:h-48 sm:w-48 items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2.5 shadow-md">
+            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-3 sm:p-4 text-center shadow-lg">
+              <div className="flex h-36 w-36 sm:h-44 sm:w-44 items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
                 {driveQr ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img

@@ -27,7 +27,7 @@ export function StickerPicker({
             key={theme.id}
             type="button"
             onClick={() => onSelectTheme(theme.id)}
-            className={`relative flex min-h-24 sm:min-h-28 flex-col justify-between rounded-2xl border-2 p-3.5 text-left transition-all duration-200 active:scale-95 touch-manipulation cursor-pointer ${
+            className={`relative flex min-h-20 sm:min-h-24 flex-col justify-between rounded-2xl border-2 p-3 text-left transition-all duration-200 active:scale-95 touch-manipulation cursor-pointer ${
               isActive
                 ? "border-amber-400 bg-gradient-to-br from-red-950/90 via-red-900/60 to-zinc-900 text-white shadow-[0_0_22px_rgba(245,158,11,0.4)] ring-2 ring-amber-300/40"
                 : "border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800/90"
@@ -36,7 +36,7 @@ export function StickerPicker({
             {/* ป้ายกำกับด้านบน: ไอคอน SVG สติกเกอร์จริง + Badge */}
             <div className="flex items-center justify-between w-full">
               {theme.previewIcons.length > 0 ? (
-                <span className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border border-zinc-700/80 bg-zinc-950/70 p-2 shadow-inner">
+                <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-700/80 bg-zinc-950/70 p-1.5 shadow-inner">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={theme.previewIcons[0]}
@@ -45,8 +45,8 @@ export function StickerPicker({
                   />
                 </span>
               ) : (
-                <span className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-zinc-400">
-                  <IconNoOverlay className="h-6 w-6" />
+                <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-zinc-400">
+                  <IconNoOverlay className="h-5 w-5" />
                 </span>
               )}
 

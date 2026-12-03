@@ -24,6 +24,7 @@ interface StripPreviewProps {
   activeSlotIndex?: number | null;
   onSlotClick?: (index: number) => void;
   compact?: boolean;
+  sizeVariant?: "default" | "result";
   className?: string;
   children?: ReactNode;
 }
@@ -38,18 +39,35 @@ export function StripPreview({
   activeSlotIndex = null,
   onSlotClick,
   compact = false,
+  sizeVariant = "default",
   className = "",
   children,
 }: StripPreviewProps) {
   const isHorizontal = frame.orientation === "horizontal";
 
-  const sizeClass = isHorizontal
-    ? compact
-      ? "h-auto w-[min(48vw,350px)] lg:w-[min(42vw,440px)] portrait:w-[min(64vw,340px)]"
-      : "h-auto w-[min(40vw,520px)] portrait:w-[min(86vw,600px)]"
-    : compact
-    ? "h-[min(46dvh,420px)] lg:h-[min(48dvh,480px)] w-auto portrait:h-[min(32dvh,350px)]"
-    : "h-[min(64dvh,620px)] w-auto portrait:h-[min(30dvh,420px)]";
+  const sizeClass =
+    sizeVariant === "result"
+      ? isHorizontal
+        ? "h-auto w-[min(40vw,480px)] portrait:w-[min(86vw,520px)]"
+        : "h-[min(56dvh,540px)] w-auto portrait:h-[min(28dvh,320px)]"
+      : isHorizontal
+      ? compact
+        ? "h-auto w-[min(48vw,350px)] lg:w-[min(42vw,440px)] portrait:w-[min(64vw,340px)]"
+        : "h-auto w-[min(40vw,520px)] portrait:w-[min(86vw,600px)]"
+      : compact
+      ? "h-[min(46dvh,420px)] lg:h-[min(48dvh,480px)] w-auto portrait:h-[min(32dvh,350px)]"
+      : "h-[min(64dvh,620px)] w-auto portrait:h-[min(30dvh,420px)]";
+
+  const resultRatioStyle: CSSProperties =
+    sizeVariant === "result"
+      ? isHorizontal
+        ? {
+            width: `min(40vw, calc(26dvh * ${frame.canvasWidth / frame.canvasHeight}), 480px)`,
+          }
+        : {
+            height: `min(56dvh, calc(17vw * ${frame.canvasHeight / frame.canvasWidth}), 540px)`,
+          }
+      : {};
 
   return (
     <div
@@ -57,6 +75,7 @@ export function StripPreview({
       style={{
         backgroundColor: frame.overlayImage ? "#ffffff" : frame.backgroundColor,
         aspectRatio: `${frame.canvasWidth} / ${frame.canvasHeight}`,
+        ...resultRatioStyle,
       }}
     >
       {/* ชั้นล่าง: ช่องรูปถ่ายทั้ง 1-4 ช่องวางตามสัดส่วนพิกัดจริง */}

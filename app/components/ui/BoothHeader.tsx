@@ -52,7 +52,7 @@ export function BoothHeader({
             <span className="inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-red-700 border border-amber-400/50 text-amber-300 shadow-md shadow-red-700/40">
               <IconAperture className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
-            <span className="hidden xs:inline">{brandName}</span>
+            <span className="hidden sm:inline">{brandName}</span>
           </div>
         </div>
 

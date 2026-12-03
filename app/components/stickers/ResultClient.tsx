@@ -511,108 +511,107 @@ export function ResultClient() {
   return (
     <>
       {/* หน้าจอใช้งานปกติบนตู้ (ซ่อนตอนสั่ง Print) */}
-      <div className="flex min-h-0 w-full flex-1 flex-col items-center print:hidden">
+      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-between gap-2 sm:gap-3 print:hidden">
         <BoothHeader
           title="CUSTOMIZE & PRINT"
           theme="dark"
           currentStep={5}
         />
 
-        {/* พื้นที่หลัก: แถบรูปคู่ 2 ชุดทางซ้าย | QR Code Google Drive + สติกเกอร์ + สั่งปริ้นต์ทางขวา */}
-        <div className="flex min-h-0 w-full max-w-7xl flex-1 flex-col items-center justify-evenly gap-4 py-1 landscape:flex-row landscape:items-center landscape:justify-center landscape:gap-8 select-none">
+        {/* พื้นที่หลักแบบ 2 คอลัมน์สมดุล: ซ้าย 50% แถบรูปคู่ | ขวา 50% QR + สติกเกอร์ */}
+        <div className="grid min-h-0 w-full max-w-7xl flex-1 grid-cols-1 gap-4 landscape:grid-cols-12 landscape:gap-5 items-stretch select-none">
           
-          {/* ฝั่งซ้าย: ตัวอย่างแถบรูป (แสดง 2 แถบคู่กันสำหรับแนวตั้งเหมือนหน้าตู้จริง) */}
-          <div className="flex shrink-0 flex-col items-center gap-2">
-            {orientation === "vertical" ? (
-              <div className="flex items-center justify-center gap-2.5 rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-950/90 p-3 sm:p-4 shadow-2xl backdrop-blur-md">
-                {/* แถบที่ 1 (แถบหลักสำหรับแปะสติกเกอร์) */}
-                <div className="relative">
-                  <StripPreview
-                    frame={frame}
-                    photos={photos}
-                    filterCss={activeTone.cssFilter}
-                  >
-                    <StickerCanvas
-                      stickers={placedStickers}
-                      isHorizontal={false}
-                      readOnly
-                    />
-                  </StripPreview>
-                </div>
+          {/* คอลัมน์ซ้าย: สเตจตัวอย่างแถบรูปคู่ 2 แถบ */}
+          <div className="flex min-h-0 flex-col items-center justify-between gap-3 rounded-[28px] sm:rounded-[34px] border-2 border-zinc-800/90 bg-zinc-950/90 p-3 sm:p-5 shadow-2xl backdrop-blur-md landscape:col-span-6 overflow-hidden">
+            <div className="flex w-full items-center justify-between px-1 shrink-0">
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 font-mono text-xs sm:text-sm font-black text-amber-300 uppercase">
+                PREVIEW • {shots} ช็อต ({orientation === "vertical" ? "แนวตั้ง" : "แนวนอน"})
+              </span>
+              <span className="font-mono text-xs sm:text-sm font-bold text-zinc-400">
+                พิมพ์คู่ 2 แถบ (4×6&quot;)
+              </span>
+            </div>
 
-                {/* แถบที่ 2 (แถบคู่แฝด สะท้อนเหมือนชุดที่ 1 สำหรับพิมพ์ 2 ชุด) */}
-                <div className="relative">
-                  <StripPreview
-                    frame={frame}
-                    photos={photos}
-                    filterCss={activeTone.cssFilter}
-                  >
-                    <StickerCanvas
-                      stickers={placedStickers}
-                      isHorizontal={false}
-                      readOnly
-                    />
-                  </StripPreview>
-                </div>
-              </div>
-            ) : (
-              <div className="flex flex-col items-center justify-center gap-2.5 rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-950/90 p-3 sm:p-4 shadow-2xl backdrop-blur-md">
-                {/* แถบที่ 1 (แถบหลักสำหรับแปะสติกเกอร์) */}
-                <div className="relative">
-                  <StripPreview
-                    frame={frame}
-                    photos={photos}
-                    filterCss={activeTone.cssFilter}
-                  >
-                    <StickerCanvas
-                      stickers={placedStickers}
-                      isHorizontal={true}
-                      readOnly
-                    />
-                  </StripPreview>
-                </div>
+            <div className="flex min-h-0 w-full flex-1 items-center justify-center">
+              {orientation === "vertical" ? (
+                <div className="flex items-center justify-center gap-3 sm:gap-4">
+                  <div className="relative">
+                    <StripPreview
+                      frame={frame}
+                      photos={photos}
+                      filterCss={activeTone.cssFilter}
+                      sizeVariant="result"
+                    >
+                      <StickerCanvas
+                        stickers={placedStickers}
+                        isHorizontal={false}
+                        readOnly
+                      />
+                    </StripPreview>
+                  </div>
 
-                {/* แถบที่ 2 (แถบคู่เหมือนชุดที่ 1 สำหรับพิมพ์ 2 ชุด) */}
-                <div className="relative">
-                  <StripPreview
-                    frame={frame}
-                    photos={photos}
-                    filterCss={activeTone.cssFilter}
-                  >
-                    <StickerCanvas
-                      stickers={placedStickers}
-                      isHorizontal={true}
-                      readOnly
-                    />
-                  </StripPreview>
+                  <div className="relative">
+                    <StripPreview
+                      frame={frame}
+                      photos={photos}
+                      filterCss={activeTone.cssFilter}
+                      sizeVariant="result"
+                    >
+                      <StickerCanvas
+                        stickers={placedStickers}
+                        isHorizontal={false}
+                        readOnly
+                      />
+                    </StripPreview>
+                  </div>
                 </div>
-              </div>
-            )}
-            <p className="text-center text-xs sm:text-sm font-bold text-zinc-400">
-              พิมพ์คู่ 2 แถบ (4×6 นิ้ว)
-            </p>
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-3">
+                  <div className="relative">
+                    <StripPreview
+                      frame={frame}
+                      photos={photos}
+                      filterCss={activeTone.cssFilter}
+                      sizeVariant="result"
+                    >
+                      <StickerCanvas
+                        stickers={placedStickers}
+                        isHorizontal={true}
+                        readOnly
+                      />
+                    </StripPreview>
+                  </div>
+
+                  <div className="relative">
+                    <StripPreview
+                      frame={frame}
+                      photos={photos}
+                      filterCss={activeTone.cssFilter}
+                      sizeVariant="result"
+                    >
+                      <StickerCanvas
+                        stickers={placedStickers}
+                        isHorizontal={true}
+                        readOnly
+                      />
+                    </StripPreview>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* ฝั่งขวา: QR Code + สติกเกอร์ + สั่งปริ้นต์ */}
-          <div className="flex max-h-full w-full flex-1 flex-col gap-3 overflow-y-auto rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-900/90 p-4 sm:p-5 shadow-2xl backdrop-blur-md landscape:max-w-[clamp(520px,42vw,640px)] landscape:max-h-[82dvh] portrait:max-h-none md:portrait:max-h-[48dvh]">
+          {/* คอลัมน์ขวา: QR รับไฟล์แนวนอน (บน) + แผงเลือกสติกเกอร์กว้างสบายตา (ล่าง) */}
+          <div className="flex min-h-0 flex-col gap-3 sm:gap-4 landscape:col-span-6">
             
-            {/* โซนบน: QR Code */}
-            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-3 sm:p-4 text-center shadow-lg">
-              {driveQr ? (
-                <div className="flex h-36 w-36 sm:h-[clamp(150px,21dvh,210px)] sm:w-[clamp(150px,21dvh,210px)] items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={driveQr.qrDataUrl}
-                    alt="Google Drive QR Code"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              ) : driveError ? (
-                <div className="flex min-h-36 sm:min-h-[clamp(150px,21dvh,210px)] w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-rose-500/40 bg-rose-950/30 p-4 text-center">
-                  <span className="text-xs sm:text-sm font-bold text-rose-200 leading-relaxed">
+            {/* โซนบน: การ์ด QR Code แบบแนวนอน ประหยัดพื้นที่แนวตั้ง อ่านง่าย */}
+            <div className="flex shrink-0 flex-col gap-3 rounded-[26px] sm:rounded-[30px] border-2 border-zinc-800/90 bg-zinc-900/95 p-3.5 sm:p-4 shadow-2xl backdrop-blur-md">
+              {driveError ? (
+                <div className="flex w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-rose-500/40 bg-rose-950/30 p-4 text-center">
+                  <span className="text-sm sm:text-base font-bold text-rose-200 leading-relaxed">
                     {driveError}
                   </span>
-                  <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <div className="flex flex-wrap items-center justify-center gap-3">
                     {driveAuthUrl ? (
                       <a
                         href={`${driveAuthUrl}${driveAuthUrl.includes("?") ? "&" : "?"}returnTo=${encodeURIComponent(
@@ -640,81 +639,113 @@ export function ResultClient() {
                   </div>
                 </div>
               ) : (
-                <div className="flex h-36 w-36 sm:h-[clamp(150px,21dvh,210px)] sm:w-[clamp(150px,21dvh,210px)] items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
-                  <div className="flex flex-col items-center gap-2 text-center">
-                    <div className="h-8 w-8 animate-spin rounded-full border-3 border-amber-400 border-t-transparent" />
-                    <span className="font-mono text-xs font-bold text-zinc-600">
-                      กำลังเตรียม QR...
-                    </span>
+                <div className="flex items-center gap-4 sm:gap-5">
+                  <div className="flex h-28 w-28 sm:h-[clamp(112px,14.5dvh,152px)] sm:w-[clamp(112px,14.5dvh,152px)] shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
+                    {driveQr ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={driveQr.qrDataUrl}
+                        alt="Google Drive QR Code"
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center gap-1.5 text-center">
+                        <div className="h-7 w-7 animate-spin rounded-full border-3 border-amber-400 border-t-transparent" />
+                        <span className="font-mono text-[11px] font-bold text-zinc-600">
+                          กำลังเตรียม QR
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 text-left">
+                    <div>
+                      <p className="font-mono text-[11px] sm:text-xs font-black tracking-widest text-amber-400 uppercase">
+                        DIGITAL DOWNLOAD
+                      </p>
+                      <h3 className="text-base sm:text-lg lg:text-xl font-black text-white tracking-tight">
+                        สแกนรับรูป &amp; วิดีโอ (Google Drive)
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {videoStatus === "ready" && !isFileSyncing ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 font-mono text-xs sm:text-sm font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
+                          <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+                          <span>ไฟล์พร้อมดาวน์โหลดแล้ว</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1 font-mono text-xs sm:text-sm font-bold text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
+                          <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
+                          <span>กำลังอัปโหลดไฟล์...</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1.5 text-xs sm:text-sm text-zinc-400">
+                      <IconInfo className="h-4 w-4 text-amber-300 shrink-0" />
+                      <span className="truncate">ถ้าวิดีโอยังไม่เล่น กด <strong className="text-zinc-200">···</strong> มุมขวา → ดาวน์โหลด</span>
+                    </div>
                   </div>
                 </div>
               )}
-
-              <p className="text-xs sm:text-sm font-bold text-zinc-300">
-                สแกนรับรูป &amp; วิดีโอ (Google Drive)
-              </p>
-
-              {/* สถานะการซิงค์ */}
-              {!driveError ? (
-                <div className="flex flex-col items-center justify-center gap-1.5 pt-0.5 text-xs">
-                  {videoStatus === "ready" && !isFileSyncing ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1.5 font-mono font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
-                      <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                      <span>ไฟล์พร้อมดาวน์โหลดแล้ว</span>
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1.5 font-mono font-bold text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
-                      กำลังอัปโหลดไฟล์...
-                    </span>
-                  )}
-                </div>
-              ) : null}
-
-              {/* ทิปสั้น 1 บรรทัด */}
-              <div className="mt-0.5 flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900/90 border border-zinc-800 px-3 py-1.5 text-[11px] text-zinc-400 w-full max-w-sm">
-                <IconInfo className="h-3.5 w-3.5 text-amber-300 shrink-0" />
-                <span>ถ้าวิดีโอยังไม่เล่น กด <strong className="text-zinc-200">···</strong> มุมขวา → ดาวน์โหลด</span>
-              </div>
             </div>
 
-            {/* โซนเลือกธีมสติกเกอร์สำเร็จรูป */}
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between px-1">
-                <span className="font-mono text-xs sm:text-sm font-black tracking-wider text-amber-400 uppercase">
-                  STICKER THEMES
-                </span>
+            {/* โซนล่าง: แผงเลือกสติกเกอร์พร้อม Scroll เฉพาะกรอบด้านใน */}
+            <div className="flex min-h-0 flex-1 flex-col gap-3 rounded-[26px] sm:rounded-[30px] border-2 border-zinc-800/90 bg-zinc-900/95 p-3.5 sm:p-4 shadow-2xl backdrop-blur-md overflow-hidden">
+              <div className="flex items-center justify-between gap-3 shrink-0 px-0.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-xs sm:text-sm lg:text-base font-black tracking-wider text-amber-400 uppercase">
+                    STICKER THEMES
+                  </span>
+                  <span className="hidden sm:inline text-xs sm:text-sm font-bold text-zinc-400">
+                    • แตะเพื่อเลือกตกแต่ง
+                  </span>
+                </div>
+
                 {placedStickers.length > 0 ? (
                   <button
                     type="button"
                     onClick={() => handleSelectTheme("none")}
-                    className="rounded-full border-2 border-rose-500/60 bg-rose-950/60 px-5 py-2 font-mono text-sm sm:text-base font-black text-rose-200 transition hover:bg-rose-900/70 active:scale-95 touch-manipulation cursor-pointer"
+                    className="rounded-full border-2 border-rose-500/60 bg-rose-950/70 px-4 sm:px-5 py-1.5 font-mono text-xs sm:text-sm font-black text-rose-200 transition hover:bg-rose-900/80 active:scale-95 touch-manipulation cursor-pointer"
                   >
                     ล้างสติกเกอร์
                   </button>
                 ) : null}
               </div>
-              <StickerPicker
-                themes={STICKER_THEMES}
-                activeThemeId={selectedThemeId}
-                onSelectTheme={handleSelectTheme}
-              />
-            </div>
 
-            {exportError ? (
-              <p className="text-xs sm:text-sm font-bold text-rose-400">{exportError}</p>
-            ) : null}
+              <div className="min-h-0 flex-1 overflow-y-auto pr-1 [scrollbar-width:thin] [scrollbar-color:#52525b_transparent]">
+                <StickerPicker
+                  themes={STICKER_THEMES}
+                  activeThemeId={selectedThemeId}
+                  onSelectTheme={handleSelectTheme}
+                />
+              </div>
+
+              {exportError ? (
+                <p className="shrink-0 text-xs sm:text-sm font-bold text-rose-400">{exportError}</p>
+              ) : null}
+            </div>
           </div>
         </div>
 
-        {/* แถบปุ่ม Print และ เสร็จสิ้น ด้านล่าง */}
-        <div className="flex w-full max-w-7xl shrink-0 items-center justify-end gap-4 pt-2">
-          <div className="flex items-center gap-4">
+        {/* แถบ Footer ด้านล่าง: ข้อมูลกรอบฝั่งซ้าย + ปุ่มสั่งพิมพ์/เสร็จสิ้นขนาดใหญ่ฝั่งขวา */}
+        <div className="flex w-full max-w-7xl shrink-0 items-center justify-between gap-4 border-t border-zinc-800/80 pt-2.5">
+          <div className="hidden sm:flex items-center gap-2.5 text-sm lg:text-base font-bold text-zinc-400">
+            <span className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-1.5 text-zinc-200">
+              กรอบ: {frame.name}
+            </span>
+            <span className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-1.5 text-zinc-300">
+              โทนสี: {activeTone.name}
+            </span>
+          </div>
+
+          <div className="flex flex-1 sm:flex-initial items-center justify-end gap-3 sm:gap-4">
             <button
               type="button"
               onClick={handlePrint}
               disabled={isPrinting || photos.length === 0}
-              className="inline-flex h-15 sm:h-[clamp(64px,8.8dvh,92px)] min-w-[220px] sm:min-w-[clamp(260px,22vw,360px)] items-center justify-center gap-3 rounded-full bg-white px-9 sm:px-14 text-lg sm:text-[clamp(20px,2.5dvh,28px)] font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/25"
+              className="inline-flex h-15 sm:h-[clamp(62px,8.2dvh,86px)] flex-1 sm:flex-initial sm:min-w-[clamp(260px,22vw,360px)] items-center justify-center gap-3 rounded-full bg-white px-9 sm:px-14 text-lg sm:text-[clamp(20px,2.4dvh,28px)] font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/25"
             >
               <IconPrinter className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />
               <span>{isPrinting ? "กำลังเตรียมพิมพ์..." : "สั่งพิมพ์ (PRINT)"}</span>
@@ -724,7 +755,7 @@ export function ResultClient() {
               <button
                 type="button"
                 onClick={handleFinishSession}
-                className="inline-flex h-15 sm:h-[clamp(64px,8.8dvh,92px)] min-w-[190px] sm:min-w-[clamp(230px,20vw,320px)] items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-9 sm:px-12 text-lg sm:text-[clamp(20px,2.5dvh,28px)] font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/60 touch-manipulation cursor-pointer"
+                className="inline-flex h-15 sm:h-[clamp(62px,8.2dvh,86px)] sm:min-w-[clamp(230px,20vw,320px)] items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-9 sm:px-12 text-lg sm:text-[clamp(20px,2.4dvh,28px)] font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/60 touch-manipulation cursor-pointer"
               >
                 <span>เสร็จสิ้น ({postPrintSeconds}s)</span>
                 <IconArrowRight className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />

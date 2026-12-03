@@ -504,7 +504,7 @@ export function ResultClient() {
           </div>
 
           {/* ฝั่งขวา: QR Code + สติกเกอร์ + สั่งปริ้นต์ */}
-          <div className="flex max-h-full w-full flex-1 flex-col gap-3 overflow-y-auto rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-900/90 p-4 sm:p-5 shadow-2xl backdrop-blur-md landscape:max-w-xl landscape:max-h-[82dvh] portrait:max-h-none md:portrait:max-h-[48dvh]">
+          <div className="flex max-h-full w-full flex-1 flex-col gap-3 overflow-y-auto rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-900/90 p-4 sm:p-5 shadow-2xl backdrop-blur-md landscape:max-w-2xl landscape:max-h-[82dvh] portrait:max-h-none md:portrait:max-h-[48dvh]">
             
             {/* โซนบน: QR Code */}
             <div className="flex flex-col items-center justify-center gap-2.5 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-4 sm:p-5 text-center shadow-lg">
@@ -525,7 +525,7 @@ export function ResultClient() {
                         setDriveError(null);
                         setDriveRetryCount((c) => c + 1);
                       }}
-                      className="rounded-lg bg-red-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-600 cursor-pointer"
+                      className="rounded-xl bg-red-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-600 cursor-pointer"
                     >
                       ลองใหม่
                     </button>
@@ -576,7 +576,7 @@ export function ResultClient() {
                   <button
                     type="button"
                     onClick={() => handleSelectTheme("none")}
-                    className="font-mono text-xs sm:text-sm font-bold text-rose-400 transition hover:underline cursor-pointer"
+                    className="rounded-full border border-rose-500/50 bg-rose-950/50 px-4 py-1.5 font-mono text-xs sm:text-sm font-bold text-rose-300 transition hover:bg-rose-900/70 active:scale-95 touch-manipulation cursor-pointer"
                   >
                     ล้างสติกเกอร์
                   </button>

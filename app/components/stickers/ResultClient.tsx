@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import QRCode from "qrcode";
 import { BoothHeader } from "@/app/components/ui/BoothHeader";
-import { IconArrowRight, IconCheck, IconInfo, IconPrinter } from "@/app/components/ui/StudioIcons";
+import { IconArrowRight, IconCheck, IconPrinter } from "@/app/components/ui/StudioIcons";
 import { StripPreview } from "@/app/components/booth/StripPreview";
 import { StickerCanvas } from "@/app/components/stickers/StickerCanvas";
 import { StickerPicker } from "@/app/components/stickers/StickerPicker";
@@ -658,33 +658,23 @@ export function ResultClient() {
                     )}
                   </div>
 
-                  <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 text-left">
-                    <div>
-                      <p className="font-mono text-[11px] sm:text-xs font-black tracking-widest text-amber-400 uppercase">
-                        DIGITAL DOWNLOAD
-                      </p>
-                      <h3 className="text-base sm:text-lg lg:text-xl font-black text-white tracking-tight">
-                        สแกนรับรูป &amp; วิดีโอ (Google Drive)
-                      </h3>
-                    </div>
+                  <div className="flex min-w-0 flex-1 flex-col justify-center gap-2.5 text-left">
+                    <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-white tracking-tight">
+                      สแกนรับรูป &amp; วิดีโอ
+                    </h3>
 
                     <div className="flex flex-wrap items-center gap-2">
                       {videoStatus === "ready" && !isFileSyncing ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1 font-mono text-xs sm:text-sm font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 px-4 py-1.5 font-mono text-xs sm:text-sm font-black text-emerald-300 border border-emerald-500/40 shadow-sm">
                           <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                          <span>ไฟล์พร้อมดาวน์โหลดแล้ว</span>
+                          <span>พร้อมดาวน์โหลด</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1 font-mono text-xs sm:text-sm font-bold text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
-                          <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
-                          <span>กำลังอัปโหลดไฟล์...</span>
+                        <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-4 py-1.5 font-mono text-xs sm:text-sm font-black text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
+                          <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
+                          <span>กำลังอัปโหลด...</span>
                         </span>
                       )}
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-xs sm:text-sm text-zinc-400">
-                      <IconInfo className="h-4 w-4 text-amber-300 shrink-0" />
-                      <span className="truncate">ถ้าวิดีโอยังไม่เล่น กด <strong className="text-zinc-200">···</strong> มุมขวา → ดาวน์โหลด</span>
                     </div>
                   </div>
                 </div>

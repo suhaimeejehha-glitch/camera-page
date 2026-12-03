@@ -1,4 +1,4 @@
-import { type NextRequest } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { setSetting } from "@/lib/db";
 import { getOAuthCredentials } from "@/lib/googleDrive";
 
@@ -15,6 +15,9 @@ export async function GET(request: NextRequest) {
   const url = request.nextUrl;
   const code = url.searchParams.get("code");
   const error = url.searchParams.get("error");
+  const rawState = url.searchParams.get("state") || "";
+  const safeReturnTo =
+    rawState.startsWith("/") && !rawState.startsWith("//") ? rawState : "";
   const redirectUri =
     process.env.GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`;
 
@@ -63,6 +66,10 @@ export async function GET(request: NextRequest) {
     }
     if (access_token) {
       await setSetting("google_access_token", access_token);
+    }
+
+    if (safeReturnTo) {
+      return NextResponse.redirect(new URL(safeReturnTo, url.origin));
     }
 
     return new Response(

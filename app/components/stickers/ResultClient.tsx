@@ -615,10 +615,13 @@ export function ResultClient() {
                   <div className="flex flex-wrap items-center justify-center gap-2.5">
                     {driveAuthUrl ? (
                       <a
-                        href={driveAuthUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-5 text-sm font-black text-white shadow-lg transition active:scale-95 hover:from-red-600 hover:to-amber-500 border border-amber-300/40"
+                        href={`${driveAuthUrl}${driveAuthUrl.includes("?") ? "&" : "?"}returnTo=${encodeURIComponent(`/result?frame=${frame.id}&shots=${shots}&orientation=${orientation}`)}`}
+                        onClick={() => {
+                          try {
+                            sessionStorage.removeItem("photobooth_drive_qr");
+                          } catch {}
+                        }}
+                        className="inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-6 text-sm sm:text-base font-black text-white shadow-lg transition active:scale-95 hover:from-red-600 hover:to-amber-500 border border-amber-300/40 touch-manipulation cursor-pointer"
                       >
                         เชื่อมต่อ Google Drive ใหม่
                       </a>
@@ -626,7 +629,7 @@ export function ResultClient() {
                     <button
                       type="button"
                       onClick={handleRetryDrive}
-                      className="inline-flex h-11 items-center justify-center rounded-full border-2 border-zinc-600 bg-zinc-800 px-5 text-sm font-black text-white hover:bg-zinc-700 transition active:scale-95 touch-manipulation cursor-pointer"
+                      className="inline-flex h-12 items-center justify-center rounded-full border-2 border-zinc-600 bg-zinc-800 px-6 text-sm sm:text-base font-black text-white hover:bg-zinc-700 transition active:scale-95 touch-manipulation cursor-pointer"
                     >
                       ลองใหม่
                     </button>

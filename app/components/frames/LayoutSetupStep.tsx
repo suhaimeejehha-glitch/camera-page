@@ -39,7 +39,7 @@ function OrientationSampleIcon({ isVertical }: { isVertical: boolean }) {
     return (
       <svg
         viewBox="0 0 100 126"
-        className="h-32 w-28 sm:h-40 sm:w-34 lg:h-44 lg:w-38 drop-shadow-md"
+        className="h-32 w-auto sm:h-40 lg:h-[clamp(140px,22dvh,220px)] drop-shadow-md"
         aria-hidden="true"
       >
         <rect
@@ -73,7 +73,7 @@ function OrientationSampleIcon({ isVertical }: { isVertical: boolean }) {
   return (
     <svg
       viewBox="0 0 136 96"
-      className="h-28 w-40 sm:h-34 sm:w-48 lg:h-38 lg:w-54 drop-shadow-md"
+      className="h-28 w-auto sm:h-34 lg:h-[clamp(124px,19dvh,195px)] drop-shadow-md"
       aria-hidden="true"
     >
       <rect
@@ -250,7 +250,7 @@ export function LayoutSetupStep() {
                 key={opt.value}
                 type="button"
                 onClick={() => handleSelectOrientation(opt.value)}
-                className={`group relative flex min-h-64 sm:min-h-76 lg:min-h-84 flex-col items-center justify-center gap-4 rounded-[32px] sm:rounded-[36px] border-3 bg-[#fffdfa] p-6 sm:p-8 text-center shadow-xl transition-all active:scale-[0.98] touch-manipulation cursor-pointer ${
+                className={`group relative flex min-h-64 sm:min-h-[clamp(260px,42dvh,420px)] flex-col items-center justify-center gap-4 rounded-[32px] sm:rounded-[36px] border-3 bg-[#fffdfa] p-6 sm:p-8 text-center shadow-xl transition-all active:scale-[0.98] touch-manipulation cursor-pointer ${
                   isSelected
                     ? "border-red-700 shadow-red-700/25 ring-4 ring-amber-400/40 bg-gradient-to-b from-amber-50/50 to-white"
                     : "border-stone-200 hover:border-amber-400"
@@ -262,7 +262,7 @@ export function LayoutSetupStep() {
                   </span>
                 ) : null}
 
-                <div className="flex h-32 sm:h-38 lg:h-44 items-center justify-center">
+                <div className="flex items-center justify-center">
                   <OrientationSampleIcon isVertical={isVertical} />
                 </div>
 
@@ -289,7 +289,7 @@ export function LayoutSetupStep() {
         <div className="flex w-full items-center justify-between gap-4 max-w-4xl lg:max-w-5xl shrink-0 pt-2">
           <Link
             href="/payment"
-            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-7 sm:px-9 text-base sm:text-lg font-bold text-stone-600 shadow-sm transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
+            className="inline-flex h-14 sm:h-[clamp(56px,7dvh,68px)] shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-7 sm:px-9 text-base sm:text-lg font-bold text-stone-600 shadow-sm transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
           >
             <IconArrowLeft className="h-5 w-5 shrink-0" />
             <span>ย้อนกลับ</span>
@@ -298,7 +298,7 @@ export function LayoutSetupStep() {
           <button
             type="button"
             onClick={() => setStep("shots")}
-            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-14 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-white shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
+            className="inline-flex h-14 sm:h-[clamp(56px,7dvh,72px)] shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-14 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-white shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
           >
             <span>ถัดไป</span>
             <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
@@ -323,14 +323,14 @@ export function LayoutSetupStep() {
       {/* ตัวเลือกจำนวนรูป 1-4 + พรีวิว */}
       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-5 my-auto items-stretch">
         {/* ฝั่งซ้าย: ปุ่มเลือก 1, 2, 3, 4 ช็อต */}
-        <div className="flex flex-col justify-between gap-3 rounded-[32px] sm:rounded-[36px] border-2 border-stone-200 bg-[#fffdfa] p-4 sm:p-5 shadow-xl sm:col-span-7">
+        <div className="flex h-full flex-col justify-between gap-3 rounded-[32px] sm:rounded-[36px] border-2 border-stone-200 bg-[#fffdfa] p-4 sm:p-6 shadow-xl sm:col-span-7 sm:min-h-[clamp(290px,46dvh,460px)]">
           <div className="flex items-center justify-between">
             <p className="font-mono text-xs sm:text-sm font-black tracking-wider text-red-700 uppercase">
               SHOT COUNT
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3 my-auto">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3.5 my-auto">
             {SHOT_OPTIONS.map((opt) => {
               const active = shots === opt.count;
               return (
@@ -338,7 +338,7 @@ export function LayoutSetupStep() {
                   key={opt.count}
                   type="button"
                   onClick={() => setShots(opt.count)}
-                  className={`relative flex h-36 sm:h-42 lg:h-46 flex-col items-center justify-center gap-2 rounded-2xl border-3 p-2.5 sm:p-3 transition-all active:scale-95 touch-manipulation cursor-pointer ${
+                  className={`relative flex h-36 sm:h-[clamp(155px,24dvh,240px)] flex-col items-center justify-center gap-2 rounded-2xl border-3 p-2.5 sm:p-3 transition-all active:scale-95 touch-manipulation cursor-pointer ${
                     active
                       ? "border-red-700 bg-amber-50/90 text-red-700 shadow-lg shadow-red-700/20 ring-4 ring-amber-400/30"
                       : "border-stone-200 bg-white text-stone-700 hover:border-amber-400 shadow-sm"
@@ -373,7 +373,7 @@ export function LayoutSetupStep() {
         </div>
 
         {/* ฝั่งขวา: ตัวอย่างโครงกรอบ (Preview) */}
-        <div className="flex flex-col items-center justify-between gap-2 rounded-[32px] sm:rounded-[36px] border-2 border-stone-200 bg-[#fffdfa] p-4 sm:p-5 shadow-xl sm:col-span-5">
+        <div className="flex h-full flex-col items-center justify-between gap-2 rounded-[32px] sm:rounded-[36px] border-2 border-stone-200 bg-[#fffdfa] p-4 sm:p-5 shadow-xl sm:col-span-5 sm:min-h-[clamp(290px,46dvh,460px)]">
           <div className="text-center">
             <p className="font-mono text-xs sm:text-sm font-black tracking-widest text-red-700 uppercase">
               PREVIEW
@@ -383,13 +383,13 @@ export function LayoutSetupStep() {
             </p>
           </div>
 
-          {/* กรอบพรีวิวที่ล็อกความสูงคงที่ */}
-          <div className="flex h-[210px] sm:h-[240px] lg:h-[260px] w-full items-center justify-center">
+          {/* กรอบพรีวิวที่ขยายตามความสูงจอ */}
+          <div className="flex h-[clamp(195px,33dvh,350px)] w-full items-center justify-center my-auto">
             <div
               className={`flex gap-2 rounded-2xl border-2 border-stone-300 bg-stone-100 p-2.5 shadow-md transition-all ${
                 orientation === "vertical"
-                  ? "h-full w-36 sm:w-40 lg:w-44 flex-col"
-                  : "h-36 sm:h-40 w-full max-w-[360px] sm:max-w-[420px] flex-row"
+                  ? "h-full w-36 sm:w-44 lg:w-48 flex-col"
+                  : "h-36 sm:h-42 lg:h-46 w-full max-w-[360px] sm:max-w-[420px] flex-row"
               }`}
             >
               {Array.from({ length: shots }).map((_, idx) => (

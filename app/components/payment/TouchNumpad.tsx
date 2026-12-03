@@ -111,7 +111,7 @@ export function TouchNumpad({
       : "bg-gradient-to-r from-emerald-500 to-teal-500 shadow-emerald-500/30 hover:from-emerald-400 hover:to-teal-400";
 
   return (
-    <div className="flex w-full max-w-md sm:max-w-lg md:max-w-xl flex-col items-center gap-3 sm:gap-4 rounded-[28px] sm:rounded-[32px] border-2 border-stone-200/90 bg-[#fffdfa] p-4 sm:p-7 md:p-8 shadow-2xl select-none my-auto">
+    <div className="flex w-full max-w-md sm:max-w-lg md:max-w-[clamp(520px,42vw,640px)] flex-col items-center gap-[clamp(10px,1.6dvh,18px)] rounded-[28px] sm:rounded-[32px] border-2 border-stone-200/90 bg-[#fffdfa] p-[clamp(16px,2.6dvh,32px)] shadow-2xl select-none my-auto">
       {/* ส่วนหัวข้อ */}
       <div className="flex flex-col items-center gap-1 text-center">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-stone-900 tracking-tight">
@@ -195,7 +195,7 @@ export function TouchNumpad({
             key={digit}
             type="button"
             onClick={() => handleDigit(digit)}
-            className="flex h-13 sm:h-15 md:h-16 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-200 bg-stone-50 text-2xl sm:text-3xl md:text-4xl font-black text-stone-800 shadow-xs transition active:scale-90 active:bg-amber-100 hover:border-red-500 hover:bg-white touch-manipulation cursor-pointer"
+            className="flex h-13 sm:h-[clamp(56px,7.2dvh,76px)] items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-200 bg-stone-50 text-2xl sm:text-3xl md:text-4xl font-black text-stone-800 shadow-xs transition active:scale-90 active:bg-amber-100 hover:border-red-500 hover:bg-white touch-manipulation cursor-pointer"
           >
             {digit}
           </button>
@@ -206,7 +206,7 @@ export function TouchNumpad({
           type="button"
           onClick={handleClear}
           disabled={cleanDigits.length === 0}
-          className="flex h-13 sm:h-15 md:h-16 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-200 bg-stone-100 text-sm sm:text-base md:text-lg font-black text-stone-600 shadow-xs transition active:scale-90 disabled:opacity-30 touch-manipulation cursor-pointer"
+          className="flex h-13 sm:h-[clamp(56px,7.2dvh,76px)] items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-200 bg-stone-100 text-sm sm:text-base md:text-lg font-black text-stone-600 shadow-xs transition active:scale-90 disabled:opacity-30 touch-manipulation cursor-pointer"
         >
           ล้าง
         </button>
@@ -215,7 +215,7 @@ export function TouchNumpad({
         <button
           type="button"
           onClick={() => handleDigit("0")}
-          className="flex h-13 sm:h-15 md:h-16 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-200 bg-stone-50 text-2xl sm:text-3xl md:text-4xl font-black text-stone-800 shadow-xs transition active:scale-90 active:bg-amber-100 hover:border-red-500 hover:bg-white touch-manipulation cursor-pointer"
+          className="flex h-13 sm:h-[clamp(56px,7.2dvh,76px)] items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-200 bg-stone-50 text-2xl sm:text-3xl md:text-4xl font-black text-stone-800 shadow-xs transition active:scale-90 active:bg-amber-100 hover:border-red-500 hover:bg-white touch-manipulation cursor-pointer"
         >
           0
         </button>
@@ -225,7 +225,7 @@ export function TouchNumpad({
           type="button"
           onClick={handleBackspace}
           disabled={cleanDigits.length === 0}
-          className="flex h-13 sm:h-15 md:h-16 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-zinc-200 bg-rose-50 text-2xl sm:text-3xl font-black text-rose-600 shadow-xs transition active:scale-90 disabled:opacity-30 touch-manipulation cursor-pointer"
+          className="flex h-13 sm:h-[clamp(56px,7.2dvh,76px)] items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-zinc-200 bg-rose-50 text-2xl sm:text-3xl font-black text-rose-600 shadow-xs transition active:scale-90 disabled:opacity-30 touch-manipulation cursor-pointer"
         >
           ⌫
         </button>
@@ -237,7 +237,7 @@ export function TouchNumpad({
           type="button"
           onClick={handleClickSubmit}
           disabled={isLoading}
-          className={`inline-flex h-14 sm:h-16 md:h-18 w-full items-center justify-center rounded-full text-lg sm:text-xl md:text-2xl font-black tracking-wider text-white uppercase shadow-xl transition active:scale-95 disabled:opacity-50 border-2 border-white/20 touch-manipulation cursor-pointer ${submitButtonClass}`}
+          className={`inline-flex h-14 sm:h-[clamp(58px,7.5dvh,76px)] w-full items-center justify-center rounded-full text-lg sm:text-xl md:text-2xl font-black tracking-wider text-white uppercase shadow-xl transition active:scale-95 disabled:opacity-50 border-2 border-white/20 touch-manipulation cursor-pointer ${submitButtonClass}`}
         >
           {isLoading ? "กำลังตรวจสอบ..." : submitLabel}
         </button>

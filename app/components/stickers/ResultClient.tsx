@@ -504,11 +504,11 @@ export function ResultClient() {
           </div>
 
           {/* ฝั่งขวา: QR Code + สติกเกอร์ + สั่งปริ้นต์ */}
-          <div className="flex max-h-full w-full flex-1 flex-col gap-3 overflow-y-auto rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-900/90 p-4 sm:p-5 shadow-2xl backdrop-blur-md landscape:max-w-xl landscape:max-h-[82dvh] portrait:max-h-none md:portrait:max-h-[48dvh]">
+          <div className="flex max-h-full w-full flex-1 flex-col gap-3 overflow-y-auto rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-900/90 p-4 sm:p-5 shadow-2xl backdrop-blur-md landscape:max-w-[clamp(520px,42vw,640px)] landscape:max-h-[82dvh] portrait:max-h-none md:portrait:max-h-[48dvh]">
             
             {/* โซนบน: QR Code */}
             <div className="flex flex-col items-center justify-center gap-2 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-3 sm:p-4 text-center shadow-lg">
-              <div className="flex h-36 w-36 sm:h-44 sm:w-44 items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
+              <div className="flex h-36 w-36 sm:h-[clamp(150px,21dvh,210px)] sm:w-[clamp(150px,21dvh,210px)] items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
                 {driveQr ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -602,7 +602,7 @@ export function ResultClient() {
               type="button"
               onClick={handlePrint}
               disabled={isPrinting || photos.length === 0}
-              className="inline-flex h-14 sm:h-16 items-center justify-center gap-2.5 rounded-full bg-white px-8 sm:px-11 text-base sm:text-lg lg:text-xl font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/20"
+              className="inline-flex h-14 sm:h-[clamp(56px,7dvh,72px)] items-center justify-center gap-2.5 rounded-full bg-white px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/20"
             >
               <IconPrinter className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
               <span>{isPrinting ? "กำลังเตรียมพิมพ์..." : "สั่งพิมพ์ (PRINT)"}</span>
@@ -612,7 +612,7 @@ export function ResultClient() {
               <button
                 type="button"
                 onClick={handleFinishSession}
-                className="inline-flex h-14 sm:h-16 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-10 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
+                className="inline-flex h-14 sm:h-[clamp(56px,7dvh,72px)] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-11 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
               >
                 <span>เสร็จสิ้น ({postPrintSeconds}s)</span>
                 <IconArrowRight className="h-5 w-5 shrink-0" />

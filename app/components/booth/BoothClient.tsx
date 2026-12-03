@@ -403,7 +403,7 @@ export function BoothClient() {
             type="button"
             onClick={handleToggleCamera}
             title="สลับกล้องหน้า/หลัง"
-            className="inline-flex h-10 sm:h-12 items-center gap-1.5 sm:gap-2 rounded-full border border-white/20 bg-zinc-900/90 px-3.5 sm:px-5 text-xs sm:text-sm lg:text-base font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
+            className="inline-flex h-10 sm:h-[clamp(44px,5.6dvh,56px)] items-center gap-1.5 sm:gap-2 rounded-full border border-white/20 bg-zinc-900/90 px-4 sm:px-5 text-xs sm:text-sm lg:text-base font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
           >
             <IconSwitchCamera className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
             <span className="hidden sm:inline">สลับกล้อง</span>
@@ -414,7 +414,7 @@ export function BoothClient() {
             type="button"
             onClick={() => setIsMirrored((prev) => !prev)}
             title="สลับกระจกสะท้อน"
-            className={`inline-flex h-10 sm:h-12 items-center gap-1.5 sm:gap-2 rounded-full border px-3.5 sm:px-5 text-xs sm:text-sm lg:text-base font-bold shadow-md backdrop-blur-md transition active:scale-90 touch-manipulation cursor-pointer ${
+            className={`inline-flex h-10 sm:h-[clamp(44px,5.6dvh,56px)] items-center gap-1.5 sm:gap-2 rounded-full border px-4 sm:px-5 text-xs sm:text-sm lg:text-base font-bold shadow-md backdrop-blur-md transition active:scale-90 touch-manipulation cursor-pointer ${
               isMirrored
                 ? "border-amber-400 bg-red-950/80 text-amber-200 ring-2 ring-amber-400/50"
                 : "border-white/20 bg-zinc-900/90 text-zinc-300"
@@ -478,7 +478,7 @@ export function BoothClient() {
                 onClick={handleStartAutoShoot}
                 disabled={!isCameraReady}
                 aria-label="Start Continuous Shooting"
-                className="group relative flex h-20 w-20 sm:h-24 sm:w-24 lg:h-28 lg:w-28 items-center justify-center rounded-full border-4 border-amber-200 bg-gradient-to-tr from-red-700 via-red-600 to-amber-500 text-amber-100 shadow-2xl shadow-red-700/70 transition active:scale-90 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 select-none touch-manipulation cursor-pointer ring-4 ring-amber-400/40"
+                className="group relative flex h-20 w-20 sm:h-[clamp(88px,11.5dvh,124px)] sm:w-[clamp(88px,11.5dvh,124px)] items-center justify-center rounded-full border-4 border-amber-200 bg-gradient-to-tr from-red-700 via-red-600 to-amber-500 text-amber-100 shadow-2xl shadow-red-700/70 transition active:scale-90 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 select-none touch-manipulation cursor-pointer ring-4 ring-amber-400/40"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -583,7 +583,7 @@ export function BoothClient() {
                 key={tone.id}
                 type="button"
                 onClick={() => setSelectedToneId(tone.id)}
-                className={`flex shrink-0 items-center gap-2 rounded-full border-2 px-3.5 py-1.5 sm:px-4.5 sm:py-2 text-xs sm:text-sm lg:text-base font-black transition active:scale-95 touch-manipulation cursor-pointer ${
+                className={`flex h-10 sm:h-[clamp(44px,5.6dvh,56px)] shrink-0 items-center gap-2 rounded-full border-2 px-4 sm:px-5 text-xs sm:text-sm lg:text-base font-black transition active:scale-95 touch-manipulation cursor-pointer ${
                   isSelected
                     ? "border-red-600 bg-red-950/70 text-amber-100 shadow-lg ring-3 ring-amber-400/40"
                     : "border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-zinc-700 hover:text-white"
@@ -605,7 +605,7 @@ export function BoothClient() {
         <Link
           href={`/frames?shots=${shots}&orientation=${orientation}`}
           onClick={stopShooting}
-          className="inline-flex h-13 sm:h-15 items-center justify-center gap-2 rounded-full border-2 border-zinc-700 bg-zinc-900 px-6 sm:px-8 text-sm sm:text-base font-bold text-zinc-200 shadow-md transition active:scale-95 hover:border-zinc-500 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
+          className="inline-flex h-13 sm:h-[clamp(54px,6.8dvh,68px)] items-center justify-center gap-2 rounded-full border-2 border-zinc-700 bg-zinc-900 px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-bold text-zinc-200 shadow-md transition active:scale-95 hover:border-zinc-500 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
         >
           <IconArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
           <span>เปลี่ยนกรอบ</span>
@@ -614,7 +614,7 @@ export function BoothClient() {
         {canProceed ? (
           <Link
             href={`/result?frame=${frame.id}&shots=${shots}&orientation=${orientation}`}
-            className="inline-flex h-13 sm:h-15 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-11 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
+            className="inline-flex h-13 sm:h-[clamp(54px,6.8dvh,68px)] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
           >
             <span>แต่งรูป &amp; สั่งพิมพ์</span>
             <IconArrowRight className="h-5 w-5 shrink-0" />

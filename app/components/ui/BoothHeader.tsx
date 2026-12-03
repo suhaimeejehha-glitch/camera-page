@@ -32,7 +32,7 @@ export function BoothHeader({
   const titleClass = isLight ? "text-stone-600" : "text-zinc-300";
 
   return (
-    <header className="flex w-full max-w-6xl shrink-0 flex-col gap-1.5">
+    <header className="flex w-full max-w-7xl shrink-0 flex-col gap-1.5">
       <div
         className={`flex items-center justify-between gap-3 border-b pb-2 sm:pb-3 ${borderClass}`}
       >

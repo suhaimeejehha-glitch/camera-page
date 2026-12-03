@@ -183,7 +183,7 @@ export function FrameSelector({
           onClick={() => scrollByAmount(-1)}
           disabled={!canScrollLeft}
           aria-label="Scroll left"
-          className="flex h-28 sm:h-36 lg:h-44 w-12 sm:w-15 lg:w-18 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-3 border-amber-200/80 bg-white text-red-700 shadow-xl transition active:scale-95 hover:border-red-500 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-20 touch-manipulation cursor-pointer"
+          className="flex h-28 sm:h-[clamp(130px,22dvh,210px)] w-12 sm:w-16 lg:w-18 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-3 border-amber-200/80 bg-white text-red-700 shadow-xl transition active:scale-95 hover:border-red-500 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-20 touch-manipulation cursor-pointer"
         >
           <IconChevronLeft className="h-7 w-7 sm:h-9 sm:w-9" />
         </button>
@@ -248,7 +248,7 @@ export function FrameSelector({
           onClick={() => scrollByAmount(1)}
           disabled={!canScrollRight}
           aria-label="Scroll right"
-          className="flex h-28 sm:h-36 lg:h-44 w-12 sm:w-15 lg:w-18 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-3 border-amber-200/80 bg-white text-red-700 shadow-xl transition active:scale-95 hover:border-red-500 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-20 touch-manipulation cursor-pointer"
+          className="flex h-28 sm:h-[clamp(130px,22dvh,210px)] w-12 sm:w-16 lg:w-18 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-3 border-amber-200/80 bg-white text-red-700 shadow-xl transition active:scale-95 hover:border-red-500 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-20 touch-manipulation cursor-pointer"
         >
           <IconChevronRight className="h-7 w-7 sm:h-9 sm:w-9" />
         </button>
@@ -258,7 +258,7 @@ export function FrameSelector({
       <div className="flex w-full items-center justify-between gap-4 shrink-0 pt-2">
         <Link
           href="/setup"
-          className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-zinc-300 bg-white px-7 sm:px-9 text-base sm:text-lg font-bold text-zinc-700 shadow-sm transition active:scale-95 hover:border-red-400 hover:text-red-700 touch-manipulation cursor-pointer"
+          className="inline-flex h-14 sm:h-[clamp(56px,7dvh,68px)] shrink-0 items-center justify-center gap-2 rounded-full border-2 border-zinc-300 bg-white px-7 sm:px-9 text-base sm:text-lg font-bold text-zinc-700 shadow-sm transition active:scale-95 hover:border-red-400 hover:text-red-700 touch-manipulation cursor-pointer"
         >
           <IconArrowLeft className="h-5 w-5 shrink-0" />
           <span>ย้อนกลับ</span>
@@ -266,7 +266,7 @@ export function FrameSelector({
 
         <Link
           href={`/booth?frame=${activeFrameId}&shots=${shots}&orientation=${orientation}`}
-          className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-14 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-amber-100 shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
+          className="inline-flex h-14 sm:h-[clamp(56px,7dvh,72px)] shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-14 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-amber-100 shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
         >
           <span>เริ่มถ่ายรูป</span>
           <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />

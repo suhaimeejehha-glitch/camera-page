@@ -45,11 +45,11 @@ export function StripPreview({
 
   const sizeClass = isHorizontal
     ? compact
-      ? "h-auto w-[min(48vw,350px)] lg:w-[min(42vw,400px)] portrait:w-[min(64vw,340px)]"
-      : "h-auto w-[min(40vw,480px)] portrait:w-[min(86vw,600px)]"
+      ? "h-auto w-[min(48vw,350px)] lg:w-[min(42vw,440px)] portrait:w-[min(64vw,340px)]"
+      : "h-auto w-[min(40vw,520px)] portrait:w-[min(86vw,600px)]"
     : compact
-    ? "h-[min(46dvh,390px)] lg:h-[min(48dvh,420px)] w-auto portrait:h-[min(32dvh,350px)]"
-    : "h-[min(64dvh,540px)] w-auto portrait:h-[min(30dvh,420px)]";
+    ? "h-[min(46dvh,420px)] lg:h-[min(48dvh,480px)] w-auto portrait:h-[min(32dvh,350px)]"
+    : "h-[min(64dvh,620px)] w-auto portrait:h-[min(30dvh,420px)]";
 
   return (
     <div

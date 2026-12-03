@@ -401,9 +401,9 @@ export function PaymentClient() {
   // ==========================================
   if (step === "summary") {
     return (
-      <div className="flex w-full max-w-2xl lg:max-w-3xl flex-col gap-3 sm:gap-4 rounded-[28px] sm:rounded-[36px] border-2 border-red-200/80 bg-[#fffdfa] p-4 sm:p-6 lg:p-7 shadow-[0_20px_70px_-15px_rgba(185,28,28,0.14)] my-auto select-none">
+      <div className="flex w-full max-w-2xl lg:max-w-[clamp(720px,54vw,860px)] flex-col gap-[clamp(12px,2dvh,24px)] rounded-[28px] sm:rounded-[36px] border-2 border-red-200/80 bg-[#fffdfa] p-[clamp(16px,2.8dvh,38px)] shadow-[0_20px_70px_-15px_rgba(185,28,28,0.14)] my-auto select-none">
         {/* ส่วนหัวการ์ด */}
-        <div className="flex items-center justify-between border-b-2 border-amber-900/10 pb-3">
+        <div className="flex items-center justify-between border-b-2 border-amber-900/10 pb-[clamp(10px,1.6dvh,20px)]">
           <div>
             <p className="font-mono text-xs sm:text-sm font-black tracking-widest text-red-700 uppercase">
               CHECKOUT
@@ -418,10 +418,10 @@ export function PaymentClient() {
         </div>
 
         {/* รายละเอียดแพ็กเกจ */}
-        <div className="flex flex-col gap-2.5 sm:gap-3 rounded-3xl bg-[#faf6f0] p-4 sm:p-5 lg:p-6 border-2 border-stone-200">
+        <div className="flex flex-col gap-[clamp(10px,1.6dvh,18px)] rounded-3xl bg-[#faf6f0] p-[clamp(16px,2.4dvh,28px)] border-2 border-stone-200">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2.5 text-xl sm:text-2xl lg:text-3xl font-black text-stone-900">
-              <IconCamera className="h-7 w-7 text-red-700 shrink-0" />
+              <IconCamera className="h-7 w-7 sm:h-8 sm:w-8 text-red-700 shrink-0" />
               <span>Studio Photobooth</span>
             </span>
             <span className="font-mono text-2xl sm:text-3xl lg:text-4xl font-black text-red-700">
@@ -429,7 +429,7 @@ export function PaymentClient() {
             </span>
           </div>
 
-          <div className="flex flex-col gap-1.5 sm:gap-2 text-sm sm:text-base lg:text-lg font-bold text-stone-700">
+          <div className="flex flex-col gap-[clamp(6px,1dvh,12px)] text-sm sm:text-base lg:text-lg font-bold text-stone-700">
             <div className="flex items-center gap-2.5">
               <IconCheck className="h-5 w-5 text-red-700 shrink-0" />
               <span>ถ่ายภาพ 1–4 ช็อต (แนวตั้ง / แนวนอน)</span>
@@ -444,7 +444,7 @@ export function PaymentClient() {
             </div>
           </div>
 
-          <div className="mt-1 flex items-baseline justify-between border-t-2 border-amber-900/15 pt-2.5 sm:pt-3">
+          <div className="mt-1 flex items-baseline justify-between border-t-2 border-amber-900/15 pt-[clamp(10px,1.6dvh,18px)]">
             <span className="text-lg sm:text-xl lg:text-2xl font-black text-stone-800">
               ยอดชำระทั้งหมด
             </span>
@@ -455,7 +455,7 @@ export function PaymentClient() {
         </div>
 
         {/* แถบกดใช้สิทธิ์ถ่ายฟรี */}
-        <div className="flex items-center justify-between gap-4 rounded-3xl border-2 border-dashed border-amber-400 bg-amber-50/80 p-3.5 sm:p-4 shadow-xs">
+        <div className="flex items-center justify-between gap-4 rounded-3xl border-2 border-dashed border-amber-400 bg-amber-50/80 p-[clamp(12px,1.8dvh,22px)] shadow-xs">
           <div className="flex items-center gap-3.5 text-left">
             <span className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-red-700 border border-amber-400/50 text-amber-300 shadow-md shadow-red-700/25">
               <IconGift className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -477,7 +477,7 @@ export function PaymentClient() {
               setRedeemAlert(null);
               setStep("redeem_numpad");
             }}
-            className="inline-flex h-11 sm:h-13 shrink-0 items-center justify-center rounded-full bg-red-700 px-5 sm:px-7 text-xs sm:text-sm lg:text-base font-black text-amber-100 shadow-md shadow-red-700/30 transition active:scale-95 hover:bg-red-800 border border-amber-300/40 touch-manipulation cursor-pointer"
+            className="inline-flex h-12 sm:h-14 shrink-0 items-center justify-center rounded-full bg-red-700 px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-black text-amber-100 shadow-md shadow-red-700/30 transition active:scale-95 hover:bg-red-800 border border-amber-300/40 touch-manipulation cursor-pointer"
           >
             แลกสิทธิ์ฟรี →
           </button>
@@ -487,7 +487,7 @@ export function PaymentClient() {
         <div className="flex w-full items-center justify-between gap-4 pt-1">
           <Link
             href="/"
-            className="inline-flex h-13 sm:h-15 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-6 sm:px-7 text-sm sm:text-base lg:text-lg font-bold text-stone-600 shadow-xs transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
+            className="inline-flex h-13 sm:h-[clamp(54px,6.8dvh,68px)] shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-bold text-stone-600 shadow-xs transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
           >
             <IconArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
             <span>ย้อนกลับ</span>
@@ -496,7 +496,7 @@ export function PaymentClient() {
           <button
             type="button"
             onClick={handleOpenQr}
-            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-12 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-white shadow-xl shadow-red-700/35 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
+            className="inline-flex h-14 sm:h-[clamp(58px,7.2dvh,74px)] shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-12 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-white shadow-xl shadow-red-700/35 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
           >
             <span>ชำระเงิน ฿{SESSION_PRICE}</span>
             <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
@@ -512,7 +512,7 @@ export function PaymentClient() {
   const isExpired = secondsLeft === 0;
 
   return (
-    <div className="flex w-full max-w-xl sm:max-w-2xl flex-col items-center gap-3 sm:gap-4 rounded-[28px] sm:rounded-[32px] border-2 border-red-200/80 bg-[#fffdfa] p-4 sm:p-6 shadow-[0_20px_70px_-15px_rgba(185,28,28,0.14)] my-auto select-none">
+    <div className="flex w-full max-w-xl sm:max-w-[clamp(560px,46vw,700px)] flex-col items-center gap-[clamp(12px,2dvh,22px)] rounded-[28px] sm:rounded-[36px] border-2 border-red-200/80 bg-[#fffdfa] p-[clamp(16px,2.8dvh,36px)] shadow-[0_20px_70px_-15px_rgba(185,28,28,0.14)] my-auto select-none">
       {/* ส่วนหัวการ์ด (แนวตั้ง) */}
       <div className="flex w-full items-center justify-between border-b-2 border-amber-900/10 pb-2.5 sm:pb-3">
         <div>
@@ -529,12 +529,12 @@ export function PaymentClient() {
       </div>
 
       {/* รูปภาพ QR Code */}
-      <div className="flex flex-col items-center justify-center gap-1.5 rounded-2xl sm:rounded-3xl border-2 border-stone-200 bg-[#faf6f0] p-3 sm:p-3.5 text-center shadow-inner w-full">
+      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl sm:rounded-3xl border-2 border-stone-200 bg-[#faf6f0] p-[clamp(12px,2dvh,22px)] text-center shadow-inner w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={PROMPTPAY_QR_SRC}
           alt="PromptPay QR Code"
-          className="h-48 w-48 sm:h-56 sm:w-56 lg:h-60 lg:w-60 rounded-2xl object-contain shadow-xs bg-white p-2 border-2 border-stone-200"
+          className="h-[clamp(185px,28dvh,300px)] w-[clamp(185px,28dvh,300px)] rounded-2xl object-contain shadow-xs bg-white p-2 border-2 border-stone-200"
         />
 
         <p className="font-mono text-xs sm:text-sm font-bold text-stone-600">

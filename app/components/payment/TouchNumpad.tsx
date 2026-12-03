@@ -232,12 +232,12 @@ export function TouchNumpad({
       </div>
 
       {/* ปุ่มยืนยัน และ ปุ่มข้าม */}
-      <div className="flex w-full flex-col gap-2 pt-1">
+      <div className="flex w-full flex-col gap-2.5 pt-1">
         <button
           type="button"
           onClick={handleClickSubmit}
           disabled={isLoading}
-          className={`inline-flex h-14 sm:h-[clamp(58px,7.5dvh,76px)] w-full items-center justify-center rounded-full text-lg sm:text-xl md:text-2xl font-black tracking-wider text-white uppercase shadow-xl transition active:scale-95 disabled:opacity-50 border-2 border-white/20 touch-manipulation cursor-pointer ${submitButtonClass}`}
+          className={`inline-flex h-15 sm:h-[clamp(60px,7.8dvh,82px)] w-full items-center justify-center rounded-full text-lg sm:text-xl md:text-2xl font-black tracking-wider text-white uppercase shadow-xl transition active:scale-95 disabled:opacity-50 border-2 border-white/25 touch-manipulation cursor-pointer ${submitButtonClass}`}
         >
           {isLoading ? "กำลังตรวจสอบ..." : submitLabel}
         </button>
@@ -246,7 +246,7 @@ export function TouchNumpad({
           <button
             type="button"
             onClick={onCancel}
-            className="text-sm sm:text-base font-bold text-zinc-500 hover:text-zinc-800 transition py-1 text-center touch-manipulation cursor-pointer"
+            className="inline-flex h-13 sm:h-[clamp(52px,6.8dvh,72px)] w-full items-center justify-center rounded-full border-2 border-stone-300 bg-white px-6 text-base sm:text-lg lg:text-xl font-black text-stone-700 shadow-xs hover:border-red-400 hover:text-red-700 transition active:scale-95 text-center touch-manipulation cursor-pointer"
           >
             {cancelLabel}
           </button>

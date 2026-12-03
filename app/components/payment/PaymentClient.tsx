@@ -384,7 +384,7 @@ export function PaymentClient() {
                 <button
                   type="button"
                   onClick={handleSkipPoints}
-                  className="text-sm sm:text-base font-bold text-stone-500 hover:text-stone-800 transition py-2 text-center touch-manipulation cursor-pointer"
+                  className="inline-flex h-14 sm:h-15 w-full items-center justify-center rounded-2xl border-2 border-stone-300 bg-stone-50 text-base sm:text-lg font-black text-stone-700 hover:border-red-400 hover:text-red-700 transition text-center touch-manipulation cursor-pointer"
                 >
                   ข้ามขั้นตอนนี้ →
                 </button>
@@ -477,29 +477,29 @@ export function PaymentClient() {
               setRedeemAlert(null);
               setStep("redeem_numpad");
             }}
-            className="inline-flex h-12 sm:h-14 shrink-0 items-center justify-center rounded-full bg-red-700 px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-black text-amber-100 shadow-md shadow-red-700/30 transition active:scale-95 hover:bg-red-800 border border-amber-300/40 touch-manipulation cursor-pointer"
+            className="inline-flex h-14 sm:h-[clamp(56px,7.2dvh,74px)] shrink-0 items-center justify-center rounded-full bg-red-700 px-7 sm:px-10 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-md shadow-red-700/30 transition active:scale-95 hover:bg-red-800 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
           >
             แลกสิทธิ์ฟรี →
           </button>
         </div>
 
         {/* ปุ่ม Back และ ปุ่มชำระเงิน (แยกซ้าย-ขวาสมดุล ไม่ติดกัน) */}
-        <div className="flex w-full items-center justify-between gap-4 pt-1">
+        <div className="flex w-full items-center justify-between gap-4 sm:gap-6 pt-1">
           <Link
             href="/"
-            className="inline-flex h-13 sm:h-[clamp(54px,6.8dvh,68px)] shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-bold text-stone-600 shadow-xs transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
+            className="inline-flex h-15 sm:h-[clamp(62px,8.2dvh,86px)] min-w-[140px] sm:min-w-[clamp(170px,15vw,240px)] shrink-0 items-center justify-center gap-2.5 rounded-full border-3 border-stone-300 bg-white px-7 sm:px-10 text-base sm:text-[clamp(19px,2.3dvh,26px)] font-black text-stone-700 shadow-sm transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
           >
-            <IconArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+            <IconArrowLeft className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
             <span>ย้อนกลับ</span>
           </Link>
 
           <button
             type="button"
             onClick={handleOpenQr}
-            className="inline-flex h-14 sm:h-[clamp(58px,7.2dvh,74px)] shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-12 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-white shadow-xl shadow-red-700/35 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
+            className="inline-flex h-16 sm:h-[clamp(64px,8.5dvh,90px)] min-w-[200px] sm:min-w-[clamp(240px,22vw,340px)] shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-14 text-lg sm:text-[clamp(21px,2.6dvh,30px)] font-black tracking-wide text-white shadow-xl shadow-red-700/35 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/60 touch-manipulation cursor-pointer"
           >
             <span>ชำระเงิน ฿{SESSION_PRICE}</span>
-            <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
+            <IconArrowRight className="h-5 w-5 sm:h-7 sm:w-7 shrink-0" />
           </button>
         </div>
       </div>
@@ -580,9 +580,9 @@ export function PaymentClient() {
           type="button"
           onClick={() => setStep("summary")}
           disabled={isChecking}
-          className="inline-flex h-13 sm:h-15 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-6 sm:px-7 text-sm sm:text-base lg:text-lg font-bold text-stone-600 shadow-xs transition active:scale-95 hover:border-red-500 hover:text-red-700 disabled:opacity-50 touch-manipulation cursor-pointer"
+          className="inline-flex h-15 sm:h-[clamp(62px,8.2dvh,86px)] min-w-[140px] sm:min-w-[clamp(165px,14vw,220px)] shrink-0 items-center justify-center gap-2.5 rounded-full border-3 border-stone-300 bg-white px-6 sm:px-9 text-base sm:text-[clamp(18px,2.2dvh,25px)] font-black text-stone-700 shadow-sm transition active:scale-95 hover:border-red-500 hover:text-red-700 disabled:opacity-50 touch-manipulation cursor-pointer"
         >
-          <IconArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+          <IconArrowLeft className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
           <span>ย้อนกลับ</span>
         </button>
 
@@ -590,7 +590,7 @@ export function PaymentClient() {
           <button
             type="button"
             onClick={handleOpenQr}
-            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center rounded-full bg-red-700 px-8 sm:px-10 text-base sm:text-lg lg:text-xl font-black tracking-wide text-white shadow-xl shadow-red-700/30 transition active:scale-95 hover:bg-red-800 touch-manipulation cursor-pointer border border-amber-300/40"
+            className="inline-flex h-16 sm:h-[clamp(64px,8.5dvh,90px)] shrink-0 items-center justify-center rounded-full bg-red-700 px-8 sm:px-12 text-lg sm:text-[clamp(20px,2.4dvh,28px)] font-black tracking-wide text-white shadow-xl shadow-red-700/30 transition active:scale-95 hover:bg-red-800 touch-manipulation cursor-pointer border-3 border-amber-300/50"
           >
             สร้าง QR ใหม่
           </button>
@@ -599,10 +599,10 @@ export function PaymentClient() {
             type="button"
             onClick={handleCheckPayment}
             disabled={isChecking}
-            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 px-8 sm:px-11 text-base sm:text-lg lg:text-xl font-black tracking-wide text-white shadow-xl shadow-emerald-600/35 transition active:scale-95 hover:from-emerald-500 hover:to-teal-500 disabled:cursor-not-allowed disabled:opacity-60 border border-white/20 touch-manipulation cursor-pointer whitespace-nowrap"
+            className="inline-flex h-16 sm:h-[clamp(64px,8.5dvh,90px)] shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 px-7 sm:px-11 text-base sm:text-[clamp(19px,2.3dvh,27px)] font-black tracking-wide text-white shadow-xl shadow-emerald-600/35 transition active:scale-95 hover:from-emerald-500 hover:to-teal-500 disabled:cursor-not-allowed disabled:opacity-60 border-2 border-white/30 touch-manipulation cursor-pointer whitespace-nowrap"
           >
             <span>{isChecking ? "กำลังตรวจสอบ..." : "ชำระเงินแล้ว • ถัดไป"}</span>
-            <IconArrowRight className="h-5 w-5 shrink-0" />
+            <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
           </button>
         )}
       </div>

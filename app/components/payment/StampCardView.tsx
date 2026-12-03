@@ -142,7 +142,7 @@ export function StampCardView({
         <button
           type="button"
           onClick={onProceed}
-          className="inline-flex h-16 sm:h-18 md:h-20 w-full items-center justify-center rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl md:text-3xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
+          className="inline-flex h-16 sm:h-[clamp(66px,9dvh,92px)] w-full items-center justify-center rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl md:text-3xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/60 touch-manipulation cursor-pointer"
         >
           ไปต่อ ({countdown}s) →
         </button>

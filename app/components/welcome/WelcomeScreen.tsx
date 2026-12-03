@@ -62,9 +62,9 @@ export function WelcomeScreen() {
         {/* ปุ่มเริ่มถ่ายรูปขนาดใหญ่พิเศษสำหรับหน้าจอสัมผัส */}
         <Link
           href="/payment"
-          className="group relative mt-3 sm:mt-5 inline-flex h-18 sm:h-[clamp(80px,11dvh,112px)] items-center justify-center gap-3 sm:gap-5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-20 md:px-24 text-xl sm:text-3xl md:text-4xl font-black tracking-wider text-white uppercase shadow-[0_0_55px_rgba(185,28,28,0.65)] transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-[0_0_80px_rgba(245,158,11,0.75)] border-4 border-amber-300/80 touch-manipulation cursor-pointer"
+          className="group relative mt-3 sm:mt-5 inline-flex h-20 sm:h-[clamp(88px,12dvh,124px)] min-w-[280px] sm:min-w-[clamp(340px,34vw,500px)] items-center justify-center gap-4 sm:gap-6 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-12 sm:px-20 md:px-24 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-wider text-white uppercase shadow-[0_0_55px_rgba(185,28,28,0.65)] transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-[0_0_80px_rgba(245,158,11,0.75)] border-4 border-amber-300/80 touch-manipulation cursor-pointer"
         >
-          <IconCamera className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 shrink-0" />
+          <IconCamera className="h-8 w-8 sm:h-11 sm:w-11 md:h-13 md:w-13 shrink-0" />
           <span>เริ่มถ่ายรูป</span>
           <span className="transition-transform duration-300 group-hover:translate-x-2">→</span>
         </Link>

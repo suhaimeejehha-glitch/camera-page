@@ -36,20 +36,20 @@ export function BoothHeader({
       <div
         className={`flex items-center justify-between gap-3 border-b pb-2 sm:pb-3 ${borderClass}`}
       >
-        <div className="flex items-center gap-2.5 sm:gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           {backHref ? (
             <Link
               href={backHref}
-              className={`inline-flex h-11 sm:h-12 items-center justify-center rounded-full border-2 px-4 sm:px-6 text-sm sm:text-base font-black tracking-wider uppercase transition active:scale-95 touch-manipulation cursor-pointer ${backBtnClass}`}
+              className={`inline-flex h-12 sm:h-[clamp(48px,6.2dvh,64px)] items-center justify-center rounded-full border-2 px-6 sm:px-8 text-base sm:text-lg lg:text-xl font-black tracking-wider uppercase transition active:scale-95 touch-manipulation cursor-pointer ${backBtnClass}`}
             >
-              ← Back
+              ← ย้อนกลับ
             </Link>
           ) : null}
 
           <div
-            className={`inline-flex items-center gap-2.5 sm:gap-3 font-black tracking-wider uppercase text-sm sm:text-lg ${brandTextClass}`}
+            className={`inline-flex items-center gap-2.5 sm:gap-3 font-black tracking-wider uppercase text-sm sm:text-lg lg:text-xl ${brandTextClass}`}
           >
-            <span className="inline-flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-red-700 border border-amber-400/50 text-amber-300 shadow-md shadow-red-700/40">
+            <span className="inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-red-700 border border-amber-400/50 text-amber-300 shadow-md shadow-red-700/40">
               <IconAperture className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
             <span className="hidden xs:inline">{brandName}</span>
@@ -66,7 +66,7 @@ export function BoothHeader({
               return (
                 <div key={stepNum} className="flex items-center gap-1.5 sm:gap-2">
                   <span
-                    className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full font-mono text-xs sm:text-base font-black transition ${
+                    className={`flex h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full font-mono text-xs sm:text-base lg:text-lg font-black transition ${
                       isCurrent
                         ? "bg-red-700 text-amber-200 border-2 border-amber-300 shadow-md shadow-red-700/50 scale-110"
                         : isDone

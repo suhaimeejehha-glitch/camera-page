@@ -525,7 +525,7 @@ export function ResultClient() {
                         setDriveError(null);
                         setDriveRetryCount((c) => c + 1);
                       }}
-                      className="rounded-xl bg-red-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-600 cursor-pointer"
+                      className="rounded-xl bg-red-700 px-6 py-3 text-base font-black text-white hover:bg-red-600 touch-manipulation cursor-pointer"
                     >
                       ลองใหม่
                     </button>
@@ -576,7 +576,7 @@ export function ResultClient() {
                   <button
                     type="button"
                     onClick={() => handleSelectTheme("none")}
-                    className="rounded-full border border-rose-500/50 bg-rose-950/50 px-4 py-1.5 font-mono text-xs sm:text-sm font-bold text-rose-300 transition hover:bg-rose-900/70 active:scale-95 touch-manipulation cursor-pointer"
+                    className="rounded-full border-2 border-rose-500/60 bg-rose-950/60 px-5 py-2 font-mono text-sm sm:text-base font-black text-rose-200 transition hover:bg-rose-900/70 active:scale-95 touch-manipulation cursor-pointer"
                   >
                     ล้างสติกเกอร์
                   </button>
@@ -597,14 +597,14 @@ export function ResultClient() {
 
         {/* แถบปุ่ม Print และ เสร็จสิ้น ด้านล่าง */}
         <div className="flex w-full max-w-7xl shrink-0 items-center justify-end gap-4 pt-2">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={handlePrint}
               disabled={isPrinting || photos.length === 0}
-              className="inline-flex h-14 sm:h-[clamp(56px,7dvh,72px)] items-center justify-center gap-2.5 rounded-full bg-white px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/20"
+              className="inline-flex h-15 sm:h-[clamp(64px,8.8dvh,92px)] min-w-[220px] sm:min-w-[clamp(260px,22vw,360px)] items-center justify-center gap-3 rounded-full bg-white px-9 sm:px-14 text-lg sm:text-[clamp(20px,2.5dvh,28px)] font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/25"
             >
-              <IconPrinter className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
+              <IconPrinter className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />
               <span>{isPrinting ? "กำลังเตรียมพิมพ์..." : "สั่งพิมพ์ (PRINT)"}</span>
             </button>
 
@@ -612,10 +612,10 @@ export function ResultClient() {
               <button
                 type="button"
                 onClick={handleFinishSession}
-                className="inline-flex h-14 sm:h-[clamp(56px,7dvh,72px)] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-11 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
+                className="inline-flex h-15 sm:h-[clamp(64px,8.8dvh,92px)] min-w-[190px] sm:min-w-[clamp(230px,20vw,320px)] items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-9 sm:px-12 text-lg sm:text-[clamp(20px,2.5dvh,28px)] font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/60 touch-manipulation cursor-pointer"
               >
                 <span>เสร็จสิ้น ({postPrintSeconds}s)</span>
-                <IconArrowRight className="h-5 w-5 shrink-0" />
+                <IconArrowRight className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />
               </button>
             ) : null}
           </div>

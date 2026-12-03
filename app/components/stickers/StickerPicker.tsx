@@ -27,7 +27,7 @@ export function StickerPicker({
             key={theme.id}
             type="button"
             onClick={() => onSelectTheme(theme.id)}
-            className={`relative flex min-h-20 sm:min-h-24 flex-col justify-between rounded-2xl border-2 p-3 text-left transition-all duration-200 active:scale-95 touch-manipulation cursor-pointer ${
+            className={`relative flex min-h-24 sm:min-h-[clamp(100px,13dvh,136px)] flex-col justify-between rounded-2xl border-2 p-3.5 sm:p-4 text-left transition-all duration-200 active:scale-95 touch-manipulation cursor-pointer ${
               isActive
                 ? "border-amber-400 bg-gradient-to-br from-red-950/90 via-red-900/60 to-zinc-900 text-white shadow-[0_0_22px_rgba(245,158,11,0.4)] ring-2 ring-amber-300/40"
                 : "border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800/90"

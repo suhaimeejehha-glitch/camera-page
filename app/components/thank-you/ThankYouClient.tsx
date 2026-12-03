@@ -100,7 +100,7 @@ export function ThankYouClient() {
           <button
             type="button"
             onClick={handleFinish}
-            className="mt-2 inline-flex h-16 sm:h-18 lg:h-20 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-amber-100 uppercase shadow-2xl shadow-red-700/50 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/40 touch-manipulation cursor-pointer"
+            className="mt-2 inline-flex h-16 sm:h-[clamp(68px,9.2dvh,96px)] w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-amber-100 uppercase shadow-2xl shadow-red-700/50 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/50 touch-manipulation cursor-pointer"
           >
             กลับหน้าแรก →
           </button>

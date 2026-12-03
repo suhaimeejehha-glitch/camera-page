@@ -392,7 +392,7 @@ export function BoothClient() {
           <button
             type="button"
             onClick={() => setShowPreviewModal(true)}
-            className="inline-flex landscape:hidden h-10 sm:h-12 items-center gap-1.5 rounded-full border border-amber-400/60 bg-amber-500/20 px-3 sm:px-4 text-xs sm:text-sm font-bold text-amber-200 shadow-md active:scale-90 touch-manipulation cursor-pointer"
+            className="inline-flex landscape:hidden h-11 sm:h-12 items-center gap-1.5 rounded-full border-2 border-amber-400/60 bg-amber-500/20 px-4 sm:px-5 text-xs sm:text-sm font-bold text-amber-200 shadow-md active:scale-90 touch-manipulation cursor-pointer"
           >
             <IconFilm className="h-4 w-4 shrink-0" />
             <span>พรีวิว ({photos.length}/{frame.shotCount})</span>
@@ -403,9 +403,9 @@ export function BoothClient() {
             type="button"
             onClick={handleToggleCamera}
             title="สลับกล้องหน้า/หลัง"
-            className="inline-flex h-10 sm:h-[clamp(44px,5.6dvh,56px)] items-center gap-1.5 sm:gap-2 rounded-full border border-white/20 bg-zinc-900/90 px-4 sm:px-5 text-xs sm:text-sm lg:text-base font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
+            className="inline-flex h-11 sm:h-[clamp(48px,6dvh,64px)] items-center gap-2 rounded-full border-2 border-white/25 bg-zinc-900/90 px-4 sm:px-6 text-xs sm:text-base lg:text-lg font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
           >
-            <IconSwitchCamera className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+            <IconSwitchCamera className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
             <span className="hidden sm:inline">สลับกล้อง</span>
           </button>
 
@@ -414,13 +414,13 @@ export function BoothClient() {
             type="button"
             onClick={() => setIsMirrored((prev) => !prev)}
             title="สลับกระจกสะท้อน"
-            className={`inline-flex h-10 sm:h-[clamp(44px,5.6dvh,56px)] items-center gap-1.5 sm:gap-2 rounded-full border px-4 sm:px-5 text-xs sm:text-sm lg:text-base font-bold shadow-md backdrop-blur-md transition active:scale-90 touch-manipulation cursor-pointer ${
+            className={`inline-flex h-11 sm:h-[clamp(48px,6dvh,64px)] items-center gap-2 rounded-full border-2 px-4 sm:px-6 text-xs sm:text-base lg:text-lg font-bold shadow-md backdrop-blur-md transition active:scale-90 touch-manipulation cursor-pointer ${
               isMirrored
                 ? "border-amber-400 bg-red-950/80 text-amber-200 ring-2 ring-amber-400/50"
-                : "border-white/20 bg-zinc-900/90 text-zinc-300"
+                : "border-white/25 bg-zinc-900/90 text-zinc-300"
             }`}
           >
-            <IconFlipHorizontal className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+            <IconFlipHorizontal className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
             <span className="hidden sm:inline">กระจก:</span>
             <span>{isMirrored ? "เปิด" : "ปิด"}</span>
           </button>
@@ -478,18 +478,18 @@ export function BoothClient() {
                 onClick={handleStartAutoShoot}
                 disabled={!isCameraReady}
                 aria-label="Start Continuous Shooting"
-                className="group relative flex h-20 w-20 sm:h-[clamp(88px,11.5dvh,124px)] sm:w-[clamp(88px,11.5dvh,124px)] items-center justify-center rounded-full border-4 border-amber-200 bg-gradient-to-tr from-red-700 via-red-600 to-amber-500 text-amber-100 shadow-2xl shadow-red-700/70 transition active:scale-90 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 select-none touch-manipulation cursor-pointer ring-4 ring-amber-400/40"
+                className="group relative flex h-22 w-22 sm:h-[clamp(92px,12.5dvh,136px)] sm:w-[clamp(92px,12.5dvh,136px)] items-center justify-center rounded-full border-4 border-amber-200 bg-gradient-to-tr from-red-700 via-red-600 to-amber-500 text-amber-100 shadow-2xl shadow-red-700/70 transition active:scale-90 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 select-none touch-manipulation cursor-pointer ring-4 ring-amber-400/40"
               >
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className="h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 transition group-active:scale-90"
+                  className="h-11 w-11 sm:h-13 sm:w-13 lg:h-15 lg:w-15 transition group-active:scale-90"
                   aria-hidden="true"
                 >
                   <path d="M9 3L7.17 5H4C2.9 5 2 5.9 2 7V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V7C22 5.9 21.1 5 20 5H16.83L15 3H9ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18ZM12 10C10.34 10 9 11.34 9 13C9 14.66 10.34 16 12 16C13.66 16 15 14.66 15 13C15 11.34 13.66 10 12 10Z" />
                 </svg>
               </button>
-              <span className="rounded-full bg-black/85 px-5 py-1.5 font-black text-xs sm:text-sm lg:text-base text-amber-200 backdrop-blur-md shadow-xl border border-amber-300/30 text-center">
+              <span className="rounded-full bg-black/85 px-6 py-1.5 font-black text-xs sm:text-base lg:text-lg text-amber-200 backdrop-blur-md shadow-xl border border-amber-300/30 text-center">
                 แตะเพื่อถ่าย
               </span>
             </div>
@@ -498,9 +498,9 @@ export function BoothClient() {
               <button
                 type="button"
                 onClick={stopShooting}
-                className="inline-flex items-center gap-1.5 rounded-full border border-red-500/70 bg-black/85 px-5 py-2 text-xs sm:text-sm font-bold text-red-300 backdrop-blur-md shadow-md transition active:scale-95 hover:bg-red-950 hover:text-white cursor-pointer"
+                className="inline-flex h-12 sm:h-14 items-center gap-2 rounded-full border-2 border-red-500/70 bg-black/85 px-7 text-sm sm:text-lg font-black text-red-300 backdrop-blur-md shadow-md transition active:scale-95 hover:bg-red-950 hover:text-white touch-manipulation cursor-pointer"
               >
-                <IconClose className="h-4 w-4" />
+                <IconClose className="h-5 w-5" />
                 <span>ยกเลิก</span>
               </button>
             </div>
@@ -583,14 +583,14 @@ export function BoothClient() {
                 key={tone.id}
                 type="button"
                 onClick={() => setSelectedToneId(tone.id)}
-                className={`flex h-10 sm:h-[clamp(44px,5.6dvh,56px)] shrink-0 items-center gap-2 rounded-full border-2 px-4 sm:px-5 text-xs sm:text-sm lg:text-base font-black transition active:scale-95 touch-manipulation cursor-pointer ${
+                className={`flex h-11 sm:h-[clamp(48px,6.2dvh,64px)] shrink-0 items-center gap-2.5 rounded-full border-2 px-5 sm:px-6 text-sm sm:text-base lg:text-lg font-black transition active:scale-95 touch-manipulation cursor-pointer ${
                   isSelected
                     ? "border-red-600 bg-red-950/70 text-amber-100 shadow-lg ring-3 ring-amber-400/40"
                     : "border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:border-zinc-700 hover:text-white"
                 }`}
               >
                 <span
-                  className="h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full border border-white/60 shrink-0 shadow-xs"
+                  className="h-4 w-4 sm:h-4.5 sm:w-4.5 rounded-full border border-white/60 shrink-0 shadow-xs"
                   style={{ backgroundColor: tone.previewColor }}
                 />
                 <span>{tone.name}</span>
@@ -601,23 +601,23 @@ export function BoothClient() {
       </div>
 
       {/* 4. Bottom Footer: ปุ่มซ้าย-ขวาสมดุลทรงแคปซูล */}
-      <div className="flex w-full shrink-0 items-center justify-between gap-3 border-t border-zinc-800/80 pt-2.5 pb-1">
+      <div className="flex w-full shrink-0 items-center justify-between gap-4 border-t border-zinc-800/80 pt-2.5 pb-1">
         <Link
           href={`/frames?shots=${shots}&orientation=${orientation}`}
           onClick={stopShooting}
-          className="inline-flex h-13 sm:h-[clamp(54px,6.8dvh,68px)] items-center justify-center gap-2 rounded-full border-2 border-zinc-700 bg-zinc-900 px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-bold text-zinc-200 shadow-md transition active:scale-95 hover:border-zinc-500 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
+          className="inline-flex h-15 sm:h-[clamp(64px,8.6dvh,90px)] min-w-[165px] sm:min-w-[clamp(200px,18vw,280px)] items-center justify-center gap-3 rounded-full border-3 border-zinc-600 bg-zinc-900 px-8 sm:px-12 text-lg sm:text-[clamp(20px,2.4dvh,26px)] font-black text-zinc-100 shadow-md transition active:scale-95 hover:border-zinc-400 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
         >
-          <IconArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+          <IconArrowLeft className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />
           <span>เปลี่ยนกรอบ</span>
         </Link>
 
         {canProceed ? (
           <Link
             href={`/result?frame=${frame.id}&shots=${shots}&orientation=${orientation}`}
-            className="inline-flex h-13 sm:h-[clamp(54px,6.8dvh,68px)] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
+            className="inline-flex h-15 sm:h-[clamp(64px,8.6dvh,90px)] min-w-[230px] sm:min-w-[clamp(270px,25vw,380px)] items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-9 sm:px-14 text-lg sm:text-[clamp(22px,2.6dvh,30px)] font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/60 touch-manipulation cursor-pointer"
           >
             <span>แต่งรูป &amp; สั่งพิมพ์</span>
-            <IconArrowRight className="h-5 w-5 shrink-0" />
+            <IconArrowRight className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />
           </Link>
         ) : isShooting ? (
           <div className="text-sm sm:text-base lg:text-lg font-black text-amber-300 animate-pulse">

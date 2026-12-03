@@ -51,20 +51,20 @@ export function StampCardView({
         {isRedeemable ? (
           <div className="flex flex-col gap-1">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-emerald-600">
-              สะสมครบ 10 แต้มแล้ว
+              ครบ 10 แต้มแล้ว
             </h2>
             <p className="text-base sm:text-xl font-bold text-stone-700">
-              คุณได้รับสิทธิ์ถ่ายฟรี 1 ครั้ง (แลกใช้ได้ในรอบถัดไป)
+              รับสิทธิ์ถ่ายฟรี 1 ครั้งในรอบถัดไป
             </p>
           </div>
         ) : (
           <div className="flex flex-col gap-1">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900">
-              {newlyAdded ? "สะสมแต้มสำเร็จ +1 แต้ม" : "บัตรสะสมแต้มสมาชิก"}
+              {newlyAdded ? "สะสมแต้ม +1 แล้ว" : "บัตรสะสมแต้ม"}
             </h2>
             <p className="text-sm sm:text-lg font-bold text-stone-600">
-              ตอนนี้มี <span className="text-red-700 font-black text-xl">{currentPoints}</span> / 10 แต้ม
-              (ขาดอีก <span className="text-red-700 font-black text-xl">{remainingNeeded}</span> ครั้ง แลกถ่ายฟรี)
+              <span className="text-red-700 font-black text-xl">{currentPoints}</span> / 10 แต้ม
+              • ขาดอีก <span className="text-red-700 font-black text-xl">{remainingNeeded}</span> ครั้ง
             </p>
           </div>
         )}
@@ -78,11 +78,11 @@ export function StampCardView({
               <IconAperture className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <span className="font-mono text-xs sm:text-sm md:text-base font-black tracking-wider text-stone-800 uppercase">
-              STUDIO BOOTH REWARDS
+              MEMBER STAMP
             </span>
           </div>
           <span className="rounded-full bg-red-700/15 px-3 py-1 font-mono text-xs sm:text-sm font-black text-red-800">
-            10 ช็อต ฟรี 1 ใบ
+            10 ฟรี 1
           </span>
         </div>
 
@@ -111,22 +111,22 @@ export function StampCardView({
                 {isStamped ? (
                   <div className="flex flex-col items-center justify-center gap-0.5">
                     {isFreeSlot ? (
-                      <IconCrown className="h-5 w-5 sm:h-6 sm:w-6" />
+                      <IconCrown className="h-6 w-6 sm:h-8 sm:w-8" />
                     ) : (
-                      <IconCamera className="h-5 w-5 sm:h-6 sm:w-6" />
+                      <IconCamera className="h-6 w-6 sm:h-7 sm:w-7" />
                     )}
-                    <span className="font-mono text-[9px] sm:text-[10px] font-black tracking-tighter">
+                    <span className="font-mono text-[10px] sm:text-xs font-black tracking-tighter">
                       {isFreeSlot ? "FREE" : `#${slotNumber}`}
                     </span>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center gap-0.5">
                     {isFreeSlot ? (
-                      <IconGift className="h-4 w-4 sm:h-5 sm:w-5 opacity-60" />
+                      <IconGift className="h-5 w-5 sm:h-6 sm:w-6 opacity-60" />
                     ) : (
-                      <span className="h-2.5 w-2.5 rounded-full border border-stone-300" />
+                      <span className="h-3 w-3 rounded-full border border-stone-300" />
                     )}
-                    <span className="font-mono text-[9px] sm:text-[10px] font-bold text-stone-400">
+                    <span className="font-mono text-[10px] sm:text-xs font-bold text-stone-400">
                       {isFreeSlot ? "FREE" : slotNumber}
                     </span>
                   </div>
@@ -144,7 +144,7 @@ export function StampCardView({
           onClick={onProceed}
           className="inline-flex h-16 sm:h-18 md:h-20 w-full items-center justify-center rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl md:text-3xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
         >
-          ไปเลือกกรอบรูปต่อ ({countdown}s) →
+          ไปต่อ ({countdown}s) →
         </button>
 
         {/* ปุ่มทดสอบ */}

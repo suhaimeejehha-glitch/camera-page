@@ -379,7 +379,7 @@ export function BoothClient() {
           <div className="flex items-center gap-1.5 rounded-full border border-amber-400/60 bg-amber-500/20 px-2.5 sm:px-3 py-1 font-bold text-[11px] sm:text-xs text-amber-200 shadow-xs">
             <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
             <span>
-              ช็อตที่ {photos.length < frame.shotCount ? photos.length + 1 : frame.shotCount}/{frame.shotCount}
+              ช็อต {photos.length < frame.shotCount ? photos.length + 1 : frame.shotCount}/{frame.shotCount}
             </span>
           </div>
         </div>
@@ -488,7 +488,7 @@ export function BoothClient() {
                 </svg>
               </button>
               <span className="rounded-full bg-black/85 px-5 py-1.5 font-black text-xs sm:text-sm lg:text-base text-amber-200 backdrop-blur-md shadow-xl border border-amber-300/30 text-center">
-                แตะเพื่อเริ่มถ่ายรูป
+                แตะเพื่อถ่าย
               </span>
             </div>
           ) : isShooting ? (
@@ -499,7 +499,7 @@ export function BoothClient() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-red-500/70 bg-black/85 px-5 py-2 text-xs sm:text-sm font-bold text-red-300 backdrop-blur-md shadow-md transition active:scale-95 hover:bg-red-950 hover:text-white cursor-pointer"
               >
                 <IconClose className="h-4 w-4" />
-                <span>หยุดการถ่าย (Cancel)</span>
+                <span>ยกเลิก</span>
               </button>
             </div>
           ) : null}
@@ -513,7 +513,7 @@ export function BoothClient() {
           <div className="flex w-full items-center justify-between px-1">
             <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black tracking-wider text-amber-400 uppercase">
               <IconFilm className="h-4 w-4" />
-              <span>STRIP PREVIEW</span>
+              <span>PREVIEW</span>
             </span>
             <span className="text-xs sm:text-sm font-black text-zinc-200">
               {photos.length} / {frame.shotCount}
@@ -564,9 +564,7 @@ export function BoothClient() {
           </div>
 
           <span className="text-xs font-bold text-zinc-400 text-center">
-            {orientation === "vertical"
-              ? "พิมพ์ 2 แถบคู่ (Dual Strip ซ้าย-ขวา)"
-              : "พิมพ์ 2 แถบคู่ (Dual Strip บน-ล่าง)"}
+            พิมพ์คู่ 2 แถบ
           </span>
         </div>
 
@@ -607,7 +605,7 @@ export function BoothClient() {
           onClick={stopShooting}
           className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-zinc-700 bg-zinc-900 px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-black text-zinc-200 shadow-md transition active:scale-95 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
         >
-          ← เปลี่ยนกรอบ (Back)
+          ← เปลี่ยนกรอบ
         </Link>
 
         {canProceed ? (
@@ -615,15 +613,15 @@ export function BoothClient() {
             href={`/result?frame=${frame.id}&shots=${shots}&orientation=${orientation}`}
             className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-amber-100 uppercase shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
           >
-            ไปแต่งรูป & ปริ้นต์ (Next) →
+            แต่งรูป &amp; สั่งพิมพ์ →
           </Link>
         ) : isShooting ? (
           <div className="text-sm sm:text-base lg:text-lg font-black text-amber-300 animate-pulse">
-            กำลังถ่ายรูปต่อเนื่อง...
+            กำลังถ่ายภาพ...
           </div>
         ) : (
           <div className="text-sm sm:text-base lg:text-lg font-black text-amber-300">
-            แตะชัตเตอร์เพื่อเริ่มถ่าย {frame.shotCount} ช็อตต่อเนื่อง
+            แตะชัตเตอร์เพื่อถ่าย {frame.shotCount} ช็อต
           </div>
         )}
       </div>
@@ -674,9 +672,7 @@ export function BoothClient() {
             </div>
 
             <span className="text-[11px] text-zinc-400 text-center">
-              {orientation === "vertical"
-                ? "พิมพ์ 2 แถบคู่ (Dual Strip ซ้าย-ขวา)"
-                : "พิมพ์ 2 แถบคู่ (Dual Strip บน-ล่าง)"}
+              พิมพ์คู่ 2 แถบ
             </span>
 
             <button

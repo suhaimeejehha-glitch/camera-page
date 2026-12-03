@@ -499,16 +499,16 @@ export function ResultClient() {
               </div>
             )}
             <p className="text-center text-xs sm:text-sm font-bold text-zinc-400">
-              พรีวิวภาพพร้อมธีมสติกเกอร์ (พิมพ์ 2 แถบคู่กัน)
+              พิมพ์คู่ 2 แถบ (4×6 นิ้ว)
             </p>
           </div>
 
-          {/* ฝั่งขวา: QR Code + สติกเกอร์ + สั่งปริ้นต์ ในดีไซน์ Dark Studio Kiosk */}
+          {/* ฝั่งขวา: QR Code + สติกเกอร์ + สั่งปริ้นต์ */}
           <div className="flex max-h-full w-full flex-1 flex-col gap-3 overflow-y-auto rounded-[32px] sm:rounded-[36px] border-2 border-zinc-800 bg-zinc-900/90 p-4 sm:p-5 shadow-2xl backdrop-blur-md landscape:max-w-xl landscape:max-h-[82dvh] portrait:max-h-none md:portrait:max-h-[48dvh]">
             
-            {/* โซนบน: QR Code ตรงกลาง ขนาดใหญ่ชัดเจนสำหรับมือถือสแกน */}
-            <div className="flex flex-col items-center justify-center gap-2 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-3 sm:p-4 text-center shadow-lg">
-              <div className="flex h-36 w-36 sm:h-44 sm:w-44 items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
+            {/* โซนบน: QR Code */}
+            <div className="flex flex-col items-center justify-center gap-2.5 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-4 sm:p-5 text-center shadow-lg">
+              <div className="flex h-40 w-40 sm:h-48 sm:w-48 items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2.5 shadow-md">
                 {driveQr ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -541,44 +541,36 @@ export function ResultClient() {
               </div>
 
               <p className="text-xs sm:text-sm font-bold text-zinc-300">
-                สแกนด้วยมือถือเพื่อเปิดโฟลเดอร์ Google Drive และดาวน์โหลดภาพ + วิดีโอ
+                สแกนรับรูป &amp; วิดีโอ (Google Drive)
               </p>
 
-              {/* สถานะการประมวลผลและการพร้อมสแกน */}
-              <div className="flex flex-col items-center justify-center gap-1.5 pt-1 text-xs">
+              {/* สถานะการซิงค์ */}
+              <div className="flex flex-col items-center justify-center gap-1.5 pt-0.5 text-xs">
                 {videoStatus === "ready" && !isFileSyncing ? (
-                  <>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1.5 font-mono font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
-                      <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                      <span>ภาพปริ้นต์ + วิดีโอ พร้อมแล้วใน Google Drive</span>
-                    </span>
-                    <span className="text-[11px] text-zinc-400">
-                      (หากเปิดบนมือถือแล้วยังไม่เห็น ให้ปัดหน้าจอมือถือลงเพื่อรีเฟรช 1 ครั้ง)
-                    </span>
-                  </>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1.5 font-mono font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
+                    <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <span>ไฟล์พร้อมดาวน์โหลดแล้ว</span>
+                  </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1.5 font-mono font-bold text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
                     <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
-                    กำลังบันทึกภาพและวิดีโอลง Google Drive... (รอสักครู่)
+                    กำลังอัปโหลดไฟล์...
                   </span>
                 )}
               </div>
 
-              {/* คำแนะนำสำหรับลูกค้าในการเซฟวิดีโอ */}
-              <div className="mt-1 flex flex-col gap-0.5 rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5 text-left text-[11px] text-zinc-400 w-full max-w-sm">
-                <span className="inline-flex items-center gap-1.5 font-bold text-amber-300">
-                  <IconInfo className="h-3.5 w-3.5 shrink-0" />
-                  <span>วิธีเซฟวิดีโอลงมือถือ:</span>
-                </span>
-                <span>หากหน้าจอ Drive ขึ้นว่า &ldquo;กำลังประมวลผลวิดีโอ&rdquo; ให้แตะจุด 3 จุด (···) มุมบนขวา แล้วเลือก &ldquo;ดาวน์โหลด&rdquo; หรือ &ldquo;ส่งสำเนา → บันทึกวิดีโอ&rdquo; เพื่อเปิดเล่นในมือถือได้ทันทีครับ</span>
+              {/* ทิปสั้น 1 บรรทัด */}
+              <div className="mt-0.5 flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900/90 border border-zinc-800 px-3 py-1.5 text-[11px] text-zinc-400 w-full max-w-sm">
+                <IconInfo className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+                <span>ถ้าวิดีโอยังไม่เล่น กด <strong className="text-zinc-200">···</strong> มุมขวา → ดาวน์โหลด</span>
               </div>
             </div>
 
-            {/* โซนเลือกธีมสติกเกอร์สำเร็จรูป (1-Tap Auto Theme) */}
+            {/* โซนเลือกธีมสติกเกอร์สำเร็จรูป */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
                 <span className="font-mono text-xs sm:text-sm font-black tracking-wider text-amber-400 uppercase">
-                  STICKER THEMES • เลือกธีมสติกเกอร์สำเร็จรูป (กดทีเดียวจัดวางทั้งรูป)
+                  STICKER THEMES
                 </span>
                 {placedStickers.length > 0 ? (
                   <button
@@ -586,7 +578,7 @@ export function ResultClient() {
                     onClick={() => handleSelectTheme("none")}
                     className="font-mono text-xs sm:text-sm font-bold text-rose-400 transition hover:underline cursor-pointer"
                   >
-                    ล้างสติกเกอร์ออก
+                    ล้างสติกเกอร์
                   </button>
                 ) : null}
               </div>
@@ -613,7 +605,7 @@ export function ResultClient() {
               className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center gap-2.5 rounded-2xl sm:rounded-3xl bg-white px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/20"
             >
               <IconPrinter className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
-              <span>{isPrinting ? "กำลังเตรียมการพิมพ์..." : "สั่งพิมพ์รูป (PRINT)"}</span>
+              <span>{isPrinting ? "กำลังเตรียมพิมพ์..." : "สั่งพิมพ์ (PRINT)"}</span>
             </button>
 
             {hasPrinted ? (

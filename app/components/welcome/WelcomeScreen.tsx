@@ -35,7 +35,7 @@ export function WelcomeScreen() {
           <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-red-700 text-amber-300 shadow-lg shadow-red-700/50 border border-amber-400/50">
             <IconAperture className="h-6 w-6" />
           </span>
-          <span className="tracking-wider">STUDIO BOOTH // READY</span>
+          <span className="tracking-wider">STUDIO BOOTH</span>
         </div>
 
         <FullscreenButton />
@@ -43,10 +43,10 @@ export function WelcomeScreen() {
 
       {/* โซนกลาง: หัวข้อขนาดใหญ่สะดุดตา + จุดเด่น + ปุ่มกดทัชสกรีนขนาดใหญ่พิเศษ */}
       <main className="relative z-10 flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-6 sm:gap-8 md:gap-10 text-center my-auto">
-        {/* ป้ายแสดงราคาและจุดเด่นสไตล์ Marquee */}
+        {/* ป้ายแสดงราคา */}
         <div className="inline-flex items-center gap-2 rounded-full border-2 border-amber-400/60 bg-red-950/80 px-8 py-2.5 sm:px-10 sm:py-3 text-sm sm:text-base md:text-lg font-black tracking-widest text-amber-200 uppercase shadow-xl shadow-red-950/50 backdrop-blur-md">
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_#f59e0b]" />
-          <span>CAPTURE • PRINT • SHARE • 190 THB</span>
+          <span>190 THB • PRINT &amp; DIGITAL</span>
         </div>
 
         {/* ชื่อบูธขนาดใหญ่เต็มตา คมชัดทุกมุมมอง */}
@@ -55,25 +55,25 @@ export function WelcomeScreen() {
             STUDIO <span className="bg-gradient-to-r from-red-500 via-amber-400 to-amber-200 bg-clip-text text-transparent drop-shadow-[0_0_45px_rgba(245,158,11,0.7)]">BOOTH</span>
           </h1>
           <p className="mx-auto max-w-none text-base sm:text-xl md:text-2xl lg:text-[28px] font-semibold text-zinc-200 leading-relaxed drop-shadow whitespace-normal sm:whitespace-nowrap">
-            เลือกแนวกรอบ แต่งโทนภาพ แล้วรับรูปปริ้นต์พร้อมไฟล์ภาพและวิดีโอได้ทันที
+            ถ่ายภาพ ปริ้นต์สตริป และรับไฟล์ดิจิทัลผ่าน QR ทันที
           </p>
         </div>
 
-        {/* ปุ่มเริ่มถ่ายรูปขนาดใหญ่พิเศษสำหรับหน้าจอสัมผัส (ทัชง่ายจากทุกระยะ) */}
+        {/* ปุ่มเริ่มถ่ายรูปขนาดใหญ่พิเศษสำหรับหน้าจอสัมผัส */}
         <Link
           href="/payment"
-          className="group relative mt-3 sm:mt-6 inline-flex h-18 sm:h-24 md:h-28 items-center justify-center gap-3 sm:gap-5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-20 md:px-28 text-xl sm:text-3xl md:text-4xl font-black tracking-wider text-white uppercase shadow-[0_0_55px_rgba(185,28,28,0.65)] transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-[0_0_80px_rgba(245,158,11,0.75)] border-4 border-amber-300/80 touch-manipulation cursor-pointer"
+          className="group relative mt-3 sm:mt-6 inline-flex h-20 sm:h-24 md:h-28 min-w-[280px] sm:min-w-[460px] md:min-w-[540px] items-center justify-center gap-4 sm:gap-5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-16 md:px-20 text-2xl sm:text-3xl md:text-4xl font-black tracking-wider text-white uppercase shadow-[0_0_55px_rgba(185,28,28,0.65)] transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-[0_0_80px_rgba(245,158,11,0.75)] border-4 border-amber-300/80 touch-manipulation cursor-pointer"
         >
-          <IconCamera className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 shrink-0" />
-          <span>แตะเพื่อเริ่มถ่ายรูป</span>
+          <IconCamera className="h-9 w-9 sm:h-11 sm:w-11 md:h-13 md:w-13 shrink-0" />
+          <span>เริ่มถ่ายรูป</span>
           <span className="transition-transform duration-300 group-hover:translate-x-2">→</span>
         </Link>
       </main>
 
-      {/* แถบล่าง: คำแนะนำการใช้งาน */}
+      {/* แถบล่าง */}
       <footer className="relative z-10 flex flex-col items-center gap-1.5 text-center pb-1">
         <p className="font-mono text-xs sm:text-sm md:text-base tracking-widest text-zinc-400 uppercase font-black">
-          TOUCH TO START • PROMPTPAY QR &amp; MEMBER STAMP (10 FREE 1)
+          TOUCH TO START • 10 FREE 1 REWARD
         </p>
       </footer>
     </div>

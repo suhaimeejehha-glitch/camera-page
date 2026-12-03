@@ -143,7 +143,7 @@ export function TouchNumpad({
             </span>
           ) : (
             <span className="text-lg sm:text-xl md:text-2xl font-bold text-stone-400">
-              แตะเบอร์โทรศัพท์ 10 หลัก
+              เบอร์โทรศัพท์ 10 หลัก
             </span>
           )}
         </div>

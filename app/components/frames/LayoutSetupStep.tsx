@@ -7,29 +7,26 @@ import { clearMotionFrames, clearSessionPhotos } from "@/lib/mediaStore";
 import type { LayoutOrientation, ShotCount } from "@/types/photobooth";
 
 const SHOT_OPTIONS: { count: ShotCount; label: string; desc: string }[] = [
-  { count: 1, label: "1 รูป", desc: "ภาพเดี่ยวเต็มใบ" },
-  { count: 2, label: "2 รูป", desc: "คู่ 2 ช็อต" },
-  { count: 3, label: "3 รูป", desc: "แถบ 3 ช็อต" },
-  { count: 4, label: "4 รูป", desc: "แถบ 4 ช็อตยอดฮิต" },
+  { count: 1, label: "1 ช็อต", desc: "ภาพเดี่ยว" },
+  { count: 2, label: "2 ช็อต", desc: "2 แอ็กชัน" },
+  { count: 3, label: "3 ช็อต", desc: "3 แอ็กชัน" },
+  { count: 4, label: "4 ช็อต", desc: "4 แอ็กชัน" },
 ];
 
 const ORIENTATION_OPTIONS: {
   value: LayoutOrientation;
   label: string;
   sub: string;
-  desc: string;
 }[] = [
   {
     value: "vertical",
     label: "แนวตั้ง",
-    sub: "Vertical Strip",
-    desc: "แถบรูปแนวตั้งเรียงลงล่าง คลาสสิกยอดฮิต",
+    sub: "VERTICAL 2×6 INCH",
   },
   {
     value: "horizontal",
     label: "แนวนอน",
-    sub: "Horizontal Strip",
-    desc: "แถบรูปแนวนอนกว้าง เหมาะถ่ายหลายคน",
+    sub: "HORIZONTAL 6×2 INCH",
   },
 ];
 
@@ -232,14 +229,11 @@ export function LayoutSetupStep() {
         {/* หัวข้อ */}
         <div className="flex flex-col items-center gap-1.5 text-center shrink-0">
           <span className="rounded-full border border-amber-400 bg-amber-50 px-6 py-1.5 font-mono text-xs sm:text-sm lg:text-base font-black tracking-widest text-amber-900 uppercase shadow-xs">
-            Step 1 of 2 • CHOOSE ORIENTATION
+            STEP 1 / 2
           </span>
           <h2 className="text-3xl font-black text-stone-900 sm:text-4xl lg:text-5xl tracking-tight">
-            เลือกแนวกรอบที่ต้องการ
+            เลือกแนวกรอบภาพ
           </h2>
-          <p className="text-base font-bold text-stone-600 sm:text-lg lg:text-xl">
-            แตะเลือก <span className="text-red-700 font-black">แนวตั้ง</span> หรือ <span className="text-red-700 font-black">แนวนอน</span> แล้วกดปุ่มถัดไป
-          </p>
         </div>
 
         {/* ตัวเลือก 2 การ์ดใหญ่เต็มจอสัมผัส */}
@@ -252,7 +246,7 @@ export function LayoutSetupStep() {
                 key={opt.value}
                 type="button"
                 onClick={() => handleSelectOrientation(opt.value)}
-                className={`group relative flex min-h-64 sm:min-h-76 lg:min-h-84 flex-col items-center justify-center gap-4 rounded-[32px] sm:rounded-[36px] border-3 bg-[#fffdfa] p-6 sm:p-8 text-center shadow-xl transition-all active:scale-[0.98] touch-manipulation cursor-pointer ${
+                className={`group relative flex min-h-72 sm:min-h-82 lg:min-h-92 flex-col items-center justify-center gap-5 rounded-[32px] sm:rounded-[36px] border-3 bg-[#fffdfa] p-7 sm:p-9 text-center shadow-xl transition-all active:scale-[0.98] touch-manipulation cursor-pointer ${
                   isSelected
                     ? "border-red-700 shadow-red-700/25 ring-4 ring-amber-400/40 bg-gradient-to-b from-amber-50/50 to-white"
                     : "border-stone-200 hover:border-amber-400"
@@ -281,9 +275,6 @@ export function LayoutSetupStep() {
                   <span className="font-mono text-sm sm:text-base font-black tracking-wider text-red-700 uppercase">
                     {opt.sub}
                   </span>
-                  <span className="mt-1 text-sm sm:text-base lg:text-lg text-stone-500 font-semibold max-w-xs">
-                    {opt.desc}
-                  </span>
                 </div>
               </button>
             );
@@ -296,7 +287,7 @@ export function LayoutSetupStep() {
             href="/payment"
             className="inline-flex h-16 sm:h-18 lg:h-20 w-40 sm:w-48 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-300 bg-white px-6 text-lg sm:text-xl font-black tracking-wider text-stone-700 uppercase shadow-md transition active:scale-95 hover:border-red-600 hover:text-red-700 touch-manipulation cursor-pointer"
           >
-            ← BACK
+            ← ย้อนกลับ
           </Link>
 
           <button
@@ -304,7 +295,7 @@ export function LayoutSetupStep() {
             onClick={() => setStep("shots")}
             className="inline-flex h-16 sm:h-18 lg:h-20 flex-1 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
           >
-            ไปเลือกจำนวนรูป • NEXT →
+            ถัดไป →
           </button>
         </div>
       </div>
@@ -316,30 +307,24 @@ export function LayoutSetupStep() {
       {/* หัวข้อ Step 2 */}
       <div className="flex flex-col items-center gap-1 text-center shrink-0">
         <span className="rounded-full border border-amber-400 bg-amber-50 px-5 py-1 font-mono text-xs sm:text-sm font-black tracking-widest text-amber-900 uppercase shadow-xs">
-          Step 2 of 2 • {orientation === "vertical" ? "แนวตั้ง (Vertical)" : "แนวนอน (Horizontal)"}
+          STEP 2 / 2 • {orientation === "vertical" ? "แนวตั้ง" : "แนวนอน"}
         </span>
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-stone-900 tracking-tight">
-          เลือกจำนวนรูป ({orientation === "vertical" ? "แนวตั้ง" : "แนวนอน"})
+          เลือกจำนวนช็อต
         </h2>
-        <p className="text-sm sm:text-base font-bold text-stone-600">
-          แตะเลือกจำนวนช็อตที่ต้องการถ่าย 1-4 รูป แล้วกดปุ่มถัดไป
-        </p>
       </div>
 
-      {/* ตัวเลือกจำนวนรูป 1-4 + พรีวิว ล็อกความสูงพอดีจอทัชสกรีน ไม่ขยับ ไม่ล้น */}
+      {/* ตัวเลือกจำนวนรูป 1-4 + พรีวิว */}
       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-5 my-auto items-stretch">
-        {/* ฝั่งซ้าย: ปุ่มเลือก 1, 2, 3, 4 รูป */}
-        <div className="flex flex-col justify-between gap-3 rounded-[32px] sm:rounded-[36px] border-2 border-stone-200 bg-[#fffdfa] p-4 sm:p-5 shadow-xl sm:col-span-7">
+        {/* ฝั่งซ้าย: ปุ่มเลือก 1, 2, 3, 4 ช็อต */}
+        <div className="flex flex-col justify-between gap-4 rounded-[32px] sm:rounded-[36px] border-2 border-stone-200 bg-[#fffdfa] p-5 sm:p-6 shadow-xl sm:col-span-7 min-h-[340px] sm:min-h-[380px] lg:min-h-[410px]">
           <div className="flex items-center justify-between">
             <p className="font-mono text-xs sm:text-sm font-black tracking-wider text-red-700 uppercase">
-              SHOT COUNT • เลือกจำนวนรูป
+              SHOT COUNT
             </p>
-            <span className="text-xs font-bold text-stone-400">
-              เลือกได้ 1 รูปแบบ
-            </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3 my-auto">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-3.5 my-auto">
             {SHOT_OPTIONS.map((opt) => {
               const active = shots === opt.count;
               return (
@@ -347,7 +332,7 @@ export function LayoutSetupStep() {
                   key={opt.count}
                   type="button"
                   onClick={() => setShots(opt.count)}
-                  className={`relative flex h-36 sm:h-42 lg:h-46 flex-col items-center justify-center gap-2 rounded-2xl border-3 p-2.5 sm:p-3 transition-all active:scale-95 touch-manipulation cursor-pointer ${
+                  className={`relative flex h-40 sm:h-46 lg:h-52 flex-col items-center justify-center gap-2.5 rounded-2xl border-3 p-3 sm:p-3.5 transition-all active:scale-95 touch-manipulation cursor-pointer ${
                     active
                       ? "border-red-700 bg-amber-50/90 text-red-700 shadow-lg shadow-red-700/20 ring-4 ring-amber-400/30"
                       : "border-stone-200 bg-white text-stone-700 hover:border-amber-400 shadow-sm"
@@ -379,24 +364,20 @@ export function LayoutSetupStep() {
               );
             })}
           </div>
-
-          <p className="text-center text-xs font-semibold text-stone-400">
-            แตะที่การ์ดเพื่อดูการจัดวางใน Layout Preview
-          </p>
         </div>
 
-        {/* ฝั่งขวา: ตัวอย่างโครงกรอบ (Preview) - ความสูงตายตัว 100% ไม่ว่าเลือกกี่รูปจะไม่ขยับ */}
-        <div className="flex flex-col items-center justify-between gap-2 rounded-[32px] sm:rounded-[36px] border-2 border-stone-200 bg-[#fffdfa] p-4 sm:p-5 shadow-xl sm:col-span-5">
+        {/* ฝั่งขวา: ตัวอย่างโครงกรอบ (Preview) */}
+        <div className="flex flex-col items-center justify-between gap-3 rounded-[32px] sm:rounded-[36px] border-2 border-stone-200 bg-[#fffdfa] p-4 sm:p-5 shadow-xl sm:col-span-5">
           <div className="text-center">
             <p className="font-mono text-xs sm:text-sm font-black tracking-widest text-red-700 uppercase">
-              LAYOUT PREVIEW
+              PREVIEW
             </p>
             <p className="font-black text-stone-900 text-lg sm:text-xl lg:text-2xl mt-0.5">
-              {shots} รูป • {orientation === "vertical" ? "แนวตั้ง" : "แนวนอน"}
+              {shots} ช็อต • {orientation === "vertical" ? "แนวตั้ง" : "แนวนอน"}
             </p>
           </div>
 
-          {/* กรอบพรีวิวที่ล็อกความสูงคงที่ ไม่ขยายเมื่อเลือก 4 รูป */}
+          {/* กรอบพรีวิวที่ล็อกความสูงคงที่ */}
           <div className="flex h-[210px] sm:h-[240px] lg:h-[260px] w-full items-center justify-center">
             <div
               className={`flex gap-2 rounded-2xl border-2 border-stone-300 bg-stone-100 p-2.5 shadow-md transition-all ${
@@ -419,27 +400,25 @@ export function LayoutSetupStep() {
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-stone-500 font-bold text-center">
-            ตัวอย่างการจัดวางภาพ {shots} ช็อตในกรอบ
-          </p>
+          <span className="h-2" />
         </div>
       </div>
 
-      {/* ปุ่ม Back และ Next ด้านล่าง - ล็อกตำแหน่งไม่ตกจอ */}
+      {/* ปุ่ม Back และ Next ด้านล่าง */}
       <div className="flex w-full items-center justify-between gap-4 max-w-6xl lg:max-w-7xl shrink-0 pt-1">
         <button
           type="button"
           onClick={() => setStep("orientation")}
           className="inline-flex h-16 sm:h-18 lg:h-20 w-40 sm:w-48 lg:w-52 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-300 bg-white px-6 text-lg sm:text-xl lg:text-2xl font-black tracking-wider text-stone-700 uppercase shadow-md transition active:scale-95 hover:border-red-600 hover:text-red-700 touch-manipulation cursor-pointer"
         >
-          ← BACK
+          ← ย้อนกลับ
         </button>
 
         <Link
           href={`/frames?shots=${shots}&orientation=${orientation}`}
           className="inline-flex h-16 sm:h-18 lg:h-20 flex-1 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
         >
-          ไปเลือกธีมกรอบรูป • NEXT →
+          เลือกกรอบรูป →
         </Link>
       </div>
     </div>

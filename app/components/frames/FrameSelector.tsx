@@ -252,25 +252,20 @@ export function FrameSelector({
         </button>
       </div>
 
-      {/* คำแนะนำ */}
-      <p className="text-center text-sm sm:text-base font-bold text-zinc-500 shrink-0">
-        แตะเลือกกรอบที่ชอบ แล้วกดปุ่มถัดไปเพื่อเริ่มถ่ายรูป
-      </p>
-
       {/* ปุ่ม Back / Next ด้านล่าง ขนาดใหญ่พอดีกับจอทัชสกรีน */}
-      <div className="flex w-full items-center justify-between gap-4 max-w-5xl shrink-0 pt-1">
+      <div className="flex w-full items-center justify-between gap-4 max-w-5xl shrink-0 pt-2">
         <Link
           href="/setup"
           className="inline-flex h-16 sm:h-18 lg:h-20 w-40 sm:w-48 lg:w-52 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-zinc-300 bg-white px-6 text-lg sm:text-xl lg:text-2xl font-black tracking-wider text-zinc-700 uppercase shadow-md transition active:scale-95 hover:border-red-400 hover:text-red-700 touch-manipulation cursor-pointer"
         >
-          ← BACK
+          ← ย้อนกลับ
         </Link>
 
         <Link
           href={`/booth?frame=${activeFrameId}&shots=${shots}&orientation=${orientation}`}
           className="inline-flex h-16 sm:h-18 lg:h-20 flex-1 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-amber-100 uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
         >
-          ไปถ่ายรูป • NEXT →
+          เริ่มถ่ายรูป →
         </Link>
       </div>
     </div>

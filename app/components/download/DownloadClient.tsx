@@ -125,7 +125,7 @@ export function DownloadClient() {
           </span>
           <span>STUDIO PHOTOBOOTH</span>
         </div>
-        <p className="text-xs text-zinc-400">บันทึกรูปภาพและวิดีโอของคุณลงในมือถือ</p>
+        <p className="text-xs text-zinc-400">ดาวน์โหลดภาพถ่ายและวิดีโอ</p>
       </header>
 
       {/* Sync Status Badge */}
@@ -133,12 +133,12 @@ export function DownloadClient() {
         {isComplete ? (
           <div className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-950/70 border border-emerald-500/40 px-4 py-2.5 text-xs font-bold text-emerald-300 shadow-lg">
             <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-            <span>ไฟล์ของคุณพร้อมดาวน์โหลดครบถ้วนแล้ว</span>
+            <span>ไฟล์พร้อมดาวน์โหลด</span>
           </div>
         ) : (
           <div className="flex items-center justify-center gap-2 rounded-2xl bg-amber-950/70 border border-amber-500/40 px-4 py-2.5 text-xs font-bold text-amber-300 shadow-lg animate-pulse">
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
-            <span>กำลังประมวลผลไฟล์เพิ่มเติม... (หน้านี้จะอัปเดตอัตโนมัติ)</span>
+            <span>กำลังเตรียมไฟล์...</span>
           </div>
         )}
       </div>
@@ -148,7 +148,7 @@ export function DownloadClient() {
         <div className="flex w-full items-center justify-between border-b border-zinc-800 pb-2">
           <div className="flex items-center gap-2">
             <IconCamera className="h-4 w-4 text-amber-400" />
-            <span className="text-sm font-bold text-white">รูปภาพ Photobooth Strip</span>
+            <span className="text-sm font-bold text-white">ภาพถ่าย (Photo Strip)</span>
           </div>
           {data?.hasPhoto && (
             <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300 border border-emerald-500/30">
@@ -175,10 +175,10 @@ export function DownloadClient() {
               className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-amber-500 font-bold text-white shadow-lg shadow-red-700/40 transition active:scale-95 text-sm"
             >
               <IconDownload className="h-4 w-4" />
-              <span>บันทึกรูปภาพลงเครื่อง (Save Photo)</span>
+              <span>ดาวน์โหลดรูปภาพ</span>
             </a>
             <span className="text-[11px] text-zinc-400">
-              * บน iPhone แตะค้างที่รูปแล้วเลือก &ldquo;เพิ่มไปยังรูปภาพ (Save Image)&rdquo;
+              iPhone: แตะค้างที่รูป → เพิ่มไปยังรูปภาพ
             </span>
           </div>
         ) : (
@@ -224,13 +224,13 @@ export function DownloadClient() {
               className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-zinc-800 border-2 border-amber-400/50 font-bold text-amber-200 shadow-lg transition active:scale-95 hover:bg-zinc-700 text-sm"
             >
               <IconDownload className="h-4 w-4" />
-              <span>บันทึกวิดีโอลงเครื่อง (Save Video)</span>
+              <span>ดาวน์โหลดวิดีโอ</span>
             </a>
           </div>
         ) : (
           <div className="flex h-36 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-zinc-800 text-center text-xs text-zinc-500">
             <div className="h-6 w-6 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
-            <span>กำลังแปลงวิดีโอภาพเคลื่อนไหว...</span>
+            <span>กำลังเตรียมวิดีโอ...</span>
           </div>
         )}
       </div>
@@ -245,11 +245,8 @@ export function DownloadClient() {
             className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-zinc-700 bg-zinc-900/90 text-xs font-bold text-zinc-300 transition hover:bg-zinc-800 hover:text-white active:scale-95"
           >
             <IconFolder className="h-4 w-4" />
-            <span>หรือเปิดโฟลเดอร์ต้นฉบับใน Google Drive</span>
+            <span>เปิดใน Google Drive</span>
           </a>
-          <span className="text-[11px] text-zinc-500">
-            รูปภาพและวิดีโอทั้งหมดถูกสำรองไว้อย่างปลอดภัยบน Google Drive
-          </span>
         </div>
       )}
     </div>

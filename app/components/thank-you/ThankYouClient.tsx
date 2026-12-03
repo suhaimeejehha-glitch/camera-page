@@ -61,7 +61,7 @@ export function ThankYouClient() {
           <span className="inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-red-700 text-amber-300 shadow-xl shadow-red-700/50 border border-amber-400/40">
             <IconAperture className="h-5 w-5 sm:h-6 sm:w-6" />
           </span>
-          <span>STUDIO BOOTH // COMPLETE</span>
+          <span>STUDIO BOOTH</span>
         </div>
 
         <FullscreenButton />
@@ -71,7 +71,7 @@ export function ThankYouClient() {
       <div className="relative z-10 my-auto flex w-full max-w-3xl flex-col items-center justify-center gap-6 sm:gap-8 py-2 text-center">
         <div className="flex flex-col items-center gap-3 sm:gap-4">
           <span className="rounded-full border-2 border-amber-400/50 bg-amber-500/20 px-6 sm:px-8 py-2 sm:py-2.5 font-mono text-xs sm:text-sm lg:text-base font-black tracking-widest text-amber-200 uppercase shadow-lg">
-            SESSION COMPLETE • กรุณารับภาพที่ช่องรับรูป
+            SESSION COMPLETE
           </span>
 
           <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white uppercase drop-shadow-xl">
@@ -79,15 +79,15 @@ export function ThankYouClient() {
           </h1>
 
           <p className="text-xl sm:text-2xl lg:text-3xl font-black text-amber-100">
-            ขอบคุณที่มาใช้บริการ STUDIO BOOTH
+            กรุณารับภาพที่ช่องรับรูป
           </p>
         </div>
 
         {/* แถบนับถอยหลัง + ปุ่มกลับหน้าแรกขนาดใหญ่พิเศษ */}
         <div className="flex w-full max-w-xl lg:max-w-2xl flex-col gap-4 sm:gap-5 rounded-[36px] sm:rounded-[40px] border-2 border-red-950/80 bg-zinc-950/90 p-6 sm:p-8 shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between font-mono text-sm sm:text-base lg:text-lg font-black tracking-wider uppercase">
-            <span className="text-zinc-300">พร้อมรับลูกค้าท่านถัดไปใน</span>
-            <span className="text-amber-400 font-mono text-xl sm:text-2xl lg:text-3xl font-black">{secondsLeft} วินาที</span>
+            <span className="text-zinc-300">กลับหน้าแรกอัตโนมัติ</span>
+            <span className="text-amber-400 font-mono text-xl sm:text-2xl lg:text-3xl font-black">{secondsLeft}s</span>
           </div>
 
           <div className="h-4 sm:h-5 w-full overflow-hidden rounded-full bg-zinc-900 border border-zinc-800 p-0.5">
@@ -102,14 +102,14 @@ export function ThankYouClient() {
             onClick={handleFinish}
             className="mt-2 inline-flex h-16 sm:h-18 lg:h-20 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-amber-100 uppercase shadow-2xl shadow-red-700/50 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-3 border-amber-300/40 touch-manipulation cursor-pointer"
           >
-            แตะเพื่อกลับหน้าแรกทันที →
+            กลับหน้าแรก →
           </button>
         </div>
       </div>
 
       {/* แถบล่าง */}
       <div className="relative z-10 font-mono text-xs sm:text-sm font-bold text-zinc-500 shrink-0">
-        STUDIO BOOTH • PHOTO &amp; MOTION EXPERIENCE
+        STUDIO BOOTH
       </div>
     </div>
   );

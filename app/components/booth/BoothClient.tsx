@@ -6,6 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
 import {
   IconAperture,
+  IconArrowLeft,
+  IconArrowRight,
   IconClose,
   IconFilm,
   IconFlipHorizontal,
@@ -598,22 +600,24 @@ export function BoothClient() {
         </div>
       </div>
 
-      {/* 4. Bottom Footer: Back Button ซ้ายล่าง • Next Button ขวาล่าง ขนาดใหญ่ทัชง่าย */}
-      <div className="flex w-full shrink-0 items-center justify-between gap-3 border-t border-zinc-800/80 pt-2 pb-1">
+      {/* 4. Bottom Footer: ปุ่มซ้าย-ขวาสมดุลทรงแคปซูล */}
+      <div className="flex w-full shrink-0 items-center justify-between gap-3 border-t border-zinc-800/80 pt-2.5 pb-1">
         <Link
           href={`/frames?shots=${shots}&orientation=${orientation}`}
           onClick={stopShooting}
-          className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-zinc-700 bg-zinc-900 px-6 sm:px-8 text-sm sm:text-base lg:text-lg font-black text-zinc-200 shadow-md transition active:scale-95 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
+          className="inline-flex h-13 sm:h-15 items-center justify-center gap-2 rounded-full border-2 border-zinc-700 bg-zinc-900 px-6 sm:px-8 text-sm sm:text-base font-bold text-zinc-200 shadow-md transition active:scale-95 hover:border-zinc-500 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
         >
-          ← เปลี่ยนกรอบ
+          <IconArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+          <span>เปลี่ยนกรอบ</span>
         </Link>
 
         {canProceed ? (
           <Link
             href={`/result?frame=${frame.id}&shots=${shots}&orientation=${orientation}`}
-            className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-amber-100 uppercase shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
+            className="inline-flex h-13 sm:h-15 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-11 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
           >
-            แต่งรูป &amp; สั่งพิมพ์ →
+            <span>แต่งรูป &amp; สั่งพิมพ์</span>
+            <IconArrowRight className="h-5 w-5 shrink-0" />
           </Link>
         ) : isShooting ? (
           <div className="text-sm sm:text-base lg:text-lg font-black text-amber-300 animate-pulse">

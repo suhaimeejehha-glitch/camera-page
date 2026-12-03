@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import QRCode from "qrcode";
 import { BoothHeader } from "@/app/components/ui/BoothHeader";
-import { IconCheck, IconInfo, IconPrinter } from "@/app/components/ui/StudioIcons";
+import { IconArrowRight, IconCheck, IconInfo, IconPrinter } from "@/app/components/ui/StudioIcons";
 import { StripPreview } from "@/app/components/booth/StripPreview";
 import { StickerCanvas } from "@/app/components/stickers/StickerCanvas";
 import { StickerPicker } from "@/app/components/stickers/StickerPicker";
@@ -595,14 +595,14 @@ export function ResultClient() {
           </div>
         </div>
 
-        {/* แถบปุ่ม Print และ เสร็จสิ้น ด้านล่าง ขนาดใหญ่พอดีกับจอทัชสกรีน */}
+        {/* แถบปุ่ม Print และ เสร็จสิ้น ด้านล่าง */}
         <div className="flex w-full max-w-7xl shrink-0 items-center justify-end gap-4 pt-2">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handlePrint}
               disabled={isPrinting || photos.length === 0}
-              className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center gap-2.5 rounded-2xl sm:rounded-3xl bg-white px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/20"
+              className="inline-flex h-14 sm:h-16 items-center justify-center gap-2.5 rounded-full bg-white px-8 sm:px-11 text-base sm:text-lg lg:text-xl font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/20"
             >
               <IconPrinter className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
               <span>{isPrinting ? "กำลังเตรียมพิมพ์..." : "สั่งพิมพ์ (PRINT)"}</span>
@@ -612,9 +612,10 @@ export function ResultClient() {
               <button
                 type="button"
                 onClick={handleFinishSession}
-                className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-7 sm:px-10 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
+                className="inline-flex h-14 sm:h-16 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-10 text-base sm:text-lg lg:text-xl font-black text-amber-100 shadow-xl shadow-red-700/40 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
               >
-                เสร็จสิ้น ({postPrintSeconds}s) →
+                <span>เสร็จสิ้น ({postPrintSeconds}s)</span>
+                <IconArrowRight className="h-5 w-5 shrink-0" />
               </button>
             ) : null}
           </div>

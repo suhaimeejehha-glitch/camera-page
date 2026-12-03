@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { IconCheck } from "@/app/components/ui/StudioIcons";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconCheck,
+} from "@/app/components/ui/StudioIcons";
 import { clearMotionFrames, clearSessionPhotos } from "@/lib/mediaStore";
 import type { LayoutOrientation, ShotCount } from "@/types/photobooth";
 
@@ -281,21 +285,23 @@ export function LayoutSetupStep() {
           })}
         </div>
 
-        {/* ปุ่ม Back และ Next ด้านล่าง */}
+        {/* ปุ่ม Back และ Next ด้านล่าง (แยกซ้าย-ขวาสมดุล ไม่ติดกัน) */}
         <div className="flex w-full items-center justify-between gap-4 max-w-4xl lg:max-w-5xl shrink-0 pt-2">
           <Link
             href="/payment"
-            className="inline-flex h-16 sm:h-18 lg:h-20 w-40 sm:w-48 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-300 bg-white px-6 text-lg sm:text-xl font-black tracking-wider text-stone-700 uppercase shadow-md transition active:scale-95 hover:border-red-600 hover:text-red-700 touch-manipulation cursor-pointer"
+            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-7 sm:px-9 text-base sm:text-lg font-bold text-stone-600 shadow-sm transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
           >
-            ← ย้อนกลับ
+            <IconArrowLeft className="h-5 w-5 shrink-0" />
+            <span>ย้อนกลับ</span>
           </Link>
 
           <button
             type="button"
             onClick={() => setStep("shots")}
-            className="inline-flex h-16 sm:h-18 lg:h-20 flex-1 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
+            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-14 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-white shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
           >
-            ถัดไป →
+            <span>ถัดไป</span>
+            <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
           </button>
         </div>
       </div>
@@ -404,21 +410,23 @@ export function LayoutSetupStep() {
         </div>
       </div>
 
-      {/* ปุ่ม Back และ Next ด้านล่าง */}
-      <div className="flex w-full items-center justify-between gap-4 max-w-6xl lg:max-w-7xl shrink-0 pt-1">
+      {/* ปุ่ม Back และ Next ด้านล่าง (แยกซ้าย-ขวาสมดุล ไม่ติดกัน) */}
+      <div className="flex w-full items-center justify-between gap-4 max-w-6xl lg:max-w-7xl shrink-0 pt-2">
         <button
           type="button"
           onClick={() => setStep("orientation")}
-          className="inline-flex h-16 sm:h-18 lg:h-20 w-40 sm:w-48 lg:w-52 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-300 bg-white px-6 text-lg sm:text-xl lg:text-2xl font-black tracking-wider text-stone-700 uppercase shadow-md transition active:scale-95 hover:border-red-600 hover:text-red-700 touch-manipulation cursor-pointer"
+          className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-7 sm:px-9 text-base sm:text-lg font-bold text-stone-600 shadow-sm transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
         >
-          ← ย้อนกลับ
+          <IconArrowLeft className="h-5 w-5 shrink-0" />
+          <span>ย้อนกลับ</span>
         </button>
 
         <Link
           href={`/frames?shots=${shots}&orientation=${orientation}`}
-          className="inline-flex h-16 sm:h-18 lg:h-20 flex-1 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
+          className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-14 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-white shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
         >
-          เลือกกรอบรูป →
+          <span>เลือกกรอบรูป</span>
+          <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
         </Link>
       </div>
     </div>

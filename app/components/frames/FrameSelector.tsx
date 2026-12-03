@@ -10,6 +10,8 @@ import {
 import Link from "next/link";
 import { StripPreview } from "@/app/components/booth/StripPreview";
 import {
+  IconArrowLeft,
+  IconArrowRight,
   IconCheck,
   IconChevronLeft,
   IconChevronRight,
@@ -252,20 +254,22 @@ export function FrameSelector({
         </button>
       </div>
 
-      {/* ปุ่ม Back / Next ด้านล่าง ขนาดใหญ่พอดีกับจอทัชสกรีน */}
-      <div className="flex w-full items-center justify-between gap-4 max-w-5xl shrink-0 pt-2">
+      {/* ปุ่ม Back / Next ด้านล่าง (แยกซ้าย-ขวาสมดุล ไม่ติดกัน) */}
+      <div className="flex w-full items-center justify-between gap-4 shrink-0 pt-2">
         <Link
           href="/setup"
-          className="inline-flex h-16 sm:h-18 lg:h-20 w-40 sm:w-48 lg:w-52 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-zinc-300 bg-white px-6 text-lg sm:text-xl lg:text-2xl font-black tracking-wider text-zinc-700 uppercase shadow-md transition active:scale-95 hover:border-red-400 hover:text-red-700 touch-manipulation cursor-pointer"
+          className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-zinc-300 bg-white px-7 sm:px-9 text-base sm:text-lg font-bold text-zinc-700 shadow-sm transition active:scale-95 hover:border-red-400 hover:text-red-700 touch-manipulation cursor-pointer"
         >
-          ← ย้อนกลับ
+          <IconArrowLeft className="h-5 w-5 shrink-0" />
+          <span>ย้อนกลับ</span>
         </Link>
 
         <Link
           href={`/booth?frame=${activeFrameId}&shots=${shots}&orientation=${orientation}`}
-          className="inline-flex h-16 sm:h-18 lg:h-20 flex-1 items-center justify-center rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-amber-100 uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
+          className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-10 sm:px-14 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-amber-100 shadow-xl shadow-red-700/30 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/40 touch-manipulation cursor-pointer"
         >
-          เริ่มถ่ายรูป →
+          <span>เริ่มถ่ายรูป</span>
+          <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
         </Link>
       </div>
     </div>

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   IconAlert,
+  IconArrowLeft,
+  IconArrowRight,
   IconCamera,
   IconCheck,
   IconCrown,
@@ -481,22 +483,23 @@ export function PaymentClient() {
           </button>
         </div>
 
-        {/* ปุ่ม Back และ ปุ่มชำระเงิน */}
-        <div className="flex w-full items-center gap-4 sm:gap-5 pt-0.5">
+        {/* ปุ่ม Back และ ปุ่มชำระเงิน (แยกซ้าย-ขวาสมดุล ไม่ติดกัน) */}
+        <div className="flex w-full items-center justify-between gap-4 pt-1">
           <Link
             href="/"
-            className="inline-flex h-15 sm:h-17 lg:h-18 w-36 sm:w-44 lg:w-48 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-300 bg-white text-lg sm:text-xl lg:text-2xl font-black tracking-wider text-stone-700 uppercase shadow-xs transition active:scale-95 hover:border-red-600 hover:text-red-700 hover:bg-white touch-manipulation cursor-pointer"
+            className="inline-flex h-13 sm:h-15 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-6 sm:px-7 text-sm sm:text-base lg:text-lg font-bold text-stone-600 shadow-xs transition active:scale-95 hover:border-red-500 hover:text-red-700 touch-manipulation cursor-pointer"
           >
-            ← ย้อนกลับ
+            <IconArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+            <span>ย้อนกลับ</span>
           </Link>
 
           <button
             type="button"
             onClick={handleOpenQr}
-            className="inline-flex h-15 sm:h-17 lg:h-18 flex-1 items-center justify-center gap-3 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 text-xl sm:text-2xl lg:text-3xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/35 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
+            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-12 text-lg sm:text-xl lg:text-2xl font-black tracking-wide text-white shadow-xl shadow-red-700/35 transition active:scale-95 hover:from-red-600 hover:to-amber-500 border-2 border-amber-300/50 touch-manipulation cursor-pointer"
           >
             <span>ชำระเงิน ฿{SESSION_PRICE}</span>
-            <span className="text-2xl sm:text-3xl">→</span>
+            <IconArrowRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
           </button>
         </div>
       </div>
@@ -571,22 +574,23 @@ export function PaymentClient() {
         </div>
       </div>
 
-      {/* ปุ่ม Back และ ปุ่มยืนยัน */}
-      <div className="flex w-full items-center gap-3 sm:gap-4 pt-1">
+      {/* ปุ่ม Back และ ปุ่มยืนยัน (แยกซ้าย-ขวาสมดุล ไม่ติดกัน) */}
+      <div className="flex w-full items-center justify-between gap-4 pt-1">
         <button
           type="button"
           onClick={() => setStep("summary")}
           disabled={isChecking}
-          className="inline-flex h-15 sm:h-17 w-32 sm:w-40 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-2 border-stone-300 bg-white text-base sm:text-lg font-black tracking-wider text-stone-700 uppercase shadow-xs transition active:scale-95 hover:border-red-600 hover:text-red-700 hover:bg-white disabled:opacity-50 touch-manipulation cursor-pointer"
+          className="inline-flex h-13 sm:h-15 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-stone-300 bg-white px-6 sm:px-7 text-sm sm:text-base lg:text-lg font-bold text-stone-600 shadow-xs transition active:scale-95 hover:border-red-500 hover:text-red-700 disabled:opacity-50 touch-manipulation cursor-pointer"
         >
-          ← ย้อนกลับ
+          <IconArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+          <span>ย้อนกลับ</span>
         </button>
 
         {isExpired ? (
           <button
             type="button"
             onClick={handleOpenQr}
-            className="inline-flex h-15 sm:h-17 flex-1 items-center justify-center rounded-2xl sm:rounded-3xl bg-red-700 px-6 text-lg sm:text-xl font-black tracking-wider text-white uppercase shadow-xl shadow-red-700/30 transition active:scale-95 hover:bg-red-800 touch-manipulation cursor-pointer border border-amber-300/40"
+            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center rounded-full bg-red-700 px-8 sm:px-10 text-base sm:text-lg lg:text-xl font-black tracking-wide text-white shadow-xl shadow-red-700/30 transition active:scale-95 hover:bg-red-800 touch-manipulation cursor-pointer border border-amber-300/40"
           >
             สร้าง QR ใหม่
           </button>
@@ -595,10 +599,10 @@ export function PaymentClient() {
             type="button"
             onClick={handleCheckPayment}
             disabled={isChecking}
-            className="inline-flex h-15 sm:h-17 flex-1 items-center justify-center gap-2.5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 px-6 text-lg sm:text-xl lg:text-2xl font-black tracking-wider text-white uppercase shadow-xl shadow-emerald-600/35 transition active:scale-95 hover:from-emerald-500 hover:to-teal-500 disabled:cursor-not-allowed disabled:opacity-60 border border-white/20 touch-manipulation cursor-pointer whitespace-nowrap"
+            className="inline-flex h-14 sm:h-16 shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 px-8 sm:px-11 text-base sm:text-lg lg:text-xl font-black tracking-wide text-white shadow-xl shadow-emerald-600/35 transition active:scale-95 hover:from-emerald-500 hover:to-teal-500 disabled:cursor-not-allowed disabled:opacity-60 border border-white/20 touch-manipulation cursor-pointer whitespace-nowrap"
           >
             <span>{isChecking ? "กำลังตรวจสอบ..." : "ชำระเงินแล้ว • ถัดไป"}</span>
-            <span className="text-xl sm:text-2xl">→</span>
+            <IconArrowRight className="h-5 w-5 shrink-0" />
           </button>
         )}
       </div>

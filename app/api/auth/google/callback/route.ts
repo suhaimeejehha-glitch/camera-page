@@ -1,6 +1,10 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { setSetting } from "@/lib/db";
-import { getOAuthCredentials } from "@/lib/googleDrive";
+import {
+  getOAuthCredentials,
+  getOAuthRedirectUri,
+  resolveSafeOAuthReturnUrl,
+} from "@/lib/googleDrive";
 
 function escapeHtml(str: string): string {
   return str
@@ -16,10 +20,8 @@ export async function GET(request: NextRequest) {
   const code = url.searchParams.get("code");
   const error = url.searchParams.get("error");
   const rawState = url.searchParams.get("state") || "";
-  const safeReturnTo =
-    rawState.startsWith("/") && !rawState.startsWith("//") ? rawState : "";
-  const redirectUri =
-    process.env.GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`;
+  const safeReturnUrl = resolveSafeOAuthReturnUrl(rawState, url.origin);
+  const redirectUri = getOAuthRedirectUri();
 
   if (error) {
     return new Response(
@@ -68,8 +70,8 @@ export async function GET(request: NextRequest) {
       await setSetting("google_access_token", access_token);
     }
 
-    if (safeReturnTo) {
-      return NextResponse.redirect(new URL(safeReturnTo, url.origin));
+    if (safeReturnUrl) {
+      return NextResponse.redirect(safeReturnUrl);
     }
 
     return new Response(

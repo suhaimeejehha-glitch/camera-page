@@ -23,6 +23,35 @@ export function getOAuthCredentials(): { clientId: string; clientSecret: string 
   return { clientId, clientSecret };
 }
 
+const DEFAULT_OAUTH_REDIRECT_URI = "https://camera-page-6g49.vercel.app/api/auth/google/callback";
+
+export function getOAuthRedirectUri(): string {
+  return process.env.GOOGLE_REDIRECT_URI || DEFAULT_OAUTH_REDIRECT_URI;
+}
+
+export function resolveSafeOAuthReturnUrl(raw: string, fallbackOrigin: string): URL | null {
+  if (!raw) return null;
+  if (raw.startsWith("/") && !raw.startsWith("//")) {
+    return new URL(raw, fallbackOrigin);
+  }
+  try {
+    const parsed = new URL(raw);
+    if (parsed.origin === fallbackOrigin) return parsed;
+    if (
+      (parsed.protocol === "http:" || parsed.protocol === "https:") &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    ) {
+      return parsed;
+    }
+    if (parsed.protocol === "https:" && parsed.hostname === "camera-page-6g49.vercel.app") {
+      return parsed;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function cleanPrivateKey(raw: string): string {
   if (!raw) return "";
   let k = raw.trim();

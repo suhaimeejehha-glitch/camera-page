@@ -1,5 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { getOAuthCredentials } from "@/lib/googleDrive";
+import {
+  getOAuthCredentials,
+  getOAuthRedirectUri,
+  resolveSafeOAuthReturnUrl,
+} from "@/lib/googleDrive";
 
 export async function GET(request: NextRequest) {
   const { clientId } = getOAuthCredentials();
@@ -11,12 +15,10 @@ export async function GET(request: NextRequest) {
   }
 
   const origin = request.nextUrl.origin || "https://camera-page-6g49.vercel.app";
-  const redirectUri =
-    process.env.GOOGLE_REDIRECT_URI || `${origin}/api/auth/google/callback`;
+  const redirectUri = getOAuthRedirectUri();
 
   const rawReturnTo = request.nextUrl.searchParams.get("returnTo") || "";
-  const safeReturnTo =
-    rawReturnTo.startsWith("/") && !rawReturnTo.startsWith("//") ? rawReturnTo : "";
+  const safeReturnUrl = resolveSafeOAuthReturnUrl(rawReturnTo, origin);
 
   const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authUrl.searchParams.set("client_id", clientId);
@@ -25,8 +27,8 @@ export async function GET(request: NextRequest) {
   authUrl.searchParams.set("scope", "https://www.googleapis.com/auth/drive");
   authUrl.searchParams.set("access_type", "offline");
   authUrl.searchParams.set("prompt", "consent");
-  if (safeReturnTo) {
-    authUrl.searchParams.set("state", safeReturnTo);
+  if (safeReturnUrl) {
+    authUrl.searchParams.set("state", safeReturnUrl.toString());
   }
 
   return NextResponse.redirect(authUrl.toString());

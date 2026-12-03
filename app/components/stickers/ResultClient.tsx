@@ -615,7 +615,11 @@ export function ResultClient() {
                   <div className="flex flex-wrap items-center justify-center gap-2.5">
                     {driveAuthUrl ? (
                       <a
-                        href={`${driveAuthUrl}${driveAuthUrl.includes("?") ? "&" : "?"}returnTo=${encodeURIComponent(`/result?frame=${frame.id}&shots=${shots}&orientation=${orientation}`)}`}
+                        href={`${driveAuthUrl}${driveAuthUrl.includes("?") ? "&" : "?"}returnTo=${encodeURIComponent(
+                          typeof window !== "undefined"
+                            ? `${window.location.origin}/result?frame=${frame.id}&shots=${shots}&orientation=${orientation}`
+                            : `/result?frame=${frame.id}&shots=${shots}&orientation=${orientation}`
+                        )}`}
                         onClick={() => {
                           try {
                             sessionStorage.removeItem("photobooth_drive_qr");

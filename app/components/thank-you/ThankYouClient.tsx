@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
+import { IconAperture } from "@/app/components/ui/StudioIcons";
 import { clearMotionFrames, clearSessionPhotos } from "@/lib/mediaStore";
 
 const AUTO_RETURN_SECONDS = 30;
@@ -57,8 +58,8 @@ export function ThankYouClient() {
       {/* แถบบน */}
       <div className="relative z-10 flex w-full max-w-7xl items-center justify-between shrink-0">
         <div className="inline-flex items-center gap-3 font-mono text-sm sm:text-base lg:text-lg font-black tracking-widest text-zinc-200 uppercase">
-          <span className="inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-red-700 text-amber-300 shadow-xl shadow-red-700/50 border border-amber-400/40 text-base sm:text-lg">
-            ★
+          <span className="inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-red-700 text-amber-300 shadow-xl shadow-red-700/50 border border-amber-400/40">
+            <IconAperture className="h-5 w-5 sm:h-6 sm:w-6" />
           </span>
           <span>STUDIO BOOTH // COMPLETE</span>
         </div>

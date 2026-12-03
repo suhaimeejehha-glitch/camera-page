@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IconAperture, IconCamera, IconCrown, IconGift } from "@/app/components/ui/StudioIcons";
 import { formatPhoneNumber } from "./TouchNumpad";
 import type { MemberPointsData } from "@/lib/pointsStore";
 
@@ -50,7 +51,7 @@ export function StampCardView({
         {isRedeemable ? (
           <div className="flex flex-col gap-1">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-emerald-600">
-              🎉 ครบ 10 แต้มแล้ว!
+              สะสมครบ 10 แต้มแล้ว
             </h2>
             <p className="text-base sm:text-xl font-bold text-stone-700">
               คุณได้รับสิทธิ์ถ่ายฟรี 1 ครั้ง (แลกใช้ได้ในรอบถัดไป)
@@ -59,7 +60,7 @@ export function StampCardView({
         ) : (
           <div className="flex flex-col gap-1">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900">
-              {newlyAdded ? "สะสมแต้มสำเร็จ +1 แต้ม! 🎉" : "บัตรสะสมแต้มของคุณ"}
+              {newlyAdded ? "สะสมแต้มสำเร็จ +1 แต้ม" : "บัตรสะสมแต้มสมาชิก"}
             </h2>
             <p className="text-sm sm:text-lg font-bold text-stone-600">
               ตอนนี้มี <span className="text-red-700 font-black text-xl">{currentPoints}</span> / 10 แต้ม
@@ -73,11 +74,11 @@ export function StampCardView({
       <div className="w-full rounded-2xl sm:rounded-3xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 via-white to-amber-50 p-5 sm:p-7 shadow-sm">
         <div className="mb-4 flex items-center justify-between border-b-2 border-amber-200 pb-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-red-700 border border-amber-400/50 text-amber-300 font-mono font-black text-sm shadow">
-              ★
+            <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-red-700 border border-amber-400/50 text-amber-300 shadow">
+              <IconAperture className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <span className="font-mono text-xs sm:text-sm md:text-base font-black tracking-wider text-stone-800 uppercase">
-              VINTAGE BOOTH REWARDS
+              STUDIO BOOTH REWARDS
             </span>
           </div>
           <span className="rounded-full bg-red-700/15 px-3 py-1 font-mono text-xs sm:text-sm font-black text-red-800">
@@ -104,23 +105,27 @@ export function StampCardView({
                     : isFreeSlot
                     ? "border-dashed border-amber-400 bg-amber-50/60 text-amber-600"
                     : "border-dashed border-stone-300 bg-stone-50/70 text-stone-400"
-                } ${isLatest ? "scale-105 animate-bounce ring-2 ring-amber-400/50" : ""}`}
+                } ${isLatest ? "scale-105 ring-4 ring-amber-400/60" : ""}`}
               >
                 {/* ไอคอนในช่องสแตมป์ */}
                 {isStamped ? (
-                  <div className="flex flex-col items-center justify-center">
-                    <span className="text-lg sm:text-xl drop-shadow">
-                      {isFreeSlot ? "👑" : "📸"}
-                    </span>
+                  <div className="flex flex-col items-center justify-center gap-0.5">
+                    {isFreeSlot ? (
+                      <IconCrown className="h-5 w-5 sm:h-6 sm:w-6" />
+                    ) : (
+                      <IconCamera className="h-5 w-5 sm:h-6 sm:w-6" />
+                    )}
                     <span className="font-mono text-[9px] sm:text-[10px] font-black tracking-tighter">
                       {isFreeSlot ? "FREE" : `#${slotNumber}`}
                     </span>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center">
-                    <span className="text-sm opacity-40">
-                      {isFreeSlot ? "🎁" : "○"}
-                    </span>
+                  <div className="flex flex-col items-center justify-center gap-0.5">
+                    {isFreeSlot ? (
+                      <IconGift className="h-4 w-4 sm:h-5 sm:w-5 opacity-60" />
+                    ) : (
+                      <span className="h-2.5 w-2.5 rounded-full border border-stone-300" />
+                    )}
                     <span className="font-mono text-[9px] sm:text-[10px] font-bold text-stone-400">
                       {isFreeSlot ? "FREE" : slotNumber}
                     </span>

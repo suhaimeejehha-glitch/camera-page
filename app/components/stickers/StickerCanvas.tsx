@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { IconClose } from "@/app/components/ui/StudioIcons";
 import type { PlacedSticker } from "@/types/photobooth";
 
 interface StickerCanvasProps {
@@ -167,9 +168,9 @@ export function StickerCanvas({
                   e.stopPropagation();
                   onRemoveSticker(sticker.instanceId);
                 }}
-                className="absolute -top-3.5 -right-3.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-zinc-950 bg-rose-500 text-sm font-black text-white shadow transition active:scale-90"
+                className="absolute -top-3.5 -right-3.5 flex h-9 w-9 items-center justify-center rounded-full border-2 border-zinc-950 bg-rose-500 text-white shadow transition active:scale-90"
               >
-                ✕
+                <IconClose className="h-4 w-4" />
               </button>
             ) : null}
           </div>

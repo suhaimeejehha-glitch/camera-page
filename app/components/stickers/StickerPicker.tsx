@@ -1,5 +1,6 @@
 "use client";
 
+import { IconCheck, IconNoOverlay } from "@/app/components/ui/StudioIcons";
 import type { StickerTheme } from "@/lib/stickers";
 
 interface StickerPickerProps {
@@ -32,17 +33,31 @@ export function StickerPicker({
                 : "border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800/90"
             }`}
           >
-            {/* ป้ายกำกับด้านบน: ไอคอน + Badge */}
+            {/* ป้ายกำกับด้านบน: ไอคอน SVG สติกเกอร์จริง + Badge */}
             <div className="flex items-center justify-between w-full">
-              <span className="text-2xl sm:text-3xl drop-shadow-sm">{theme.icon}</span>
+              {theme.previewIcons.length > 0 ? (
+                <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-700/80 bg-zinc-950/70 p-1.5 shadow-inner">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={theme.previewIcons[0]}
+                    alt=""
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+              ) : (
+                <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-zinc-700/80 bg-zinc-950/70 text-zinc-400">
+                  <IconNoOverlay className="h-5 w-5" />
+                </span>
+              )}
 
               {theme.badge ? (
                 <span className="rounded-full bg-red-600/90 px-2 py-0.5 font-mono text-[10px] sm:text-xs font-black text-amber-200 uppercase tracking-wider">
                   {theme.badge}
                 </span>
               ) : isActive ? (
-                <span className="rounded-full bg-amber-400/20 px-2 py-0.5 font-mono text-[10px] sm:text-xs font-black text-amber-300 border border-amber-400/40">
-                  ✓ เลือกอยู่
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2 py-0.5 font-mono text-[10px] sm:text-xs font-black text-amber-300 border border-amber-400/40">
+                  <IconCheck className="h-3 w-3" />
+                  <span>เลือกอยู่</span>
                 </span>
               ) : null}
             </div>

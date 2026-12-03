@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
+import { IconCamera } from "@/app/components/ui/StudioIcons";
 
 interface CameraViewProps {
   videoRef: RefObject<HTMLVideoElement | null>;
@@ -112,10 +113,10 @@ export function CameraView({
       />
 
       {isLoading && !errorMessage ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/70 p-6 text-center">
-          <span className="text-3xl">📷</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/75 p-6 text-center">
+          <IconCamera className="h-9 w-9 text-zinc-300 animate-pulse" />
           <p className="text-sm font-medium text-white/90">
-            กำลังเปิดกล้องโน้ตบุ๊ก...
+            กำลังเปิดกล้องถ่ายภาพ...
           </p>
         </div>
       ) : null}

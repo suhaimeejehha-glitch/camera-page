@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { IconAlert, IconCheck } from "@/app/components/ui/StudioIcons";
 
 interface TouchNumpadProps {
   value: string;
@@ -148,13 +149,13 @@ export function TouchNumpad({
         </div>
         <div className="flex justify-between items-center px-2 text-xs font-mono font-bold">
           {!startsWithZero ? (
-            <span className="text-rose-600 font-black flex items-center gap-1">
-              <span>⚠️</span>
+            <span className="text-rose-600 font-black flex items-center gap-1.5">
+              <IconAlert className="h-4 w-4 shrink-0" />
               <span>เบอร์ไม่ถูกต้อง (ต้องขึ้นต้นด้วย 0)</span>
             </span>
           ) : activeError ? (
-            <span className="text-rose-600 font-black flex items-center gap-1">
-              <span>⚠️</span>
+            <span className="text-rose-600 font-black flex items-center gap-1.5">
+              <IconAlert className="h-4 w-4 shrink-0" />
               <span>{activeError}</span>
             </span>
           ) : (
@@ -163,11 +164,18 @@ export function TouchNumpad({
           <span
             className={
               cleanDigits.length === 10 && startsWithZero
-                ? "text-emerald-600 font-black"
+                ? "inline-flex items-center gap-1 text-emerald-600 font-black"
                 : "text-stone-400"
             }
           >
-            {cleanDigits.length === 10 && startsWithZero ? "ครบ 10 หลัก ✓" : ""}
+            {cleanDigits.length === 10 && startsWithZero ? (
+              <>
+                <IconCheck className="h-3.5 w-3.5" />
+                <span>ครบ 10 หลัก</span>
+              </>
+            ) : (
+              ""
+            )}
           </span>
         </div>
       </div>
@@ -175,7 +183,7 @@ export function TouchNumpad({
       {/* กล่องแจ้งเตือนข้อผิดพลาดภายในตัวแป้นพิมพ์ */}
       {activeError ? (
         <div className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-rose-400 bg-rose-50 px-4 py-2.5 text-center text-xs sm:text-sm md:text-base font-black text-rose-700 shadow-md">
-          <span className="text-lg">⚠️</span>
+          <IconAlert className="h-5 w-5 shrink-0" />
           <span>{activeError}</span>
         </div>
       ) : null}

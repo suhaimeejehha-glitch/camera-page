@@ -4,6 +4,14 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import {
+  IconAlert,
+  IconCamera,
+  IconCheck,
+  IconCrown,
+  IconGift,
+  IconShieldCheck,
+} from "@/app/components/ui/StudioIcons";
 import { TouchNumpad, formatPhoneNumber } from "./TouchNumpad";
 import { StampCardView } from "./StampCardView";
 import {
@@ -183,21 +191,22 @@ export function PaymentClient() {
   if (step === "redeem_success" && memberData) {
     return (
       <div className="flex w-full max-w-xl sm:max-w-2xl flex-col items-center gap-6 sm:gap-8 rounded-3xl sm:rounded-[32px] border-2 border-emerald-300 bg-white p-8 sm:p-12 text-center shadow-2xl my-auto">
-        <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-3xl border-4 border-emerald-400 bg-emerald-50 text-5xl sm:text-6xl font-black text-emerald-500 shadow-md">
-          👑
+        <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-3xl border-4 border-emerald-400 bg-emerald-50 text-emerald-600 shadow-md">
+          <IconCrown className="h-12 w-12 sm:h-14 sm:w-14" />
         </div>
         <div className="flex flex-col gap-3">
           <span className="self-center rounded-full bg-emerald-100 px-5 py-1.5 text-sm sm:text-base font-black text-emerald-800">
             เบอร์: {memberData.phone}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-emerald-600">
-            สิทธิ์ของคุณพร้อมใช้งาน! 🎉
+            สิทธิ์ของคุณพร้อมใช้งาน
           </h2>
           <p className="text-base sm:text-xl font-bold text-zinc-700">
             ตรวจพบ 10 แต้มสะสม • รับสิทธิ์ถ่ายฟรีรอบนี้ 1 ครั้ง โดยไม่ต้องชำระเงิน
           </p>
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/90 p-3.5 sm:p-4 text-xs sm:text-sm md:text-base font-bold text-emerald-800">
-            🛡️ ระบบจะตัด 10 แต้มเมื่อขั้นตอนสั่งพิมพ์รูปสำเร็จเท่านั้น หากมีเหตุขัดข้องแต้มจะไม่หาย
+          <div className="flex items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/90 p-3.5 sm:p-4 text-xs sm:text-sm md:text-base font-bold text-emerald-800">
+            <IconShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>ระบบจะตัด 10 แต้มเมื่อขั้นตอนสั่งพิมพ์รูปสำเร็จเท่านั้น หากมีเหตุขัดข้องแต้มจะไม่หาย</span>
           </div>
           <p className="font-mono text-sm sm:text-base font-bold text-zinc-500">
             แต้มสะสมปัจจุบัน: {memberData.points}/10 แต้ม
@@ -232,9 +241,9 @@ export function PaymentClient() {
             setRedeemAlert(null);
             setStep("summary");
           }}
-          title="🎁 แลกสิทธิ์ถ่ายฟรี 1 ครั้ง"
+          title="แลกสิทธิ์ถ่ายฟรี 1 ครั้ง"
           subtitle="กรอกเบอร์โทรศัพท์ที่สะสมแต้มครบ 10 ครั้ง เพื่อแลกถ่ายฟรีรอบนี้"
-          submitLabel="แลกสิทธิ์ถ่ายฟรีทันที ✨"
+          submitLabel="แลกสิทธิ์ถ่ายฟรีทันที"
           cancelLabel="← กลับไปหน้าชำระเงินปกติ"
           submitColor="emerald"
           isLoading={isSubmittingPoints}
@@ -260,8 +269,8 @@ export function PaymentClient() {
         {redeemAlert ? (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm select-none">
             <div className="flex w-full max-w-md sm:max-w-lg flex-col items-center gap-5 rounded-[32px] border-2 border-rose-200 bg-white p-7 sm:p-9 text-center shadow-2xl">
-              <div className="flex h-20 w-20 items-center justify-center rounded-3xl border-4 border-rose-200 bg-rose-50 text-4xl shadow-sm">
-                ⚠️
+              <div className="flex h-20 w-20 items-center justify-center rounded-3xl border-4 border-rose-200 bg-rose-50 text-rose-600 shadow-sm">
+                <IconAlert className="h-10 w-10" />
               </div>
               <div className="flex flex-col gap-2">
                 <h3 className="text-2xl sm:text-3xl font-black text-zinc-900 tracking-tight">
@@ -313,7 +322,7 @@ export function PaymentClient() {
     return (
       <div className="relative flex w-full flex-col items-center gap-3.5 my-auto">
         <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-emerald-400 bg-emerald-50 px-6 py-2 text-sm sm:text-base font-black text-emerald-700 shadow-sm">
-          <span className="text-lg">✓</span>
+          <IconCheck className="h-5 w-5 text-emerald-600" />
           <span>ชำระเงินสำเร็จ ฿{SESSION_PRICE}.00 เรียบร้อยแล้ว</span>
         </div>
 
@@ -325,9 +334,9 @@ export function PaymentClient() {
           }}
           onSubmit={handleEarnPoints}
           onCancel={handleSkipPoints}
-          title="🎁 สะสมแต้มรับสิทธิ์ถ่ายฟรี"
-          subtitle="กดเบอร์โทรศัพท์เพื่อรับ 1 แต้ม (สะสมครบ 10 ครั้ง แลกถ่ายฟรี 1 ครั้ง!)"
-          submitLabel="สะสมแต้มรับ 1 ดวง ✨"
+          title="สะสมแต้มรับสิทธิ์ถ่ายฟรี"
+          subtitle="กดเบอร์โทรศัพท์เพื่อรับ 1 แต้ม (สะสมครบ 10 ครั้ง แลกถ่ายฟรี 1 ครั้ง)"
+          submitLabel="สะสมแต้มรับ 1 ดวง"
           cancelLabel="ข้ามไปหน้าเลือกกรอบรูปเลย (ไม่สะสมแต้ม) →"
           submitColor="pink"
           isLoading={isSubmittingPoints}
@@ -351,8 +360,8 @@ export function PaymentClient() {
         {pointsAlert ? (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm select-none animate-in fade-in duration-200">
             <div className="flex w-full max-w-md sm:max-w-lg flex-col items-center gap-5 rounded-[32px] border-2 border-amber-300 bg-white p-7 sm:p-9 text-center shadow-2xl animate-shake">
-              <div className="flex h-20 w-20 items-center justify-center rounded-3xl border-4 border-amber-200 bg-amber-50 text-4xl shadow-sm">
-                ⚠️
+              <div className="flex h-20 w-20 items-center justify-center rounded-3xl border-4 border-amber-200 bg-amber-50 text-amber-600 shadow-sm">
+                <IconAlert className="h-10 w-10" />
               </div>
               <div className="flex flex-col gap-2">
                 <h3 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
@@ -414,8 +423,9 @@ export function PaymentClient() {
         {/* รายละเอียดแพ็กเกจ (ตัวอักษรใหญ่ ชัดเจน อ่านง่ายมาก) */}
         <div className="flex flex-col gap-3.5 sm:gap-4 rounded-3xl bg-[#faf6f0] p-5 sm:p-6 lg:p-7 border-2 border-stone-200">
           <div className="flex items-center justify-between">
-            <span className="text-xl sm:text-2xl lg:text-3xl font-black text-stone-900">
-              📸 ถ่ายภาพ Vintage Photobooth
+            <span className="inline-flex items-center gap-2.5 text-xl sm:text-2xl lg:text-3xl font-black text-stone-900">
+              <IconCamera className="h-7 w-7 text-red-700 shrink-0" />
+              <span>ถ่ายภาพ Studio Photobooth</span>
             </span>
             <span className="font-mono text-2xl sm:text-3xl lg:text-4xl font-black text-red-700">
               ฿{SESSION_PRICE}
@@ -425,16 +435,16 @@ export function PaymentClient() {
           {/* รายการจุดเด่นแบบ Bullet ตัวใหญ่ ชัดเจน */}
           <div className="flex flex-col gap-2 text-sm sm:text-base lg:text-lg font-bold text-stone-700 pt-1">
             <div className="flex items-center gap-2.5">
-              <span className="text-red-700 font-black text-base sm:text-lg lg:text-xl">✓</span>
+              <IconCheck className="h-5 w-5 text-red-700 shrink-0" />
               <span>เลือกถ่ายได้ 1–4 แอ็กชัน (แนวตั้ง หรือ แนวนอน)</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="text-red-700 font-black text-base sm:text-lg lg:text-xl">✓</span>
+              <IconCheck className="h-5 w-5 text-red-700 shrink-0" />
               <span>พิมพ์ภาพคู่ 2 แถบ (Dual Strip ขนาด 4x6 นิ้ว)</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="text-red-700 font-black text-base sm:text-lg lg:text-xl">✓</span>
-              <span>สแกน QR รับไฟล์ภาพต้นฉบับและวิดีโอ 8 วิ (MP4) ได้ทันที</span>
+              <IconCheck className="h-5 w-5 text-red-700 shrink-0" />
+              <span>สแกน QR รับไฟล์ภาพต้นฉบับและวิดีโอ (MP4) ได้ทันที</span>
             </div>
           </div>
 
@@ -452,8 +462,8 @@ export function PaymentClient() {
         {/* แถบกดใช้สิทธิ์ถ่ายฟรีสำหรับลูกค้าสมาชิกที่สะสมครบ 10 แต้ม */}
         <div className="flex items-center justify-between gap-4 rounded-3xl border-2 border-dashed border-amber-400 bg-amber-50/80 p-4 sm:p-5 shadow-xs">
           <div className="flex items-center gap-3.5 text-left">
-            <span className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-red-700 border border-amber-400/50 text-2xl sm:text-3xl font-black text-amber-300 shadow-md shadow-red-700/25">
-              🎁
+            <span className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-red-700 border border-amber-400/50 text-amber-300 shadow-md shadow-red-700/25">
+              <IconGift className="h-6 w-6 sm:h-7 sm:w-7" />
             </span>
             <div className="flex flex-col">
               <span className="text-sm sm:text-base lg:text-lg font-black text-stone-900">
@@ -474,7 +484,7 @@ export function PaymentClient() {
             }}
             className="inline-flex h-11 sm:h-13 shrink-0 items-center justify-center rounded-full bg-red-700 px-5 sm:px-7 text-xs sm:text-sm lg:text-base font-black text-amber-100 shadow-md shadow-red-700/30 transition active:scale-95 hover:bg-red-800 border border-amber-300/40 touch-manipulation cursor-pointer"
           >
-            ใช้สิทธิ์แลกฟรี ✨
+            ใช้สิทธิ์แลกฟรี →
           </button>
         </div>
 

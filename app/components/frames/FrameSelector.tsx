@@ -9,6 +9,11 @@ import {
 } from "react";
 import Link from "next/link";
 import { StripPreview } from "@/app/components/booth/StripPreview";
+import {
+  IconCheck,
+  IconChevronLeft,
+  IconChevronRight,
+} from "@/app/components/ui/StudioIcons";
 import { FRAME_CATEGORIES } from "@/lib/frames";
 import type {
   FrameCategory,
@@ -176,9 +181,9 @@ export function FrameSelector({
           onClick={() => scrollByAmount(-1)}
           disabled={!canScrollLeft}
           aria-label="Scroll left"
-          className="flex h-28 sm:h-36 lg:h-44 w-12 sm:w-15 lg:w-18 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-3 border-amber-200/80 bg-white text-2xl sm:text-3xl lg:text-4xl font-black text-red-700 shadow-xl transition active:scale-95 hover:border-red-500 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-20 touch-manipulation cursor-pointer"
+          className="flex h-28 sm:h-36 lg:h-44 w-12 sm:w-15 lg:w-18 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-3 border-amber-200/80 bg-white text-red-700 shadow-xl transition active:scale-95 hover:border-red-500 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-20 touch-manipulation cursor-pointer"
         >
-          ◀
+          <IconChevronLeft className="h-7 w-7 sm:h-9 sm:w-9" />
         </button>
 
         <div
@@ -205,8 +210,8 @@ export function FrameSelector({
                 }`}
               >
                 {isSelected ? (
-                  <span className="absolute -top-3.5 -right-3.5 z-30 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-red-700 text-base sm:text-lg font-black text-amber-300 shadow-lg ring-3 ring-amber-200">
-                    ✓
+                  <span className="absolute -top-3.5 -right-3.5 z-30 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-red-700 text-amber-300 shadow-lg ring-3 ring-amber-200">
+                    <IconCheck className="h-5 w-5 sm:h-6 sm:w-6" />
                   </span>
                 ) : frame.badge ? (
                   <span
@@ -241,9 +246,9 @@ export function FrameSelector({
           onClick={() => scrollByAmount(1)}
           disabled={!canScrollRight}
           aria-label="Scroll right"
-          className="flex h-28 sm:h-36 lg:h-44 w-12 sm:w-15 lg:w-18 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-3 border-amber-200/80 bg-white text-2xl sm:text-3xl lg:text-4xl font-black text-red-700 shadow-xl transition active:scale-95 hover:border-red-500 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-20 touch-manipulation cursor-pointer"
+          className="flex h-28 sm:h-36 lg:h-44 w-12 sm:w-15 lg:w-18 shrink-0 items-center justify-center rounded-2xl sm:rounded-3xl border-3 border-amber-200/80 bg-white text-red-700 shadow-xl transition active:scale-95 hover:border-red-500 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-20 touch-manipulation cursor-pointer"
         >
-          ▶
+          <IconChevronRight className="h-7 w-7 sm:h-9 sm:w-9" />
         </button>
       </div>
 

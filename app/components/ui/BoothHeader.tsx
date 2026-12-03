@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
+import { IconAperture } from "@/app/components/ui/StudioIcons";
 
 interface BoothHeaderProps {
   title?: string;
@@ -48,8 +49,8 @@ export function BoothHeader({
           <div
             className={`inline-flex items-center gap-2.5 sm:gap-3 font-black tracking-wider uppercase text-sm sm:text-lg ${brandTextClass}`}
           >
-            <span className="inline-flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-red-700 border border-amber-400/50 font-mono text-sm sm:text-base font-black text-amber-300 shadow-md shadow-red-700/40">
-              ★
+            <span className="inline-flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-red-700 border border-amber-400/50 text-amber-300 shadow-md shadow-red-700/40">
+              <IconAperture className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
             <span className="hidden xs:inline">{brandName}</span>
           </div>

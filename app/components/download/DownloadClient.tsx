@@ -2,6 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import {
+  IconAlert,
+  IconAperture,
+  IconCamera,
+  IconCheck,
+  IconDownload,
+  IconFolder,
+  IconVideo,
+} from "@/app/components/ui/StudioIcons";
 
 interface FolderStatus {
   success: boolean;
@@ -74,8 +83,8 @@ export function DownloadClient() {
   if (displayError) {
     return (
       <div className="flex min-h-[60vh] max-w-md w-full flex-col items-center justify-center gap-4 text-center p-6">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-950/80 border-2 border-red-500 text-2xl">
-          ⚠️
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-950/80 border-2 border-red-500 text-red-400">
+          <IconAlert className="h-8 w-8" />
         </div>
         <h2 className="text-xl font-bold text-white">ขออภัย เกิดข้อผิดพลาด</h2>
         <p className="text-sm text-zinc-400">{displayError}</p>
@@ -86,7 +95,8 @@ export function DownloadClient() {
             rel="noopener noreferrer"
             className="mt-2 inline-flex items-center gap-2 rounded-xl bg-zinc-800 px-5 py-2.5 text-sm font-bold text-amber-300 border border-zinc-700 hover:bg-zinc-700 transition"
           >
-            📁 ลองเปิดใน Google Drive โดยตรง
+            <IconFolder className="h-4 w-4" />
+            <span>ลองเปิดใน Google Drive โดยตรง</span>
           </a>
         )}
       </div>
@@ -110,8 +120,8 @@ export function DownloadClient() {
       {/* Brand Header */}
       <header className="flex flex-col items-center gap-1 text-center pt-2">
         <div className="flex items-center gap-2 font-black tracking-widest text-white uppercase text-base sm:text-lg">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-red-700 font-mono text-sm font-bold text-amber-300 shadow-md border border-amber-400/40">
-            ★
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-red-700 text-amber-300 shadow-md border border-amber-400/40">
+            <IconAperture className="h-4 w-4" />
           </span>
           <span>STUDIO PHOTOBOOTH</span>
         </div>
@@ -122,8 +132,8 @@ export function DownloadClient() {
       <div className="w-full">
         {isComplete ? (
           <div className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-950/70 border border-emerald-500/40 px-4 py-2.5 text-xs font-bold text-emerald-300 shadow-lg">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>✓ ไฟล์ของคุณพร้อมดาวน์โหลดครบถ้วนแล้ว!</span>
+            <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+            <span>ไฟล์ของคุณพร้อมดาวน์โหลดครบถ้วนแล้ว</span>
           </div>
         ) : (
           <div className="flex items-center justify-center gap-2 rounded-2xl bg-amber-950/70 border border-amber-500/40 px-4 py-2.5 text-xs font-bold text-amber-300 shadow-lg animate-pulse">
@@ -137,7 +147,7 @@ export function DownloadClient() {
       <div className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-4 shadow-xl">
         <div className="flex w-full items-center justify-between border-b border-zinc-800 pb-2">
           <div className="flex items-center gap-2">
-            <span className="text-base">📸</span>
+            <IconCamera className="h-4 w-4 text-amber-400" />
             <span className="text-sm font-bold text-white">รูปภาพ Photobooth Strip</span>
           </div>
           {data?.hasPhoto && (
@@ -164,7 +174,8 @@ export function DownloadClient() {
               rel="noopener noreferrer"
               className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-amber-500 font-bold text-white shadow-lg shadow-red-700/40 transition active:scale-95 text-sm"
             >
-              <span>📥 บันทึกรูปภาพลงเครื่อง (Save Photo)</span>
+              <IconDownload className="h-4 w-4" />
+              <span>บันทึกรูปภาพลงเครื่อง (Save Photo)</span>
             </a>
             <span className="text-[11px] text-zinc-400">
               * บน iPhone แตะค้างที่รูปแล้วเลือก &ldquo;เพิ่มไปยังรูปภาพ (Save Image)&rdquo;
@@ -182,7 +193,7 @@ export function DownloadClient() {
       <div className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-4 shadow-xl">
         <div className="flex w-full items-center justify-between border-b border-zinc-800 pb-2">
           <div className="flex items-center gap-2">
-            <span className="text-base">🎬</span>
+            <IconVideo className="h-4 w-4 text-amber-400" />
             <span className="text-sm font-bold text-white">วิดีโอภาพเคลื่อนไหว (Motion Video)</span>
           </div>
           {data?.hasVideo && (
@@ -212,7 +223,8 @@ export function DownloadClient() {
               rel="noopener noreferrer"
               className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-zinc-800 border-2 border-amber-400/50 font-bold text-amber-200 shadow-lg transition active:scale-95 hover:bg-zinc-700 text-sm"
             >
-              <span>📥 บันทึกวิดีโอลงเครื่อง (Save Video)</span>
+              <IconDownload className="h-4 w-4" />
+              <span>บันทึกวิดีโอลงเครื่อง (Save Video)</span>
             </a>
           </div>
         ) : (
@@ -232,7 +244,8 @@ export function DownloadClient() {
             rel="noopener noreferrer"
             className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-zinc-700 bg-zinc-900/90 text-xs font-bold text-zinc-300 transition hover:bg-zinc-800 hover:text-white active:scale-95"
           >
-            <span>📁 หรือเปิดโฟลเดอร์ต้นฉบับใน Google Drive</span>
+            <IconFolder className="h-4 w-4" />
+            <span>หรือเปิดโฟลเดอร์ต้นฉบับใน Google Drive</span>
           </a>
           <span className="text-[11px] text-zinc-500">
             รูปภาพและวิดีโอทั้งหมดถูกสำรองไว้อย่างปลอดภัยบน Google Drive

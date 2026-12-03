@@ -4,6 +4,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
+import { IconAperture, IconCamera } from "@/app/components/ui/StudioIcons";
 import { clearMotionFrames, clearSessionPhotos } from "@/lib/mediaStore";
 
 export function WelcomeScreen() {
@@ -31,8 +32,8 @@ export function WelcomeScreen() {
       {/* แถบบน: โลโก้สถานะบูธ + ปุ่มเต็มจอ ขนาดใหญ่ชัดเจนสำหรับจอตู้ */}
       <header className="relative z-10 flex w-full max-w-6xl items-center justify-between">
         <div className="inline-flex items-center gap-3 font-mono text-sm sm:text-base md:text-lg font-black tracking-widest text-amber-100 uppercase">
-          <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-red-700 text-amber-300 shadow-lg shadow-red-700/50 text-xl font-bold border border-amber-400/50">
-            ★
+          <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-red-700 text-amber-300 shadow-lg shadow-red-700/50 border border-amber-400/50">
+            <IconAperture className="h-6 w-6" />
           </span>
           <span className="tracking-wider">STUDIO BOOTH // READY</span>
         </div>
@@ -54,7 +55,7 @@ export function WelcomeScreen() {
             STUDIO <span className="bg-gradient-to-r from-red-500 via-amber-400 to-amber-200 bg-clip-text text-transparent drop-shadow-[0_0_45px_rgba(245,158,11,0.7)]">BOOTH</span>
           </h1>
           <p className="mx-auto max-w-none text-base sm:text-xl md:text-2xl lg:text-[28px] font-semibold text-zinc-200 leading-relaxed drop-shadow whitespace-normal sm:whitespace-nowrap">
-            เลือกแนวกรอบ แต่งลายน่ารักๆ แล้วรับรูปปริ้นต์พร้อมไฟล์ภาพและวิดีโอได้ทันที
+            เลือกแนวกรอบ แต่งโทนภาพ แล้วรับรูปปริ้นต์พร้อมไฟล์ภาพและวิดีโอได้ทันที
           </p>
         </div>
 
@@ -63,7 +64,7 @@ export function WelcomeScreen() {
           href="/payment"
           className="group relative mt-3 sm:mt-6 inline-flex h-18 sm:h-24 md:h-28 items-center justify-center gap-3 sm:gap-5 rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-8 sm:px-20 md:px-28 text-xl sm:text-3xl md:text-4xl font-black tracking-wider text-white uppercase shadow-[0_0_55px_rgba(185,28,28,0.65)] transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-[0_0_80px_rgba(245,158,11,0.75)] border-4 border-amber-300/80 touch-manipulation cursor-pointer"
         >
-          <span className="text-3xl sm:text-4xl md:text-5xl">📸</span>
+          <IconCamera className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 shrink-0" />
           <span>แตะเพื่อเริ่มถ่ายรูป</span>
           <span className="transition-transform duration-300 group-hover:translate-x-2">→</span>
         </Link>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import QRCode from "qrcode";
 import { BoothHeader } from "@/app/components/ui/BoothHeader";
+import { IconCheck, IconInfo, IconPrinter } from "@/app/components/ui/StudioIcons";
 import { StripPreview } from "@/app/components/booth/StripPreview";
 import { StickerCanvas } from "@/app/components/stickers/StickerCanvas";
 import { StickerPicker } from "@/app/components/stickers/StickerPicker";
@@ -548,8 +549,8 @@ export function ResultClient() {
                 {videoStatus === "ready" && !isFileSyncing ? (
                   <>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1.5 font-mono font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                      ✓ ภาพปริ้นต์ + วิดีโอ พร้อมแล้วใน Google Drive!
+                      <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+                      <span>ภาพปริ้นต์ + วิดีโอ พร้อมแล้วใน Google Drive</span>
                     </span>
                     <span className="text-[11px] text-zinc-400">
                       (หากเปิดบนมือถือแล้วยังไม่เห็น ให้ปัดหน้าจอมือถือลงเพื่อรีเฟรช 1 ครั้ง)
@@ -564,8 +565,11 @@ export function ResultClient() {
               </div>
 
               {/* คำแนะนำสำหรับลูกค้าในการเซฟวิดีโอ */}
-              <div className="mt-1 flex flex-col gap-0.5 rounded-xl bg-zinc-900/90 border border-zinc-800 p-2 text-left text-[11px] text-zinc-400 w-full max-w-sm">
-                <span className="font-bold text-amber-300">💡 วิธีเซฟวิดีโอลงมือถือ:</span>
+              <div className="mt-1 flex flex-col gap-0.5 rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5 text-left text-[11px] text-zinc-400 w-full max-w-sm">
+                <span className="inline-flex items-center gap-1.5 font-bold text-amber-300">
+                  <IconInfo className="h-3.5 w-3.5 shrink-0" />
+                  <span>วิธีเซฟวิดีโอลงมือถือ:</span>
+                </span>
                 <span>หากหน้าจอ Drive ขึ้นว่า &ldquo;กำลังประมวลผลวิดีโอ&rdquo; ให้แตะจุด 3 จุด (···) มุมบนขวา แล้วเลือก &ldquo;ดาวน์โหลด&rdquo; หรือ &ldquo;ส่งสำเนา → บันทึกวิดีโอ&rdquo; เพื่อเปิดเล่นในมือถือได้ทันทีครับ</span>
               </div>
             </div>
@@ -606,9 +610,10 @@ export function ResultClient() {
               type="button"
               onClick={handlePrint}
               disabled={isPrinting || photos.length === 0}
-              className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center rounded-2xl sm:rounded-3xl bg-white px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/20"
+              className="inline-flex h-14 sm:h-16 lg:h-18 items-center justify-center gap-2.5 rounded-2xl sm:rounded-3xl bg-white px-8 sm:px-12 text-base sm:text-lg lg:text-xl font-black text-zinc-950 shadow-2xl transition active:scale-95 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation cursor-pointer ring-4 ring-white/20"
             >
-              {isPrinting ? "กำลังเตรียมการพิมพ์..." : "🖨️ สั่งพิมพ์รูป (PRINT)"}
+              <IconPrinter className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
+              <span>{isPrinting ? "กำลังเตรียมการพิมพ์..." : "สั่งพิมพ์รูป (PRINT)"}</span>
             </button>
 
             {hasPrinted ? (

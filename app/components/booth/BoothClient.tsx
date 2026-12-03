@@ -4,6 +4,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
+import {
+  IconAperture,
+  IconClose,
+  IconFilm,
+  IconFlipHorizontal,
+  IconSwitchCamera,
+} from "@/app/components/ui/StudioIcons";
 import { CameraView } from "@/app/components/booth/CameraView";
 import { CountdownOverlay } from "@/app/components/booth/CountdownOverlay";
 import { StripPreview } from "@/app/components/booth/StripPreview";
@@ -361,8 +368,8 @@ export function BoothClient() {
         {/* Brand & Shot Status */}
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-1.5 sm:gap-2 font-black tracking-widest text-white uppercase">
-            <span className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-red-700 font-mono text-xs sm:text-sm font-bold text-amber-300 shadow-md shadow-red-700/50 border border-amber-400/40">
-              ★
+            <span className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-red-700 text-amber-300 shadow-md shadow-red-700/50 border border-amber-400/40">
+              <IconAperture className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <span className="font-extrabold tracking-wide text-white text-xs sm:text-base hidden min-[360px]:inline">
               STUDIO BOOTH
@@ -385,7 +392,7 @@ export function BoothClient() {
             onClick={() => setShowPreviewModal(true)}
             className="inline-flex landscape:hidden h-10 sm:h-12 items-center gap-1.5 rounded-full border border-amber-400/60 bg-amber-500/20 px-3 sm:px-4 text-xs sm:text-sm font-bold text-amber-200 shadow-md active:scale-90 touch-manipulation cursor-pointer"
           >
-            <span>🎞️</span>
+            <IconFilm className="h-4 w-4 shrink-0" />
             <span>พรีวิว ({photos.length}/{frame.shotCount})</span>
           </button>
 
@@ -396,7 +403,7 @@ export function BoothClient() {
             title="สลับกล้องหน้า/หลัง"
             className="inline-flex h-10 sm:h-12 items-center gap-1.5 sm:gap-2 rounded-full border border-white/20 bg-zinc-900/90 px-3.5 sm:px-5 text-xs sm:text-sm lg:text-base font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
           >
-            <span className="text-base sm:text-lg">🔄</span>
+            <IconSwitchCamera className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
             <span className="hidden sm:inline">สลับกล้อง</span>
           </button>
 
@@ -411,7 +418,7 @@ export function BoothClient() {
                 : "border-white/20 bg-zinc-900/90 text-zinc-300"
             }`}
           >
-            <span className="text-base sm:text-lg">🪞</span>
+            <IconFlipHorizontal className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
             <span className="hidden sm:inline">กระจก:</span>
             <span>{isMirrored ? "เปิด" : "ปิด"}</span>
           </button>
@@ -489,9 +496,10 @@ export function BoothClient() {
               <button
                 type="button"
                 onClick={stopShooting}
-                className="rounded-full border border-red-500/70 bg-black/85 px-5 py-2 text-xs sm:text-sm font-bold text-red-300 backdrop-blur-md shadow-md transition active:scale-95 hover:bg-red-950 hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-red-500/70 bg-black/85 px-5 py-2 text-xs sm:text-sm font-bold text-red-300 backdrop-blur-md shadow-md transition active:scale-95 hover:bg-red-950 hover:text-white cursor-pointer"
               >
-                ✕ หยุดการถ่าย (Cancel)
+                <IconClose className="h-4 w-4" />
+                <span>หยุดการถ่าย (Cancel)</span>
               </button>
             </div>
           ) : null}
@@ -503,8 +511,9 @@ export function BoothClient() {
         */}
         <div className="hidden landscape:flex shrink-0 flex-col items-center justify-between gap-2 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/90 p-3 sm:p-3.5 shadow-2xl backdrop-blur-md landscape:w-auto landscape:self-stretch">
           <div className="flex w-full items-center justify-between px-1">
-            <span className="text-xs sm:text-sm font-black tracking-wider text-amber-400 uppercase">
-              🎞️ STRIP PREVIEW
+            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black tracking-wider text-amber-400 uppercase">
+              <IconFilm className="h-4 w-4" />
+              <span>STRIP PREVIEW</span>
             </span>
             <span className="text-xs sm:text-sm font-black text-zinc-200">
               {photos.length} / {frame.shotCount}
@@ -625,7 +634,10 @@ export function BoothClient() {
           <div className="relative flex max-h-[92dvh] w-full max-w-sm flex-col items-center justify-between gap-2.5 rounded-3xl border border-zinc-700 bg-zinc-950 p-3.5 shadow-2xl">
             <div className="flex w-full items-center justify-between border-b border-zinc-800 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-amber-400">🎞️ ตัวอย่างแถบรูป (Strip Preview)</span>
+                <span className="inline-flex items-center gap-1.5 text-sm font-black text-amber-400">
+                  <IconFilm className="h-4 w-4" />
+                  <span>ตัวอย่างแถบรูป (Strip Preview)</span>
+                </span>
                 <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-300">
                   {photos.length}/{frame.shotCount}
                 </span>
@@ -633,9 +645,10 @@ export function BoothClient() {
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-sm font-bold text-zinc-300 transition hover:bg-zinc-700 cursor-pointer"
+                aria-label="ปิดหน้าต่างพรีวิว"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-zinc-300 transition hover:bg-zinc-700 cursor-pointer"
               >
-                ✕
+                <IconClose className="h-4 w-4" />
               </button>
             </div>
 

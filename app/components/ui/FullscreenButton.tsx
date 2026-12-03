@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IconClose, IconMaximize } from "@/app/components/ui/StudioIcons";
 
 interface FullscreenButtonProps {
   theme?: "dark" | "light";
@@ -44,7 +45,11 @@ export function FullscreenButton({ theme = "dark" }: FullscreenButtonProps) {
       title={isFullscreen ? "ออกจากเต็มจอ" : "เต็มจอ"}
       className={`inline-flex h-9 sm:h-12 items-center gap-2 rounded-full border px-3.5 sm:px-6 text-xs sm:text-base font-black tracking-wider uppercase transition active:scale-95 touch-manipulation cursor-pointer shadow-md ${themeClass}`}
     >
-      <span className="text-sm sm:text-base">{isFullscreen ? "✕" : "⛶"}</span>
+      {isFullscreen ? (
+        <IconClose className="h-4 w-4 sm:h-5 sm:w-5" />
+      ) : (
+        <IconMaximize className="h-4 w-4 sm:h-5 sm:w-5" />
+      )}
       <span className="hidden sm:inline">{isFullscreen ? "ออกจากเต็มจอ" : "เต็มจอ"}</span>
     </button>
   );

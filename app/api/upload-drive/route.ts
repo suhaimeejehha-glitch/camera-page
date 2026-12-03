@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  DriveAuthExpiredError,
   getAccessToken,
   createCustomerFolder,
   uploadFileToFolder,
@@ -102,6 +103,17 @@ export async function POST(request: Request) {
       folderUrl,
     });
   } catch (error: unknown) {
+    if (error instanceof DriveAuthExpiredError) {
+      console.warn("[Drive API] OAuth reconnection required:", error.message);
+      return NextResponse.json(
+        {
+          error: error.message,
+          code: error.code,
+          authUrl: "/api/auth/google",
+        },
+        { status: 401 }
+      );
+    }
     console.error("Upload to Drive error:", error);
     const msg = error instanceof Error ? error.message : String(error);
     return NextResponse.json(

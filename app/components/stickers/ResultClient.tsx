@@ -54,6 +54,7 @@ export function ResultClient() {
 
   const [driveQr, setDriveQr] = useState<DriveQrState | null>(null);
   const [driveError, setDriveError] = useState<string | null>(null);
+  const [driveAuthUrl, setDriveAuthUrl] = useState<string | null>(null);
   const [driveRetryCount, setDriveRetryCount] = useState(0);
   const [folderId, setFolderId] = useState<string | null>(null);
   const [isDriveReady, setIsDriveReady] = useState(false);
@@ -111,6 +112,22 @@ export function ResultClient() {
     };
   }, []);
 
+  const handleRetryDrive = useCallback(() => {
+    try {
+      sessionStorage.removeItem("photobooth_drive_qr");
+    } catch {}
+    folderPromiseRef.current = null;
+    folderIdRef.current = null;
+    videoUploadedRef.current = false;
+    setFolderId(null);
+    setDriveQr(null);
+    setIsDriveReady(false);
+    setDriveError(null);
+    setDriveAuthUrl(null);
+    setExportError(null);
+    setDriveRetryCount((c) => c + 1);
+  }, []);
+
   // 1. สร้างโฟลเดอร์ Google Drive ล่วงหน้าทันที เพื่อให้แสดง QR Code ได้อัตโนมัติภายใน <1 วินาที!
   useEffect(() => {
     let cancelled = false;
@@ -140,7 +157,20 @@ export function ResultClient() {
               method: "POST",
               body: fd,
             });
-            if (!res.ok) throw new Error("ไม่สามารถสร้างโฟลเดอร์ Drive ได้");
+            if (!res.ok) {
+              const errData = (await res.json().catch(() => null)) as {
+                error?: string;
+                code?: string;
+                authUrl?: string;
+              } | null;
+              const authErr = new Error(errData?.error ?? "ไม่สามารถสร้างโฟลเดอร์ Drive ได้") as Error & {
+                code?: string;
+                authUrl?: string;
+              };
+              authErr.code = errData?.code ?? (res.status === 401 ? "DRIVE_AUTH_EXPIRED" : undefined);
+              authErr.authUrl = errData?.authUrl;
+              throw authErr;
+            }
             return (await res.json()) as { folderId: string; folderUrl: string };
           })();
         }
@@ -170,15 +200,27 @@ export function ResultClient() {
 
         if (!cancelled) {
           setDriveError(null);
+          setDriveAuthUrl(null);
           setDriveQr(state);
           setIsDriveReady(true);
         }
         sessionStorage.setItem("photobooth_drive_qr", JSON.stringify(state));
       } catch (err) {
         folderPromiseRef.current = null;
-        console.error("Init drive folder error:", err);
+        const typedErr = err as Error & { code?: string; authUrl?: string };
+        const isAuthExpired = typedErr?.code === "DRIVE_AUTH_EXPIRED";
+        if (isAuthExpired) {
+          console.warn("Drive OAuth expired during folder init:", typedErr.message);
+        } else {
+          console.warn("Init drive folder error:", err);
+        }
         if (!cancelled) {
-          setDriveError("ไม่สามารถสร้างโฟลเดอร์ Google Drive ได้ กรุณาลองใหม่");
+          setDriveAuthUrl(isAuthExpired ? typedErr.authUrl || "/api/auth/google" : null);
+          setDriveError(
+            isAuthExpired
+              ? typedErr.message || "สิทธิ์เชื่อมต่อ Google Drive หมดอายุ กรุณาเชื่อมต่อบัญชี Google ใหม่"
+              : "ไม่สามารถสร้างโฟลเดอร์ Google Drive ได้ กรุณาลองใหม่"
+          );
         }
       }
     }
@@ -261,8 +303,29 @@ export function ResultClient() {
           if (!cancelled) setVideoStatus("ready");
           console.log("[Drive Upload] Motion video uploaded successfully!");
         } else {
-          console.warn("[Drive Upload] Direct video upload response not ok:", await upRes.text());
-          if (!cancelled) setVideoStatus("failed");
+          const errData = (await upRes.json().catch(() => null)) as {
+            error?: string;
+            code?: string;
+            authUrl?: string;
+          } | null;
+          console.warn("[Drive Upload] Direct video upload response not ok:", errData);
+          if (!cancelled) {
+            if (errData?.code === "DRIVE_AUTH_EXPIRED" || upRes.status === 401) {
+              try {
+                sessionStorage.removeItem("photobooth_drive_qr");
+              } catch {}
+              folderPromiseRef.current = null;
+              folderIdRef.current = null;
+              setFolderId(null);
+              setDriveQr(null);
+              setIsDriveReady(false);
+              setDriveAuthUrl(errData?.authUrl || "/api/auth/google");
+              setDriveError(
+                errData?.error || "สิทธิ์เชื่อมต่อ Google Drive หมดอายุ กรุณาเชื่อมต่อบัญชี Google ใหม่"
+              );
+            }
+            setVideoStatus("failed");
+          }
         }
       } catch (err) {
         console.error("Direct video upload error:", err);
@@ -314,8 +377,35 @@ export function ResultClient() {
         if (!uploadRes.ok) {
           const errData = (await uploadRes.json().catch(() => null)) as {
             error?: string;
+            code?: string;
+            authUrl?: string;
           } | null;
-          throw new Error(errData?.error ?? "อัปโหลดไฟล์เข้า Drive ไม่สำเร็จ");
+          const isAuthExpired =
+            errData?.code === "DRIVE_AUTH_EXPIRED" || uploadRes.status === 401;
+          if (isAuthExpired) {
+            console.warn("Drive auth expired during photo sync:", errData?.error);
+            try {
+              sessionStorage.removeItem("photobooth_drive_qr");
+            } catch {}
+            folderPromiseRef.current = null;
+            folderIdRef.current = null;
+            if (!cancelled) {
+              setFolderId(null);
+              setDriveQr(null);
+              setIsDriveReady(false);
+              setDriveAuthUrl(errData?.authUrl || "/api/auth/google");
+              setDriveError(
+                errData?.error || "สิทธิ์เชื่อมต่อ Google Drive หมดอายุ กรุณาเชื่อมต่อบัญชี Google ใหม่"
+              );
+            }
+            return;
+          }
+
+          console.warn("Photo sync to Drive failed:", errData?.error);
+          if (!cancelled) {
+            setExportError(errData?.error ?? "อัปโหลดไฟล์เข้า Drive ไม่สำเร็จ");
+          }
+          return;
         }
 
         if (videoBlobCache && formData.has("video")) {
@@ -323,7 +413,7 @@ export function ResultClient() {
           if (!cancelled) setVideoStatus("ready");
         }
       } catch (error) {
-        console.error("Background sync error:", error);
+        console.warn("Background sync error:", error);
         if (!cancelled) {
           const msg =
             error instanceof Error
@@ -508,56 +598,71 @@ export function ResultClient() {
             
             {/* โซนบน: QR Code */}
             <div className="flex flex-col items-center justify-center gap-2 rounded-2xl sm:rounded-3xl border-2 border-zinc-800 bg-zinc-950/80 p-3 sm:p-4 text-center shadow-lg">
-              <div className="flex h-36 w-36 sm:h-[clamp(150px,21dvh,210px)] sm:w-[clamp(150px,21dvh,210px)] items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
-                {driveQr ? (
-                  // eslint-disable-next-line @next/next/no-img-element
+              {driveQr ? (
+                <div className="flex h-36 w-36 sm:h-[clamp(150px,21dvh,210px)] sm:w-[clamp(150px,21dvh,210px)] items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={driveQr.qrDataUrl}
                     alt="Google Drive QR Code"
                     className="h-full w-full object-contain"
                   />
-                ) : driveError ? (
-                  <div className="flex flex-col items-center gap-2 p-2 text-center">
-                    <span className="text-xs font-bold text-rose-600">{driveError}</span>
+                </div>
+              ) : driveError ? (
+                <div className="flex min-h-36 sm:min-h-[clamp(150px,21dvh,210px)] w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-rose-500/40 bg-rose-950/30 p-4 text-center">
+                  <span className="text-xs sm:text-sm font-bold text-rose-200 leading-relaxed">
+                    {driveError}
+                  </span>
+                  <div className="flex flex-wrap items-center justify-center gap-2.5">
+                    {driveAuthUrl ? (
+                      <a
+                        href={driveAuthUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-600 px-5 text-sm font-black text-white shadow-lg transition active:scale-95 hover:from-red-600 hover:to-amber-500 border border-amber-300/40"
+                      >
+                        เชื่อมต่อ Google Drive ใหม่
+                      </a>
+                    ) : null}
                     <button
                       type="button"
-                      onClick={() => {
-                        setDriveError(null);
-                        setDriveRetryCount((c) => c + 1);
-                      }}
-                      className="rounded-xl bg-red-700 px-6 py-3 text-base font-black text-white hover:bg-red-600 touch-manipulation cursor-pointer"
+                      onClick={handleRetryDrive}
+                      className="inline-flex h-11 items-center justify-center rounded-full border-2 border-zinc-600 bg-zinc-800 px-5 text-sm font-black text-white hover:bg-zinc-700 transition active:scale-95 touch-manipulation cursor-pointer"
                     >
                       ลองใหม่
                     </button>
                   </div>
-                ) : (
+                </div>
+              ) : (
+                <div className="flex h-36 w-36 sm:h-[clamp(150px,21dvh,210px)] sm:w-[clamp(150px,21dvh,210px)] items-center justify-center overflow-hidden rounded-2xl border-2 border-zinc-700 bg-white p-2 shadow-md">
                   <div className="flex flex-col items-center gap-2 text-center">
                     <div className="h-8 w-8 animate-spin rounded-full border-3 border-amber-400 border-t-transparent" />
-                    <span className="font-mono text-xs font-bold text-zinc-400">
+                    <span className="font-mono text-xs font-bold text-zinc-600">
                       กำลังเตรียม QR...
                     </span>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
               <p className="text-xs sm:text-sm font-bold text-zinc-300">
                 สแกนรับรูป &amp; วิดีโอ (Google Drive)
               </p>
 
               {/* สถานะการซิงค์ */}
-              <div className="flex flex-col items-center justify-center gap-1.5 pt-0.5 text-xs">
-                {videoStatus === "ready" && !isFileSyncing ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1.5 font-mono font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
-                    <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                    <span>ไฟล์พร้อมดาวน์โหลดแล้ว</span>
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1.5 font-mono font-bold text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
-                    กำลังอัปโหลดไฟล์...
-                  </span>
-                )}
-              </div>
+              {!driveError ? (
+                <div className="flex flex-col items-center justify-center gap-1.5 pt-0.5 text-xs">
+                  {videoStatus === "ready" && !isFileSyncing ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3.5 py-1.5 font-mono font-bold text-emerald-300 border border-emerald-500/40 shadow-sm">
+                      <IconCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+                      <span>ไฟล์พร้อมดาวน์โหลดแล้ว</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1.5 font-mono font-bold text-amber-300 border border-amber-500/40 animate-pulse shadow-sm">
+                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
+                      กำลังอัปโหลดไฟล์...
+                    </span>
+                  )}
+                </div>
+              ) : null}
 
               {/* ทิปสั้น 1 บรรทัด */}
               <div className="mt-0.5 flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900/90 border border-zinc-800 px-3 py-1.5 text-[11px] text-zinc-400 w-full max-w-sm">

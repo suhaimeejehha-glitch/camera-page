@@ -36,6 +36,15 @@ function cleanPrivateKey(raw: string): string {
     .trim();
 }
 
+export class DriveAuthExpiredError extends Error {
+  readonly code = "DRIVE_AUTH_EXPIRED" as const;
+
+  constructor(message = "สิทธิ์เชื่อมต่อ Google Drive หมดอายุ กรุณาเชื่อมต่อบัญชี Google ใหม่") {
+    super(message);
+    this.name = "DriveAuthExpiredError";
+  }
+}
+
 function getGoogleDriveConfig(): GoogleDriveConfig {
   const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || "";
   const rawKey = process.env.GOOGLE_PRIVATE_KEY || "";
@@ -50,44 +59,65 @@ function getGoogleDriveConfig(): GoogleDriveConfig {
  */
 export async function getAccessToken(): Promise<string> {
   // 1. ดึง Refresh Token จาก Database ก่อน (อัปเดตอัตโนมัติเมื่อกดเชื่อมต่อบัญชี)
-  let refreshToken: string | null = null;
+  let dbRefreshToken: string | null = null;
   try {
-    refreshToken = await getSetting("google_refresh_token");
+    dbRefreshToken = await getSetting("google_refresh_token");
   } catch {}
 
-  if (!refreshToken) {
-    refreshToken = process.env.GOOGLE_REFRESH_TOKEN || null;
-  }
+  const envRefreshToken = process.env.GOOGLE_REFRESH_TOKEN || null;
+  const candidateTokens = [dbRefreshToken, envRefreshToken].filter(
+    (token, index, list): token is string => Boolean(token) && list.indexOf(token) === index
+  );
 
   const { clientId, clientSecret } = getOAuthCredentials();
+  const hasOAuthClient = Boolean(clientId && clientSecret);
 
-  // 2. ถ้ามี Refresh Token และ OAuth credentials ให้ใช้ OAuth ในนามบัญชีของผู้ใช้ (ได้พื้นที่ 15 GB)
-  if (refreshToken && clientId && clientSecret) {
-    try {
-      const res = await fetch("https://oauth2.googleapis.com/token", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          client_id: clientId,
-          client_secret: clientSecret,
-          refresh_token: refreshToken,
-          grant_type: "refresh_token",
-        }),
-      });
+  // 2. ถ้ามี OAuth credentials ให้ลองแลก Refresh Token เพื่อใช้พื้นที่ Drive ของเจ้าของบัญชี (15 GB+)
+  if (hasOAuthClient && candidateTokens.length > 0) {
+    let lastErrorDetail = "";
+    for (const refreshToken of candidateTokens) {
+      try {
+        const res = await fetch("https://oauth2.googleapis.com/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            client_id: clientId,
+            client_secret: clientSecret,
+            refresh_token: refreshToken,
+            grant_type: "refresh_token",
+          }),
+        });
 
-      const data = (await res.json()) as { access_token?: string; error?: string };
-      if (res.ok && data.access_token) {
-        return data.access_token;
+        const data = (await res.json()) as {
+          access_token?: string;
+          error?: string;
+          error_description?: string;
+        };
+        if (res.ok && data.access_token) {
+          return data.access_token;
+        }
+        lastErrorDetail = `${data.error ?? res.status} ${data.error_description ?? ""}`.trim();
+        console.warn("Refresh token exchange failed:", data);
+      } catch (e) {
+        lastErrorDetail = e instanceof Error ? e.message : String(e);
+        console.warn("Failed to get access token via refresh token:", e);
       }
-      console.warn("Refresh token exchange failed:", data);
-    } catch (e) {
-      console.warn("Failed to get access token via refresh token:", e);
     }
+
+    // อย่า fallback ไป Service Account แบบเงียบ ๆ เพราะ Service Account ไม่มี quota บน My Drive ส่วนตัว
+    throw new DriveAuthExpiredError(
+      `สิทธิ์เชื่อมต่อ Google Drive หมดอายุหรือถูกเพิกถอน (${lastErrorDetail || "invalid_grant"}) กรุณาเชื่อมต่อบัญชี Google ใหม่`
+    );
   }
 
-  // 3. Fallback: ใช้ Service Account เมื่อตั้งค่า GOOGLE_SERVICE_ACCOUNT_EMAIL และ GOOGLE_PRIVATE_KEY
+  // 3. Fallback: ใช้ Service Account เมื่อไม่ได้ตั้งค่า OAuth (เช่น ใช้กับ Shared Drive ของ Google Workspace)
   const config = getGoogleDriveConfig();
   if (!config.clientEmail || !config.privateKey) {
+    if (hasOAuthClient) {
+      throw new DriveAuthExpiredError(
+        "ยังไม่ได้เชื่อมต่อบัญชี Google Drive กรุณากดเชื่อมต่อบัญชี Google ก่อนใช้งาน"
+      );
+    }
     throw new Error(
       "Google Drive credentials are not configured. Set GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET/GOOGLE_REFRESH_TOKEN or Service Account env variables."
     );
@@ -317,7 +347,13 @@ export async function uploadFileToFolder(
   );
 
   if (!uploadRes.ok) {
-    throw new Error(`Failed to upload ${filename} to Drive: ${await uploadRes.text()}`);
+    const errBody = await uploadRes.text();
+    if (errBody.includes("storageQuotaExceeded") || errBody.includes("Service Accounts do not have storage quota")) {
+      throw new DriveAuthExpiredError(
+        "Service Account ไม่มีพื้นที่จัดเก็บบน Google Drive ส่วนตัว กรุณาเชื่อมต่อบัญชี Google ใหม่"
+      );
+    }
+    throw new Error(`Failed to upload ${filename} to Drive: ${errBody}`);
   }
 }
 

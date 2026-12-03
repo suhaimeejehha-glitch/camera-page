@@ -3,6 +3,7 @@ import {
   getAccessToken,
   createCustomerFolder,
   uploadFileToFolder,
+  isValidDriveId,
 } from "@/lib/googleDrive";
 
 export async function POST(request: Request) {
@@ -56,10 +57,10 @@ export async function POST(request: Request) {
     }
 
     // 2. อัปโหลดไฟล์ภาพและวิดีโอเข้าโฟลเดอร์
-    if (!folderId) {
-      console.warn("[Drive API] Upload rejected: folderId is missing");
+    if (!folderId || !isValidDriveId(folderId)) {
+      console.warn("[Drive API] Upload rejected: folderId is missing or invalid");
       return NextResponse.json(
-        { error: "กรุณาระบุ folderId สำหรับการอัปโหลดไฟล์" },
+        { error: "กรุณาระบุ folderId ที่ถูกต้องสำหรับการอัปโหลดไฟล์" },
         { status: 400 }
       );
     }

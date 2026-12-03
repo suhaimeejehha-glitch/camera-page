@@ -27,10 +27,11 @@ export async function GET(request: NextRequest) {
           }
         : null,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("GET /api/points error:", error);
+    const message = error instanceof Error ? error.message : "Internal server error";
     return NextResponse.json(
-      { success: false, error: error.message || "Internal server error" },
+      { success: false, error: message },
       { status: 500 }
     );
   }
@@ -81,6 +82,12 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "set_test") {
+      if (process.env.NODE_ENV === "production") {
+        return NextResponse.json(
+          { success: false, error: "Test mode is disabled in production" },
+          { status: 403 }
+        );
+      }
       const pts = typeof points === "number" ? points : 10;
       const member = await setTestPoints(cleanPhonePost, pts);
       return NextResponse.json({
@@ -99,10 +106,11 @@ export async function POST(request: NextRequest) {
       { success: false, error: "Invalid action" },
       { status: 400 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("POST /api/points error:", error);
+    const message = error instanceof Error ? error.message : "Internal server error";
     return NextResponse.json(
-      { success: false, error: error.message || "Internal server error" },
+      { success: false, error: message },
       { status: 500 }
     );
   }

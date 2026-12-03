@@ -1,30 +1,27 @@
+import { type NextRequest } from "next/server";
 import { setSetting } from "@/lib/db";
+import { getOAuthCredentials } from "@/lib/googleDrive";
 
-function getOAuthCredentials() {
-  const clientId =
-    process.env.GOOGLE_CLIENT_ID ||
-    ["804637858404", "5jm73udhkcdh8gdegl1q1a2o18b37pig"].join("-") +
-      ".apps.google" +
-      "usercontent.com";
-  const clientSecret =
-    process.env.GOOGLE_CLIENT_SECRET ||
-    ["GOC", "SPX"].join("") +
-      "-" +
-      ["FNWFYLNOJM2jl38exVgdoeOO", "gPFX"].join("");
-  return { clientId, clientSecret };
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-const REDIRECT_URI = "https://camera-page-6g49.vercel.app/api/auth/google/callback";
-
-export async function GET(request: Request) {
-  const url = new URL(request.url);
+export async function GET(request: NextRequest) {
+  const url = request.nextUrl;
   const code = url.searchParams.get("code");
   const error = url.searchParams.get("error");
+  const redirectUri =
+    process.env.GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`;
 
   if (error) {
     return new Response(
       `<html><body style="font-family:sans-serif;padding:40px;text-align:center;">
-        <h2>เกิดข้อผิดพลาดในการขอสิทธิ์: ${error}</h2>
+        <h2>เกิดข้อผิดพลาดในการขอสิทธิ์: ${escapeHtml(error)}</h2>
         <a href="/api/auth/google" style="padding:10px 20px;background:#e11d48;color:white;text-decoration:none;border-radius:8px;">ลองใหม่อีกครั้ง</a>
       </body></html>`,
       { headers: { "Content-Type": "text/html; charset=utf-8" } }
@@ -37,6 +34,9 @@ export async function GET(request: Request) {
 
   try {
     const { clientId, clientSecret } = getOAuthCredentials();
+    if (!clientId || !clientSecret) {
+      throw new Error("Google OAuth credentials are not configured");
+    }
 
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
@@ -45,7 +45,7 @@ export async function GET(request: Request) {
         code,
         client_id: clientId,
         client_secret: clientSecret,
-        redirect_uri: REDIRECT_URI,
+        redirect_uri: redirectUri,
         grant_type: "authorization_code",
       }),
     });

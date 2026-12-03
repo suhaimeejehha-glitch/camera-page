@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import QRCode from "qrcode";
 import { BoothHeader } from "@/app/components/ui/BoothHeader";
@@ -13,20 +12,16 @@ import {
   parseOrientation,
   parseShotCount,
 } from "@/lib/frames";
-import { STICKERS, STICKER_THEMES, getPlacedStickersForTheme } from "@/lib/stickers";
+import { STICKER_THEMES, getPlacedStickersForTheme } from "@/lib/stickers";
 import { renderPhotoboothStrip, renderPrintSheet } from "@/lib/canvasRenderer";
 import { clearMotionFrames, clearSessionPhotos, loadMotionFrames, loadSessionPhotos } from "@/lib/mediaStore";
 import { createMotionVideoBlob, type MotionVideoResult } from "@/lib/videoBuilder";
 import { PHOTO_TONES, type PhotoTone } from "@/lib/filters";
 import { redeemMemberPoints } from "@/lib/pointsStore";
-import type { PhotoShot, PlacedSticker, StickerItem } from "@/types/photobooth";
+import type { PhotoShot, PlacedSticker } from "@/types/photobooth";
 
 const STORAGE_KEY = "photobooth_photos";
 const SELECTED_TONE_KEY = "photobooth_selected_tone";
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, value));
-}
 
 export interface DriveQrState {
   qrDataUrl: string;
@@ -55,9 +50,10 @@ export function ResultClient() {
 
   const [placedStickers, setPlacedStickers] = useState<PlacedSticker[]>([]);
   const [selectedThemeId, setSelectedThemeId] = useState<string>("none");
-  const [selectedStickerId, setSelectedStickerId] = useState<string | null>(null);
 
   const [driveQr, setDriveQr] = useState<DriveQrState | null>(null);
+  const [driveError, setDriveError] = useState<string | null>(null);
+  const [driveRetryCount, setDriveRetryCount] = useState(0);
   const [folderId, setFolderId] = useState<string | null>(null);
   const [isDriveReady, setIsDriveReady] = useState(false);
   const [isFileSyncing, setIsFileSyncing] = useState(false);
@@ -74,8 +70,7 @@ export function ResultClient() {
   const folderIdRef = useRef<string | null>(null);
   const videoUploadedRef = useRef<boolean>(false);
   const isPreparingVideoRef = useRef(false);
-  const currentRenderedToneRef = useRef<string | null>(null);
-  const isCreatingFolderRef = useRef(false);
+  const currentRenderedKeyRef = useRef<string | null>(null);
   const folderPromiseRef = useRef<Promise<{ folderId: string; folderUrl: string }> | null>(null);
 
   const activeTone = useMemo<PhotoTone>(
@@ -86,6 +81,15 @@ export function ResultClient() {
   // โหลดรูปภาพและโทนสีที่เลือกมาจาก IndexedDB (หลัก) หรือ sessionStorage (สำรอง)
   useEffect(() => {
     loadSessionPhotos().then((stored) => {
+      try {
+        const savedTone = sessionStorage.getItem(SELECTED_TONE_KEY);
+        if (savedTone) {
+          setSelectedToneId(savedTone);
+        }
+      } catch {
+        // ข้ามถ้าอ่าน storage ไม่ได้
+      }
+
       if (stored && stored.length > 0) {
         setPhotos(stored);
       } else {
@@ -100,15 +104,6 @@ export function ResultClient() {
         } catch {}
       }
     });
-
-    try {
-      const savedTone = sessionStorage.getItem(SELECTED_TONE_KEY);
-      if (savedTone) {
-        setSelectedToneId(savedTone);
-      }
-    } catch {
-      // ข้ามถ้าอ่าน storage ไม่ได้
-    }
 
     return () => {
       if (printTimerRef.current) clearTimeout(printTimerRef.current);
@@ -153,6 +148,7 @@ export function ResultClient() {
         if (!data || !data.folderId) throw new Error("Invalid folder data");
 
         folderIdRef.current = data.folderId;
+        if (cancelled) return;
         setFolderId(data.folderId);
 
         // QR Code ชี้ตรงไปที่ Google Drive โฟลเดอร์ของลูกค้าตามปกติ
@@ -171,27 +167,18 @@ export function ResultClient() {
           folderId: data.folderId,
         };
 
-        setDriveQr(state);
-        setIsDriveReady(true);
+        if (!cancelled) {
+          setDriveError(null);
+          setDriveQr(state);
+          setIsDriveReady(true);
+        }
         sessionStorage.setItem("photobooth_drive_qr", JSON.stringify(state));
       } catch (err) {
         folderPromiseRef.current = null;
         console.error("Init drive folder error:", err);
-        try {
-          const fallbackUrl =
-            "https://drive.google.com/drive/folders/1Fd5YvZXhsASQAObgnYk53ybwjgxeQB35?usp=sharing";
-          const qrDataUrl = await QRCode.toDataURL(fallbackUrl, {
-            width: 280,
-            margin: 1,
-            color: { dark: "#09090b", light: "#ffffff" },
-          });
-          if (!cancelled) {
-            const state: DriveQrState = { qrDataUrl, folderUrl: fallbackUrl };
-            setDriveQr(state);
-            setIsDriveReady(true);
-            sessionStorage.setItem("photobooth_drive_qr", JSON.stringify(state));
-          }
-        } catch {}
+        if (!cancelled) {
+          setDriveError("ไม่สามารถสร้างโฟลเดอร์ Google Drive ได้ กรุณาลองใหม่");
+        }
       }
     }
 
@@ -200,13 +187,14 @@ export function ResultClient() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [driveRetryCount]);
 
   // 2. สร้างไฟล์วิดีโอภาพเคลื่อนไหว (MP4 แนวนอนเต็มตา 3.5 วิ) ในพื้นหลัง
   useEffect(() => {
     if (photos.length === 0) return;
     if (isPreparingVideoRef.current) return;
-    if (currentRenderedToneRef.current === activeTone.id && videoBlobCache) return;
+    const renderKey = `${activeTone.id}:${orientation}`;
+    if (currentRenderedKeyRef.current === renderKey) return;
 
     let cancelled = false;
     isPreparingVideoRef.current = true;
@@ -232,7 +220,7 @@ export function ResultClient() {
           return;
         }
 
-        currentRenderedToneRef.current = activeTone.id;
+        currentRenderedKeyRef.current = renderKey;
         videoUploadedRef.current = false; // ให้ส่งเวอร์ชันโทนสีล่าสุดเข้า Drive
         setVideoBlobCache(res);
       } catch (err) {
@@ -362,7 +350,6 @@ export function ResultClient() {
   const handlePrint = async () => {
     setIsPrinting(true);
     setExportError(null);
-    setSelectedStickerId(null);
     try {
       // หัก 10 แต้มจริงเฉพาะเมื่อมาถึงขั้นตอนสั่งพิมพ์รูปเท่านั้น ป้องกันแต้มสูญหายหากระบบมีปัญหาก่อนหน้านี้
       try {
@@ -528,6 +515,20 @@ export function ResultClient() {
                     alt="Google Drive QR Code"
                     className="h-full w-full object-contain"
                   />
+                ) : driveError ? (
+                  <div className="flex flex-col items-center gap-2 p-2 text-center">
+                    <span className="text-xs font-bold text-rose-600">{driveError}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDriveError(null);
+                        setDriveRetryCount((c) => c + 1);
+                      }}
+                      className="rounded-lg bg-red-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-600 cursor-pointer"
+                    >
+                      ลองใหม่
+                    </button>
+                  </div>
                 ) : (
                   <div className="flex flex-col items-center gap-2 text-center">
                     <div className="h-8 w-8 animate-spin rounded-full border-3 border-amber-400 border-t-transparent" />

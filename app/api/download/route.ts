@@ -3,6 +3,7 @@ import {
   getAccessToken,
   listFolderFiles,
   downloadDriveFile,
+  isValidDriveId,
 } from "@/lib/googleDrive";
 
 export async function GET(request: NextRequest) {
@@ -10,9 +11,9 @@ export async function GET(request: NextRequest) {
     const folderId = request.nextUrl.searchParams.get("id");
     const fileType = request.nextUrl.searchParams.get("file"); // "photo" | "video"
 
-    if (!folderId) {
+    if (!isValidDriveId(folderId)) {
       return NextResponse.json(
-        { error: "Missing folder id" },
+        { error: "Invalid or missing folder id" },
         { status: 400 }
       );
     }

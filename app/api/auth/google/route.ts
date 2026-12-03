@@ -1,13 +1,18 @@
-import { NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
+import { getOAuthCredentials } from "@/lib/googleDrive";
 
-function getClientId(): string {
-  if (process.env.GOOGLE_CLIENT_ID) return process.env.GOOGLE_CLIENT_ID;
-  return ["804637858404", "5jm73udhkcdh8gdegl1q1a2o18b37pig"].join("-") + ".apps.google" + "usercontent.com";
-}
+export async function GET(request: NextRequest) {
+  const { clientId } = getOAuthCredentials();
+  if (!clientId) {
+    return NextResponse.json(
+      { error: "GOOGLE_CLIENT_ID is not configured" },
+      { status: 500 }
+    );
+  }
 
-export async function GET() {
-  const clientId = getClientId();
-  const redirectUri = "https://camera-page-6g49.vercel.app/api/auth/google/callback";
+  const origin = request.nextUrl.origin || "https://camera-page-6g49.vercel.app";
+  const redirectUri =
+    process.env.GOOGLE_REDIRECT_URI || `${origin}/api/auth/google/callback`;
 
   const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authUrl.searchParams.set("client_id", clientId);

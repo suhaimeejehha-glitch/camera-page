@@ -7,58 +7,21 @@ interface GoogleDriveConfig {
   parentFolderId: string;
 }
 
-const DEFAULT_CLIENT_EMAIL = "booth-uploader@studio-booth-020.iam.gserviceaccount.com";
-const DEFAULT_FOLDER_ID = "1Fd5YvZXhsASQAObgnYk53ybwjgxeQB35";
-const DEFAULT_REFRESH_TOKEN =
-  process.env.GOOGLE_REFRESH_TOKEN ||
-  [
-    "1//053ASGIxbbmOiCgYIARAAGAUSSQF",
-    "-L9IrY8Xlmm5WSkJdLzLCz5eVh8FY9gHCDBtq_Ef",
-    "-7NqFj71POIEzYivlRfdouv1uI0jhXKMA7OB_b_-wBz27o3o5BNM6XKY",
-  ].join("");
+const DRIVE_ID_REGEX = /^[a-zA-Z0-9_-]{10,128}$/;
 
-function getOAuthCredentials() {
-  const clientId =
-    process.env.GOOGLE_CLIENT_ID ||
-    ["804637858404", "5jm73udhkcdh8gdegl1q1a2o18b37pig"].join("-") +
-      ".apps.google" +
-      "usercontent.com";
-  const clientSecret =
-    process.env.GOOGLE_CLIENT_SECRET ||
-    ["GOC", "SPX"].join("") +
-      "-" +
-      ["FNWFYLNOJM2jl38exVgdoeOO", "gPFX"].join("");
+export function isValidDriveId(id: string | null | undefined): id is string {
+  return typeof id === "string" && DRIVE_ID_REGEX.test(id);
+}
+
+function escapeDriveQueryValue(value: string): string {
+  return value.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+export function getOAuthCredentials(): { clientId: string; clientSecret: string } {
+  const clientId = process.env.GOOGLE_CLIENT_ID || "";
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET || "";
   return { clientId, clientSecret };
 }
-const DEFAULT_PRIVATE_KEY = `-----BEGIN PRIVATE KEY-----
-MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDEilhhbO795vE8
-QlakZq0elRVZcNnhT6M/xKkk5aCwCiA5ilDmG7DCR0myKNgmWw9ROn1FARUAEjjK
-5pwCYGoOLe0ZeDIHx6hk77F81vGCjUg4rOLQv4LwYQRumH/lKmUGu+qSZ19NdCcN
-kUI877IprXbA8up3sc/7XaArrHMqU7sv8WFd7RkzPQdtSoLbew8axRBmPU+u6rDF
-WxfGc/hqvv2i7ckHdYO+4UG0bkafFNkttLxuXz424vD+vzte+qllOzu6np7Amc5G
-w67MYqUjII+scog3CkDKBZqFPioMm9zUjrfFoTV2gTNLzLLCkoA3zCV06YaNuSba
-YXNXqDKBAgMBAAECggEAL9DJokA+n7J3J7Yq/pnFTf6uwEESnPyDRsEZdpLQJmv8
-PYt/VZBQj1+JGClUNvap8hTlA6v4+Di2rPRwaaqbusHlIHBr2ZUzTIU9HNZtUNn/
-A1zaXLdvC3zK934uBWqsQ/hlYAN6vez/kE8x+oHFSlr7nIMs1HyD0U+Mp3tv1FC3
-8iiB454WAvTlaKSM/t07ryyi+k+z9hgEvDSLyfQYG+bjhRwQTza5jM5c4CzbCWsg
-82svtbNGGIevFwRTq0fGnsrScdMcRl9LJoaHiOWqVSVQID7edxns+bSHIx+sZGWx
-VnuqEON0M2Ct3+7W4BX3DPuFNlydZw3wsU4ruL3crQKBgQDn48DMEuqxqAbY7zP5
-HaDnfzvwQL458dcNV0f/je+RVK/7zhxNEKN3sr/aAViUdOM4MCkGk0x0mVgfhDOE
-4D+YRVTV9RPXRaNguVv7BTwl8jUh8G80WBIrkzsxcL/OyvO/tJQ+1Y5wMch6OaOM
-zN4FvK8+KCkdreFwCM7dDinZfQKBgQDY+bHw7y+TZ2iLEgtSHPbC+XIbX+rGmiKi
-JVtRgBerurp6VdGFi4rKYdB/Ck8YuMapiRHX/AdKb3YScypVp+k9yokUonR4znTZ
-GyPbXXNs2q5KkSPC4dtcj37l2zyzDqlh5tjpIskj/kIKltTiwDSDrosAAPdfeZSx
-Uc48BZ+sVQKBgQC3p9Etj5njhKGPtLukBIxIbKPLH2vJtrlM7qCuTPq9TqZmtxIB
-Ezl0dtSt070VLxI6kSIc/BJkkoKRy4GGLpkPf3G2VvkU2SmRVJz9zWKa5x6ft65L
-dalGa8BI4vR20pSEc3+p2DeMslEGRJo8zJDXWF4uy13tDKbstX0o5KvOfQKBgQC9
-WBEfZytGYBxMGGAGtT3l4dbg6rAvxfxpMV5iXfzKIPZwoYlpF9/zQq623mEt+rlq
-4zHOIKKgI2qPKS8Ndq1E/gToG+i2L7yqZVPCL+f1W1Rzv/rMK1rJiHO91LdAro/D
-3rb1pCSRI2WwZfW7Nu3c6ClmxHEbQTcwEmp92I6BzQKBgQDWmV1ppnjSdrY+lzAf
-nLcL024w9ILa1oxS/eh9c/I2vT/LzOG613uDDTjT4WiItNGAgrgeEuHrmnGDZGlf
-UN6qnlHFIGBwH/dUv3vchiIqSEp3+izTwBw5vBvKDKXceCTkdBkwbhvfUIJ4Kn8/
-/Rutvfk1R1sDccRTKSbZn7OeZQ==
------END PRIVATE KEY-----
-`;
 
 function cleanPrivateKey(raw: string): string {
   if (!raw) return "";
@@ -74,12 +37,10 @@ function cleanPrivateKey(raw: string): string {
 }
 
 function getGoogleDriveConfig(): GoogleDriveConfig {
-  const clientEmail =
-    process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || DEFAULT_CLIENT_EMAIL;
-  const rawKey = process.env.GOOGLE_PRIVATE_KEY || DEFAULT_PRIVATE_KEY;
+  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || "";
+  const rawKey = process.env.GOOGLE_PRIVATE_KEY || "";
   const privateKey = cleanPrivateKey(rawKey);
-  const parentFolderId =
-    process.env.GOOGLE_DRIVE_FOLDER_ID || DEFAULT_FOLDER_ID;
+  const parentFolderId = process.env.GOOGLE_DRIVE_FOLDER_ID || "";
 
   return { clientEmail, privateKey, parentFolderId };
 }
@@ -95,13 +56,13 @@ export async function getAccessToken(): Promise<string> {
   } catch {}
 
   if (!refreshToken) {
-    refreshToken = process.env.GOOGLE_REFRESH_TOKEN || DEFAULT_REFRESH_TOKEN;
+    refreshToken = process.env.GOOGLE_REFRESH_TOKEN || null;
   }
 
   const { clientId, clientSecret } = getOAuthCredentials();
 
-  // 2. ถ้ามี Refresh Token ให้ใช้ OAuth ในนามบัญชีของผู้ใช้ (ได้พื้นที่ 15 GB ไม่ติดโควต้า Service Account 0 MB)
-  if (refreshToken) {
+  // 2. ถ้ามี Refresh Token และ OAuth credentials ให้ใช้ OAuth ในนามบัญชีของผู้ใช้ (ได้พื้นที่ 15 GB)
+  if (refreshToken && clientId && clientSecret) {
     try {
       const res = await fetch("https://oauth2.googleapis.com/token", {
         method: "POST",
@@ -124,8 +85,13 @@ export async function getAccessToken(): Promise<string> {
     }
   }
 
-  // 3. ถ้ายังไม่มี Refresh Token ให้ใช้ Service Account เดิม
+  // 3. Fallback: ใช้ Service Account เมื่อตั้งค่า GOOGLE_SERVICE_ACCOUNT_EMAIL และ GOOGLE_PRIVATE_KEY
   const config = getGoogleDriveConfig();
+  if (!config.clientEmail || !config.privateKey) {
+    throw new Error(
+      "Google Drive credentials are not configured. Set GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET/GOOGLE_REFRESH_TOKEN or Service Account env variables."
+    );
+  }
   const now = Math.floor(Date.now() / 1000);
   const header = {
     alg: "RS256",
@@ -261,10 +227,15 @@ export async function uploadFileToFolder(
   mimeType: string,
   bytes: Uint8Array
 ): Promise<void> {
+  if (!isValidDriveId(folderId)) {
+    throw new Error("Invalid Google Drive folderId");
+  }
+
   // 1. ตรวจสอบว่าในโฟลเดอร์นี้มีไฟล์ชื่อนี้อยู่แล้วหรือไม่
   let existingFileId: string | null = null;
   try {
-    const query = `'${folderId}' in parents and name='${filename}' and trashed=false`;
+    const safeFilename = escapeDriveQueryValue(filename);
+    const query = `'${folderId}' in parents and name='${safeFilename}' and trashed=false`;
     const searchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
       query
     )}&fields=files(id,name)&supportsAllDrives=true`;
@@ -357,6 +328,9 @@ export async function listFolderFiles(
   accessToken: string,
   folderId: string
 ): Promise<Array<{ id: string; name: string; mimeType: string; size?: string }>> {
+  if (!isValidDriveId(folderId)) {
+    return [];
+  }
   try {
     const query = `'${folderId}' in parents and trashed=false`;
     const searchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
@@ -386,6 +360,9 @@ export async function downloadDriveFile(
   accessToken: string,
   fileId: string
 ): Promise<{ buffer: ArrayBuffer; contentType: string }> {
+  if (!isValidDriveId(fileId)) {
+    throw new Error("Invalid Google Drive fileId");
+  }
   const res = await fetch(
     `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media&supportsAllDrives=true`,
     {

@@ -9,7 +9,6 @@ import { StampCardView } from "./StampCardView";
 import {
   addMemberPoint,
   getMemberPoints,
-  redeemMemberPoints,
   setTestMemberPoints,
   type MemberPointsData,
 } from "@/lib/pointsStore";
@@ -300,7 +299,9 @@ export function PaymentClient() {
         memberData={memberData}
         newlyAdded={true}
         onProceed={() => router.replace("/setup")}
-        onSetTestPoints={handleSetTestPoints}
+        onSetTestPoints={
+          process.env.NODE_ENV !== "production" ? handleSetTestPoints : undefined
+        }
       />
     );
   }

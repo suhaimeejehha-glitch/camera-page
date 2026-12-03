@@ -1,7 +1,7 @@
 // ไฟล์: app/components/thank-you/ThankYouClient.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
 import { clearMotionFrames, clearSessionPhotos } from "@/lib/mediaStore";
@@ -16,7 +16,7 @@ export function ThankYouClient() {
   const router = useRouter();
   const [secondsLeft, setSecondsLeft] = useState(AUTO_RETURN_SECONDS);
 
-  const handleFinish = () => {
+  const handleFinish = useCallback(() => {
     try {
       sessionStorage.removeItem("photobooth_photos");
       sessionStorage.removeItem("photobooth_drive_qr");
@@ -27,7 +27,7 @@ export function ThankYouClient() {
     void clearMotionFrames();
     void clearSessionPhotos();
     router.replace("/");
-  };
+  }, [router]);
 
   // นับถอยหลังอัตโนมัติกลับหน้า Welcome (/)
   useEffect(() => {
@@ -41,7 +41,7 @@ export function ThankYouClient() {
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [secondsLeft]);
+  }, [secondsLeft, handleFinish]);
 
   const progressPercent = Math.max(
     0,

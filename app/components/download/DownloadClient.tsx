@@ -19,13 +19,11 @@ export function DownloadClient() {
   const folderId = searchParams.get("id");
 
   const [data, setData] = useState<FolderStatus | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(folderId));
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!folderId) {
-      setError("ไม่พบรหัสโฟลเดอร์สำหรับดาวน์โหลด");
-      setLoading(false);
       return;
     }
 
@@ -71,14 +69,16 @@ export function DownloadClient() {
     };
   }, [folderId]);
 
-  if (error) {
+  const displayError = !folderId ? "ไม่พบรหัสโฟลเดอร์สำหรับดาวน์โหลด" : error;
+
+  if (displayError) {
     return (
       <div className="flex min-h-[60vh] max-w-md w-full flex-col items-center justify-center gap-4 text-center p-6">
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-950/80 border-2 border-red-500 text-2xl">
           ⚠️
         </div>
         <h2 className="text-xl font-bold text-white">ขออภัย เกิดข้อผิดพลาด</h2>
-        <p className="text-sm text-zinc-400">{error}</p>
+        <p className="text-sm text-zinc-400">{displayError}</p>
         {folderId && (
           <a
             href={`https://drive.google.com/drive/folders/${folderId}?usp=sharing`}

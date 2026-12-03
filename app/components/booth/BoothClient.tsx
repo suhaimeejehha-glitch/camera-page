@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
 import { CameraView } from "@/app/components/booth/CameraView";
 import { CountdownOverlay } from "@/app/components/booth/CountdownOverlay";
@@ -25,7 +25,6 @@ const STORAGE_KEY = "photobooth_photos";
 const SELECTED_TONE_KEY = "photobooth_selected_tone";
 
 export function BoothClient() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const shots = parseShotCount(searchParams.get("shots"));
   const orientation = parseOrientation(searchParams.get("orientation"));
@@ -38,6 +37,7 @@ export function BoothClient() {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const motionTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const motionFramesRef = useRef<string[]>([]);
+  const audioCtxRef = useRef<AudioContext | null>(null);
 
   const [photos, setPhotos] = useState<PhotoShot[]>([]);
   const [selectedToneId, setSelectedToneId] = useState<string>("normal");
@@ -74,13 +74,14 @@ export function BoothClient() {
     try {
       sessionStorage.removeItem("photobooth_drive_qr");
     } catch {}
-    try {
-      const savedTone = sessionStorage.getItem(SELECTED_TONE_KEY);
-      if (savedTone) setSelectedToneId(savedTone);
-    } catch {}
 
-    // ลองโหลดรูปเดิมจาก IndexedDB ก่อน ถ้ามี
+    // โหลดโทนสีและรูปเดิมจาก IndexedDB / sessionStorage แบบ async เพื่อป้องกัน cascading render
     loadSessionPhotos().then((stored) => {
+      try {
+        const savedTone = sessionStorage.getItem(SELECTED_TONE_KEY);
+        if (savedTone) setSelectedToneId(savedTone);
+      } catch {}
+
       if (stored && stored.length > 0) {
         setPhotos(stored);
       } else {
@@ -112,9 +113,15 @@ export function BoothClient() {
   }, [photos, frame.shotCount, selectedToneId]);
 
   useEffect(() => {
+    const timer = timerRef.current;
+    const motionTimer = motionTimerRef.current;
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-      if (motionTimerRef.current) clearInterval(motionTimerRef.current);
+      if (timer) clearInterval(timer);
+      if (motionTimer) clearInterval(motionTimer);
+      if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
+        void audioCtxRef.current.close().catch(() => {});
+        audioCtxRef.current = null;
+      }
     };
   }, []);
 
@@ -160,13 +167,28 @@ export function BoothClient() {
     }
   }, []);
 
-  const playCountdownBeep = useCallback((freq = 600) => {
+  const getAudioContext = useCallback((): AudioContext | null => {
     try {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
+      if (!AudioCtx) return null;
+      if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
+        audioCtxRef.current = new AudioCtx();
+      }
+      if (audioCtxRef.current.state === "suspended") {
+        void audioCtxRef.current.resume().catch(() => {});
+      }
+      return audioCtxRef.current;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const playCountdownBeep = useCallback((freq = 600) => {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
@@ -178,15 +200,12 @@ export function BoothClient() {
       osc.start();
       osc.stop(ctx.currentTime + 0.08);
     } catch {}
-  }, []);
+  }, [getAudioContext]);
 
   const playShutterSound = useCallback(() => {
     try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
+      const ctx = getAudioContext();
+      if (!ctx) return;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "triangle";
@@ -199,7 +218,7 @@ export function BoothClient() {
       osc.start();
       osc.stop(ctx.currentTime + 0.12);
     } catch {}
-  }, []);
+  }, [getAudioContext]);
 
   const captureFromVideo = useCallback((): string | null => {
     const video = videoRef.current;

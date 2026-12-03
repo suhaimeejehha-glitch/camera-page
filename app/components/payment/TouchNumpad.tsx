@@ -43,7 +43,6 @@ export function TouchNumpad({
   const [isShaking, setIsShaking] = useState(false);
   const cleanDigits = value.replace(/\D/g, "");
   const startsWithZero = cleanDigits.length === 0 || cleanDigits.startsWith("0");
-  const isComplete = cleanDigits.length === 10 && cleanDigits.startsWith("0");
 
   const handleDigit = (digit: string) => {
     setLocalError(null);

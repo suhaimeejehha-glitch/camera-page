@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { IconAperture } from "@/app/components/ui/StudioIcons";
 import { clearMotionFrames, clearSessionPhotos } from "@/lib/mediaStore";
 
-const AUTO_RETURN_SECONDS = 30;
+const AUTO_RETURN_SECONDS = 4;
 
 /**
  * หน้าจอ Thank You เต็มจอหลังจบการถ่ายและปริ้นต์

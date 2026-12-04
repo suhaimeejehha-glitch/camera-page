@@ -486,17 +486,6 @@ export function BoothClient() {
                 </svg>
               </button>
             </div>
-          ) : isShooting ? (
-            <div className="absolute inset-x-0 bottom-3 sm:bottom-5 flex flex-col items-center justify-center gap-2 z-20">
-              <button
-                type="button"
-                onClick={stopShooting}
-                className="inline-flex h-12 sm:h-14 items-center gap-2 rounded-full border-2 border-red-500/70 bg-black/85 px-7 text-sm sm:text-lg font-black text-red-300 backdrop-blur-md shadow-md transition active:scale-95 hover:bg-red-950 hover:text-white touch-manipulation cursor-pointer"
-              >
-                <IconClose className="h-5 w-5" />
-                <span>ยกเลิก</span>
-              </button>
-            </div>
           ) : null}
         </div>
 
@@ -595,14 +584,17 @@ export function BoothClient() {
 
       {/* 4. Bottom Footer: ปุ่มซ้าย-ขวาสมดุลทรงแคปซูล */}
       <div className="flex w-full shrink-0 items-center justify-between gap-4 border-t border-zinc-800/80 pt-2.5 pb-1">
-        <Link
-          href={`/frames?shots=${shots}&orientation=${orientation}`}
-          onClick={stopShooting}
-          className="inline-flex h-15 sm:h-[clamp(64px,8.6dvh,90px)] min-w-[165px] sm:min-w-[clamp(200px,18vw,280px)] items-center justify-center gap-3 rounded-full border-3 border-zinc-600 bg-zinc-900 px-8 sm:px-12 text-lg sm:text-[clamp(20px,2.4dvh,26px)] font-black text-zinc-100 shadow-md transition active:scale-95 hover:border-zinc-400 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
-        >
-          <IconArrowLeft className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />
-          <span>เปลี่ยนกรอบ</span>
-        </Link>
+        {!isShooting && photos.length === 0 ? (
+          <Link
+            href={`/frames?shots=${shots}&orientation=${orientation}`}
+            className="inline-flex h-15 sm:h-[clamp(64px,8.6dvh,90px)] min-w-[165px] sm:min-w-[clamp(200px,18vw,280px)] items-center justify-center gap-3 rounded-full border-3 border-zinc-600 bg-zinc-900 px-8 sm:px-12 text-lg sm:text-[clamp(20px,2.4dvh,26px)] font-black text-zinc-100 shadow-md transition active:scale-95 hover:border-zinc-400 hover:bg-zinc-800 hover:text-white touch-manipulation cursor-pointer"
+          >
+            <IconArrowLeft className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />
+            <span>เปลี่ยนกรอบ</span>
+          </Link>
+        ) : (
+          <div />
+        )}
 
         {canProceed ? (
           <Link

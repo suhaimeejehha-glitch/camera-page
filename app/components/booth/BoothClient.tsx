@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
 import {
   IconAperture,
   IconArrowLeft,
@@ -424,9 +423,6 @@ export function BoothClient() {
             <span className="hidden sm:inline">กระจก:</span>
             <span>{isMirrored ? "เปิด" : "ปิด"}</span>
           </button>
-
-          {/* ปุ่มเต็มหน้าจอสำหรับตู้ Kiosk */}
-          <FullscreenButton />
         </div>
       </header>
 

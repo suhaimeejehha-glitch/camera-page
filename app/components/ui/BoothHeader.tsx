@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
 import { IconAperture } from "@/app/components/ui/StudioIcons";
 
 interface BoothHeaderProps {
@@ -103,7 +102,7 @@ export function BoothHeader({
           </p>
         )}
 
-        <FullscreenButton theme={theme} />
+        <div className="hidden sm:block sm:w-40" aria-hidden="true" />
       </div>
     </header>
   );

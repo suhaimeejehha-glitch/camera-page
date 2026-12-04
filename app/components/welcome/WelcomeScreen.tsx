@@ -3,7 +3,6 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
 import { IconAperture, IconCamera } from "@/app/components/ui/StudioIcons";
 import { clearMotionFrames, clearSessionPhotos } from "@/lib/mediaStore";
 
@@ -37,8 +36,6 @@ export function WelcomeScreen() {
           </span>
           <span className="tracking-wider">STUDIO BOOTH</span>
         </div>
-
-        <FullscreenButton />
       </header>
 
       {/* โซนกลาง: หัวข้อขนาดใหญ่สะดุดตา + จุดเด่น + ปุ่มกดทัชสกรีนขนาดใหญ่พิเศษ */}

@@ -3,7 +3,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FullscreenButton } from "@/app/components/ui/FullscreenButton";
 import { IconAperture } from "@/app/components/ui/StudioIcons";
 import { clearMotionFrames, clearSessionPhotos } from "@/lib/mediaStore";
 
@@ -63,8 +62,6 @@ export function ThankYouClient() {
           </span>
           <span>STUDIO BOOTH</span>
         </div>
-
-        <FullscreenButton />
       </div>
 
       {/* โซนกลาง: ข้อความ THANK YOU ขนาดใหญ่เต็มตาสำหรับจอทัชสกรีน */}

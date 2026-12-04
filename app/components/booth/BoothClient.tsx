@@ -397,12 +397,12 @@ export function BoothClient() {
             <span>พรีวิว ({photos.length}/{frame.shotCount})</span>
           </button>
 
-          {/* สลับกล้องหน้า/หลัง */}
+          {/* สลับกล้องหน้า/หลัง (แสดงเฉพาะมือถือแนวตั้ง ซ่อนบนจอทัชสกรีน/แนวนอน) */}
           <button
             type="button"
             onClick={handleToggleCamera}
             title="สลับกล้องหน้า/หลัง"
-            className="inline-flex h-11 sm:h-[clamp(48px,6dvh,64px)] items-center gap-2 rounded-full border-2 border-white/25 bg-zinc-900/90 px-4 sm:px-6 text-xs sm:text-base lg:text-lg font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
+            className="inline-flex landscape:hidden lg:hidden h-11 sm:h-[clamp(48px,6dvh,64px)] items-center gap-2 rounded-full border-2 border-white/25 bg-zinc-900/90 px-4 sm:px-6 text-xs sm:text-base lg:text-lg font-bold text-zinc-100 shadow-md backdrop-blur-md transition active:scale-90 hover:bg-zinc-800 touch-manipulation cursor-pointer"
           >
             <IconSwitchCamera className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" />
             <span className="hidden sm:inline">สลับกล้อง</span>
